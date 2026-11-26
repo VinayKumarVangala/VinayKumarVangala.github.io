@@ -1,39 +1,131 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, Github, RefreshCw } from 'lucide-react';
 import { Card, Badge } from '@/components/shared';
 import { Button } from '@/components/shared/Button';
 import { featuredProjects, allProjectIds } from '@/data/featured-projects';
 
-const projects = allProjectIds.map((id) => {
-  const featured = featuredProjects.find((f) => f.id === id)!;
+interface ProjectCard {
+  id: string;
+  name: string;
+  shortDescription: string;
+  category: string[];
+  status: 'active' | 'archived' | 'prototype';
+  repoUrl: string;
+  stars: number;
+  language: string | null;
+  topics: string[];
+  updatedAt: string;
+  featured: boolean;
+  source: 'discovered' | 'curated';
+  readmeUrl?: string;
+}
+
+interface GeneratedState {
+  repos: ProjectCard[];
+  details: Record<string, any>;
+  total: number;
+  loaded: boolean;
+}
+
+function mapRepo(r: any): ProjectCard {
   return {
-    id,
-    name: featured.customTitle,
-    shortDescription: featured.customDescription,
-    category: featured.category as unknown as string[],
-    repoUrl: `https://github.com/VinayKumarVangala/${id}`,
-    featured: true,
-    source: 'curated' as const,
-    verification: 'Verified' as const,
+    id: r.id,
+    name: r.name,
+    shortDescription: r.shortDescription,
+    category: Array.isArray(r.category) ? [...r.category] : [],
+    status: r.status,
+    repoUrl: r.repoUrl,
+    stars: r.stars ?? 0,
+    language: r.language ?? null,
+    topics: Array.isArray(r.topics) ? [...r.topics] : [],
+    updatedAt: r.updatedAt ?? '',
+    featured: r.featured ?? false,
+    source: 'discovered' as const,
   };
-});
+}
+
+async function loadGenerated(): Promise<GeneratedState> {
+  let repos: ProjectCard[] = [];
+  let details: Record<string, any> = {};
+  let total = 0;
+
+  try {
+    const reposMod = await import('@/generated/repositories.json');
+    const reposData = reposMod.default ?? reposMod;
+    total = reposData.total_count ?? 0;
+    repos = (reposData.repositories ?? []).map(mapRepo);
+  } catch {
+    // generated data not available yet
+  }
+
+  try {
+    const detailsMod = await import('@/generated/project-details.json');
+    details = (detailsMod.default ?? detailsMod).projects ?? {};
+  } catch {
+    // generated data not available yet
+  }
+
+  return { repos, details, total, loaded: true };
+}
+
+function buildProjectCatalog(
+  curated: ProjectCard[],
+  discovered: ProjectCard[]
+): ProjectCard[] {
+  // Discovered projects not already in curated (match by name)
+  const curatedNames = new Set(curated.map((c) => c.name));
+  const discoveredNotCurated = discovered.filter((d) => !curatedNames.has(d.name));
+  return [...curated, ...discoveredNotCurated];
+}
 
 export const ProjectLaboratoryApp = () => {
+  const [gen, setGen] = useState<GeneratedState>({
+    repos: [],
+    details: {},
+    total: 0,
+    loaded: false,
+  });
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
   const [featuredOnly, setFeaturedOnly] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
 
-  const allCategories = Array.from(new Set(projects.flatMap((p) => p.category)));
+  useEffect(() => {
+    loadGenerated().then(setGen);
+  }, []);
 
-  const filtered = projects.filter((p) => {
+  // Curated featured projects (preserve overrides)
+  const curated: ProjectCard[] = allProjectIds.map((id) => {
+    const featured = featuredProjects.find((f) => f.id === id)!;
+    const detail = gen.details[featured.customTitle ?? id];
+    return {
+      id,
+      name: featured.customTitle,
+      shortDescription: featured.customDescription,
+      category: Array.isArray(featured.category) ? [...featured.category] : [],
+      status: 'active' as const,
+      repoUrl: `https://github.com/VinayKumarVangala/${id}`,
+      stars: detail?.github?.stars ?? 0,
+      language: null,
+      topics: detail?.github?.topics ? [...detail.github.topics] : [],
+      updatedAt: detail?.github?.updatedAt ?? '',
+      featured: true,
+      source: 'curated' as const,
+      readmeUrl: detail?.readmeUrl,
+    };
+  });
+
+  const catalog = buildProjectCatalog(curated, gen.repos);
+  const allCategories = Array.from(new Set(catalog.flatMap((p) => p.category)));
+
+  const filtered = catalog.filter((p) => {
     if (featuredOnly && !p.featured) return false;
     if (category !== 'all' && !p.category.includes(category)) return false;
     const q = search.toLowerCase();
     return (
       p.name.toLowerCase().includes(q) ||
       p.shortDescription.toLowerCase().includes(q) ||
-      (p.category as string[]).some((c) => c.toLowerCase().includes(q))
+      p.category.some((c: string) => c.toLowerCase().includes(q))
     );
   });
 
@@ -43,7 +135,9 @@ export const ProjectLaboratoryApp = () => {
         <div>
           <h2 className="text-lg font-bold text-primary-text">Project Laboratory</h2>
           <p className="text-xs text-muted-text">
-            {projects.length} repositories (curated from resume)
+            {gen.loaded && gen.total > 0
+              ? `${gen.total} repositories discovered via GitHub API`
+              : 'Curated projects (run sync:github to fetch from GitHub)'}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -105,7 +199,9 @@ export const ProjectLaboratoryApp = () => {
                 <div className="font-medium text-primary-text group-hover:text-accent transition-colors">
                   {p.name}
                 </div>
-                <Badge variant="muted">{p.source}</Badge>
+                <Badge variant={p.source === 'discovered' ? 'success' : 'muted'}>
+                  {p.source}
+                </Badge>
               </div>
               <p className="text-sm text-secondary-text line-clamp-2 mb-3">
                 {p.shortDescription}
@@ -117,7 +213,14 @@ export const ProjectLaboratoryApp = () => {
                   </Badge>
                 ))}
               </div>
-              <div className="flex items-center gap-2 text-xs text-accent">
+              <div className="flex items-center justify-between text-xs text-muted-text">
+                <div className="flex items-center gap-1">
+                  {p.language && <span className="w-2 h-2 rounded-full bg-accent" />}
+                  {p.language}
+                </div>
+                <span>{p.stars} ★</span>
+              </div>
+              <div className="flex items-center gap-2 text-xs text-accent mt-2">
                 <Github className="w-3 h-3" /> View repository
               </div>
             </Card>
@@ -127,17 +230,28 @@ export const ProjectLaboratoryApp = () => {
 
       {selected && (
         <ProjectDetail
-          project={projects.find((p) => p.id === selected)!}
+          project={catalog.find((p) => p.id === selected)!}
           onClose={() => setSelected(null)}
+          details={gen.details}
         />
       )}
     </div>
   );
 };
 
-type Project = (typeof projects)[number];
+type Project = ProjectCard;
 
-const ProjectDetail = ({ project, onClose }: { project: Project; onClose: () => void }) => {
+const ProjectDetail = ({
+  project,
+  onClose,
+  details,
+}: {
+  project: Project;
+  onClose: () => void;
+  details: Record<string, any>;
+}) => {
+  const detail = details[project.name] || details[project.id];
+
   return (
     <div className="fixed inset-0 z-[50] flex items-center justify-center p-4 bg-[#101312]/90 backdrop-blur-sm" onClick={onClose}>
       <Card raised padded className="w-full max-w-3xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
@@ -160,10 +274,22 @@ const ProjectDetail = ({ project, onClose }: { project: Project; onClose: () => 
               ))}
             </div>
           </div>
+          {detail && (
+            <div>
+              <h4 className="font-semibold text-primary-text mb-1">Repository Details</h4>
+              <div className="grid gap-2 md:grid-cols-2 text-sm text-secondary-text">
+                <div>Stars: {detail.github?.stars ?? 0}</div>
+                <div>Language: {detail.github?.language ?? '—'}</div>
+                <div>Topics: {detail.github?.topics?.join(', ') ?? '—'}</div>
+                <div>Updated: {new Date(detail.github?.updatedAt ?? '').toLocaleDateString()}</div>
+              </div>
+            </div>
+          )}
           <div>
             <h4 className="font-semibold text-primary-text mb-1">Source</h4>
             <p className="text-xs text-muted-text">
               Project information sourced from the owner's resume and curated project metadata.
+              {Object.keys(details).length > 0 && ' Augmented with GitHub repository data.'}
             </p>
           </div>
           <div className="flex gap-2">
@@ -175,6 +301,16 @@ const ProjectDetail = ({ project, onClose }: { project: Project; onClose: () => 
             >
               <Github className="w-4 h-4" /> GitHub Repository
             </a>
+            {detail?.readmeUrl && (
+              <a
+                href={detail.readmeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-surface text-primary-text hover:bg-surface-raised transition-colors"
+              >
+                <span className="w-4 h-4">📄</span> View README
+              </a>
+            )}
           </div>
         </div>
         <p className="mt-4 text-[11px] text-muted-text text-center">
