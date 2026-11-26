@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Obsidian / Graphite / Signal Green palette */
+  --color-background: #101312;
+  --color-background-elevated: #171C19;
+  --color-surface: #202725;
+  --color-surface-raised: #29322E;
+  --color-border: #35413B;
+  --color-accent: #A6F28B;
+  --color-accent-hover: #C1FFA6;
+  --color-primary-text: #E7EAE5;
+  --color-secondary-text: #A8B3AB;
+  --color-muted-text: #78847C;
+  --color-success: #83D69A;
+  --color-warning: #F0C779;
+  --color-error: #E88787;
+
+  /* Theme-agnostic surface tokens (overridden per theme) */
+  --surface-bg: var(--color-background);
+  --surface-elevated: var(--color-background-elevated);
+  --surface-panel: var(--color-surface);
+  --surface-raised: var(--color-surface-raised);
+  --border: var(--color-border);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --text-primary: var(--color-primary-text);
+  --text-secondary: var(--color-secondary-text);
+  --text-muted: var(--color-muted-text);
+  --shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.55);
+
+  --font-sans: 'Inter', 'Manrope', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--surface-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden; /* desktop shell owns scrolling */
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
