@@ -10,28 +10,21 @@ export const App = () => {
   const [currentAppTitle, setCurrentAppTitle] = useState<string | undefined>();
   const { windows } = useWindowStore();
 
-  const windowComponents = windows
-    .map((w) => {
-      const app = apps.find((a) => a.id === w.appId);
-      if (!app) return null;
-      return {
-        windowId: w.windowId,
-        title: w.title,
-        children: (
-          <AppWindow
-            key={w.windowId}
-            windowId={w.windowId}
-            title={w.title}
-            lazy={app.lazy}
-          />
-        ),
-      };
-    })
-    .filter(Boolean) as {
-    windowId: string;
-    title: string;
-    children: React.ReactNode;
-  }[];
+  // Build a map of windowId -> React element for the window manager.
+  // Children are lazy-loaded per app; the store holds only state.
+  const windowChildren: Record<string, React.ReactNode> = {};
+  windows.forEach((w) => {
+    const app = apps.find((a) => a.id === w.appId);
+    if (!app) return;
+    windowChildren[w.windowId] = (
+      <AppWindow
+        key={w.windowId}
+        windowId={w.windowId}
+        title={w.title}
+        lazy={app.lazy}
+      />
+    );
+  });
 
   const handleAppOpen = (appId: string) => {
     const app = apps.find((a) => a.id === appId);
@@ -59,7 +52,7 @@ export const App = () => {
   return (
     <div className="relative w-full h-full overflow-hidden">
       <DesktopShell currentAppTitle={currentAppTitle} />
-      <WindowManager windows={windowComponents} />
+      <WindowManager windowChildren={windowChildren} />
       <Dock onAppOpen={handleAppOpen} />
       <Launcher onAppOpen={handleAppOpen} />
     </div>

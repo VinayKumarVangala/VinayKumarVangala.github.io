@@ -3,16 +3,22 @@ import { Maximize, X, Minus } from 'lucide-react';
 
 interface WindowProps {
   windowId: string;
+  appId: string;
   title: string;
   children: React.ReactNode;
   isOpen: boolean;
   isMinimized: boolean;
   isMaximized: boolean;
+  position: { x: number; y: number };
+  dimensions: { width: number; height: number };
+  zIndex: number;
   onClose: () => void;
   onMinimize: () => void;
   onMaximize: () => void;
   onRestore: () => void;
   onFocus: () => void;
+  onUpdatePosition: (position: { x: number; y: number }) => void;
+  onUpdateDimensions: (dimensions: { width: number; height: number }) => void;
 }
 
 export const Window = ({
@@ -21,11 +27,15 @@ export const Window = ({
   isOpen,
   isMinimized,
   isMaximized,
+  position,
+  dimensions,
+  zIndex,
   onClose,
   onMinimize,
   onMaximize,
   onRestore,
   onFocus,
+  onUpdatePosition,
 }: WindowProps) => {
   const ref = React.useRef<HTMLDivElement>(null);
   const headerRef = React.useRef<HTMLDivElement>(null);
@@ -44,13 +54,16 @@ export const Window = ({
       const startX = e.clientX;
       const startY = e.clientY;
       const win = ref.current!;
-      const startLeft = win.offsetLeft;
-      const startTop = win.offsetTop;
+      const startLeft = position.x;
+      const startTop = position.y;
 
       const onMove = (ev: MouseEvent) => {
         if (isMaximized) return;
-        win.style.left = `${startLeft + ev.clientX - startX}px`;
-        win.style.top = `${startTop + ev.clientY - startY}px`;
+        const nextLeft = startLeft + ev.clientX - startX;
+        const nextTop = startTop + ev.clientY - startY;
+        win.style.left = `${nextLeft}px`;
+        win.style.top = `${nextTop}px`;
+        onUpdatePosition({ x: nextLeft, y: nextTop });
       };
       const onUp = () => {
         window.removeEventListener('mousemove', onMove);
@@ -59,25 +72,30 @@ export const Window = ({
       window.addEventListener('mousemove', onMove);
       window.addEventListener('mouseup', onUp);
     },
-    [onFocus, isMaximized]
+    [onFocus, isMaximized, position.x, position.y, onUpdatePosition]
   );
+
+  const isMaximizedStyle = isMaximized
+    ? { top: 12, left: 0, right: 0, bottom: 6, width: 'auto', height: 'auto' }
+    : {
+        top: position.y,
+        left: position.x,
+        width: dimensions.width,
+        height: dimensions.height,
+      };
 
   return (
     <div
       ref={ref}
       tabIndex={-1}
-      className={`fixed z-[10] rounded-xl border border-border bg-surface-panel shadow-lg flex flex-col overflow-hidden ${
-        isMaximized
-          ? 'top-12 left-0 right-0 bottom-6 w-auto h-auto'
-          : ''
+      className={`fixed rounded-xl border border-border bg-surface-panel shadow-lg flex flex-col overflow-hidden ${
+        isMaximized ? '' : ''
       }`}
       style={{
-        left: isMaximized ? undefined : 200,
-        top: isMaximized ? undefined : 160,
-        width: isMaximized ? undefined : 740,
-        height: isMaximized ? undefined : 560,
+        zIndex,
         display: isOpen ? 'flex' : 'none',
         opacity: isMinimized ? 0 : 1,
+        ...isMaximizedStyle,
       }}
       onMouseDown={handleMouseDown}
     >
