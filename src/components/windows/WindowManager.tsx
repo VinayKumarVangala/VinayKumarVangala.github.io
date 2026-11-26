@@ -6,8 +6,9 @@ interface WindowManagerProps {
 }
 
 export const WindowManager = ({ windowChildren }: WindowManagerProps) => {
+  // Structural subscription only — avoids re-renders on focus/zIndex changes
   const {
-    windows,
+    windowList,
     focusedWindowId,
     closeWindow,
     minimizeWindow,
@@ -16,10 +17,30 @@ export const WindowManager = ({ windowChildren }: WindowManagerProps) => {
     focusWindow,
     updatePosition,
     updateDimensions,
-  } = useWindowStore();
+  } = useWindowStore((state) => ({
+    windowList: state.windows.map((w) => ({
+      windowId: w.windowId,
+      appId: w.appId,
+      title: w.title,
+      isOpen: w.isOpen,
+      isMinimized: w.isMinimized,
+      isMaximized: w.isMaximized,
+      position: w.position,
+      dimensions: w.dimensions,
+      zIndex: w.zIndex,
+    })),
+    focusedWindowId: state.focusedWindowId,
+    closeWindow: state.closeWindow,
+    minimizeWindow: state.minimizeWindow,
+    maximizeWindow: state.maximizeWindow,
+    restoreWindow: state.restoreWindow,
+    focusWindow: state.focusWindow,
+    updatePosition: state.updatePosition,
+    updateDimensions: state.updateDimensions,
+  }));
 
   // Only render windows that are open and not minimized
-  const visibleWindows = windows.filter((w) => w.isOpen && !w.isMinimized);
+  const visibleWindows = windowList.filter((w) => w.isOpen && !w.isMinimized);
 
   // Sort so the focused window is rendered last (on top in DOM)
   const windowsSorted = [...visibleWindows].sort(

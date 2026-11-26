@@ -40,17 +40,30 @@ export const Window = ({
   const ref = React.useRef<HTMLDivElement>(null);
   const headerRef = React.useRef<HTMLDivElement>(null);
 
+  // Keep callback refs stable so the focus effect does not re-run on every
+  // WindowManager render (which would cause an infinite render loop and
+  // leave app windows blank).
+  const cbRef = React.useRef({
+    onFocus,
+    onClose,
+    onMinimize,
+    onMaximize,
+    onRestore,
+    onUpdatePosition,
+  });
+  cbRef.current = { onFocus, onClose, onMinimize, onMaximize, onRestore, onUpdatePosition };
+
   React.useEffect(() => {
     if (isOpen && !isMinimized) {
-      onFocus();
+      cbRef.current.onFocus();
       ref.current?.focus();
     }
-  }, [isOpen, isMinimized, onFocus]);
+  }, [isOpen, isMinimized]);
 
   const handleMouseDown = React.useCallback(
     (e: React.MouseEvent) => {
       if (!headerRef.current?.contains(e.target as Node)) return;
-      onFocus();
+      cbRef.current.onFocus();
       const startX = e.clientX;
       const startY = e.clientY;
       const win = ref.current!;
@@ -63,7 +76,7 @@ export const Window = ({
         const nextTop = startTop + ev.clientY - startY;
         win.style.left = `${nextLeft}px`;
         win.style.top = `${nextTop}px`;
-        onUpdatePosition({ x: nextLeft, y: nextTop });
+        cbRef.current.onUpdatePosition({ x: nextLeft, y: nextTop });
       };
       const onUp = () => {
         window.removeEventListener('mousemove', onMove);
@@ -72,7 +85,7 @@ export const Window = ({
       window.addEventListener('mousemove', onMove);
       window.addEventListener('mouseup', onUp);
     },
-    [onFocus, isMaximized, position.x, position.y, onUpdatePosition]
+    [isMaximized, position.x, position.y]
   );
 
   const isMaximizedStyle = isMaximized
@@ -108,7 +121,7 @@ export const Window = ({
         </div>
         <div className="flex items-center gap-1">
           <button
-            onClick={onMinimize}
+            onClick={cbRef.current.onMinimize}
             aria-label="Minimize"
             className="w-6 h-6 rounded hover:bg-surface-raised flex items-center justify-center text-xs"
             title="Minimize"
@@ -116,7 +129,7 @@ export const Window = ({
             <Minus className="w-3 h-3" />
           </button>
           <button
-            onClick={isMaximized ? onRestore : onMaximize}
+            onClick={isMaximized ? cbRef.current.onRestore : cbRef.current.onMaximize}
             aria-label={isMaximized ? 'Restore' : 'Maximize'}
             className="w-6 h-6 rounded hover:bg-surface-raised flex items-center justify-center text-xs"
             title={isMaximized ? 'Restore' : 'Maximize'}
@@ -124,7 +137,7 @@ export const Window = ({
             <Maximize className="w-3 h-3" />
           </button>
           <button
-            onClick={onClose}
+            onClick={cbRef.current.onClose}
             aria-label="Close"
             className="w-6 h-6 rounded hover:bg-error hover:text-white flex items-center justify-center text-xs"
             title="Close"

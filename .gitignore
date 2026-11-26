@@ -35,3 +35,5 @@ dist-ssr
 test-results/
 playwright-report/
 coverage/
+tests/e2e/screenshots/
+tests/e2e/*-check.spec.ts

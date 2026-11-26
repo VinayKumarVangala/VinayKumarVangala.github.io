@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { DesktopShell } from '@/components/desktop/DesktopShell';
 import { Dock } from '@/components/dock/Dock';
 import { Launcher } from '@/components/launcher/Launcher';
@@ -8,23 +8,36 @@ import { apps } from '@/applications/registry';
 
 export const App = () => {
   const [currentAppTitle, setCurrentAppTitle] = useState<string | undefined>();
-  const { windows } = useWindowStore();
 
-  // Build a map of windowId -> React element for the window manager.
-  // Children are lazy-loaded per app; the store holds only state.
-  const windowChildren: Record<string, React.ReactNode> = {};
-  windows.forEach((w) => {
-    const app = apps.find((a) => a.id === w.appId);
-    if (!app) return;
-    windowChildren[w.windowId] = (
-      <AppWindow
-        key={w.windowId}
-        windowId={w.windowId}
-        title={w.title}
-        lazy={app.lazy}
-      />
-    );
-  });
+  // Structural subscription: only changes when windows are added/removed,
+  // NOT when focus/zIndex change. This keeps AppWindow elements mounted
+  // so lazy-loaded app content renders instead of going blank.
+  const windowIdList = useWindowStore((state) =>
+    state.windows.map((w) => w.windowId).sort().join(',')
+  );
+
+  // Ref holds the latest window children (lazy-loaded app components).
+  // Only rebuilt when windows are added or removed.
+  const childrenRef = useRef<Record<string, React.ReactNode>>({});
+
+  useEffect(() => {
+    const currentWindows = useWindowStore.getState().windows;
+    const children: Record<string, React.ReactNode> = {};
+    currentWindows.forEach((w) => {
+      const app = apps.find((a) => a.id === w.appId);
+      if (!app) return;
+      children[w.windowId] = (
+        <AppWindow
+          key={w.windowId}
+          title={w.title}
+          lazy={app.lazy}
+        />
+      );
+    });
+    childrenRef.current = children;
+  }, [windowIdList]);
+
+  const windowChildren = childrenRef.current;
 
   const handleAppOpen = (appId: string) => {
     const app = apps.find((a) => a.id === appId);
@@ -60,26 +73,22 @@ export const App = () => {
 };
 
 type AppWindowProps = {
-  windowId: string;
   title: string;
   lazy: () => Promise<{ default: React.ComponentType<any> }>;
 };
 
 const AppWindow = ({
-  windowId,
   title,
   lazy,
 }: AppWindowProps) => {
   const [Component, setComponent] = useState<React.ComponentType<any> | null>(null);
   const [error, setError] = useState<Error | null>(null);
-  const { focusWindow } = useWindowStore.getState();
 
   useEffect(() => {
-    focusWindow(windowId);
     lazy()
       .then((mod) => setComponent(mod.default))
       .catch((err) => setError(err));
-  }, [lazy, windowId, focusWindow]);
+  }, [lazy]);
 
   if (error) {
     return (
