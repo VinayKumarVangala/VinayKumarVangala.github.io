@@ -73,7 +73,14 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
   restoreWindow: (windowId) =>
     set((state) => ({
       windows: state.windows.map((w) =>
-        w.windowId === windowId ? { ...w, isMinimized: false, isOpen: true } : w
+        w.windowId === windowId
+          ? {
+              ...w,
+              isMinimized: false,
+              isOpen: true,
+              dimensions: w.previousDimensions ?? w.dimensions,
+            }
+          : w
       ),
       focusedWindowId: windowId,
     })),
@@ -81,7 +88,14 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
   maximizeWindow: (windowId) =>
     set((state) => ({
       windows: state.windows.map((w) =>
-        w.windowId === windowId ? { ...w, isMaximized: true, isMinimized: false } : w
+        w.windowId === windowId
+          ? {
+              ...w,
+              isMaximized: true,
+              isMinimized: false,
+              previousDimensions: w.dimensions,
+            }
+          : w
       ),
       focusedWindowId: windowId,
     })),

@@ -4,38 +4,64 @@ import { Dock } from '@/components/dock/Dock';
 import { Launcher } from '@/components/launcher/Launcher';
 import { WindowManager } from '@/components/windows/WindowManager';
 import { useWindowStore } from '@/stores/windowStore';
-
-type OpenWindow = {
-  windowId: string;
-  appId: string;
-  title: string;
-  lazy: () => Promise<{ default: React.ComponentType<any> }>;
-};
+import { apps } from '@/applications/registry';
 
 export const App = () => {
-  const [currentAppTitle] = useState<string | undefined>();
-  const [openWindows] = useState<OpenWindow[]>([]);
+  const [currentAppTitle, setCurrentAppTitle] = useState<string | undefined>();
+  const { windows } = useWindowStore();
 
-  const windowComponents = openWindows.map((w) => ({
-    windowId: w.windowId,
-    appId: w.appId,
-    title: w.title,
-    children: (
-      <AppWindow
-        key={w.windowId}
-        windowId={w.windowId}
-        title={w.title}
-        lazy={w.lazy}
-      />
-    ),
-  }));
+  const windowComponents = windows
+    .map((w) => {
+      const app = apps.find((a) => a.id === w.appId);
+      if (!app) return null;
+      return {
+        windowId: w.windowId,
+        title: w.title,
+        children: (
+          <AppWindow
+            key={w.windowId}
+            windowId={w.windowId}
+            title={w.title}
+            lazy={app.lazy}
+          />
+        ),
+      };
+    })
+    .filter(Boolean) as {
+    windowId: string;
+    title: string;
+    children: React.ReactNode;
+  }[];
+
+  const handleAppOpen = (appId: string) => {
+    const app = apps.find((a) => a.id === appId);
+    if (!app) return;
+    setCurrentAppTitle(app.title);
+    const winId = `win-${appId}`;
+    const { openWindow, focusWindow, isOpen } = useWindowStore.getState();
+    if (isOpen(appId)) {
+      focusWindow(winId);
+    } else {
+      openWindow({
+        windowId: winId,
+        appId,
+        title: app.title,
+        position: { x: 200, y: 160 },
+        dimensions: { width: 740, height: 560 },
+        zIndex: 10,
+        isOpen: true,
+        isMinimized: false,
+        isMaximized: false,
+      });
+    }
+  };
 
   return (
     <div className="relative w-full h-full overflow-hidden">
       <DesktopShell currentAppTitle={currentAppTitle} />
       <WindowManager windows={windowComponents} />
-      <Dock />
-      <Launcher />
+      <Dock onAppOpen={handleAppOpen} />
+      <Launcher onAppOpen={handleAppOpen} />
     </div>
   );
 };

@@ -1,10 +1,14 @@
 import { useLauncherStore } from '@/stores/launcherStore';
-import { useWindowStore } from '@/stores/windowStore';
 import { apps } from '@/applications/registry';
 import { Search, ArrowUp, ArrowDown } from 'lucide-react';
 
-export const Launcher = () => {
-  const { open, query, highlightedIndex, setOpen, setQuery, setHighlighted } = useLauncherStore();
+export interface LauncherProps {
+  onAppOpen: (appId: string) => void;
+}
+
+export const Launcher = ({ onAppOpen }: LauncherProps) => {
+  const { open, query, highlightedIndex, setOpen, setQuery, setHighlighted } =
+    useLauncherStore();
 
   if (!open) return null;
 
@@ -18,25 +22,7 @@ export const Launcher = () => {
   });
 
   const handleSelect = (appId: string) => {
-    const app = apps.find((a) => a.id === appId);
-    if (!app) return;
-    const winId = `win-${appId}`;
-    const { openWindow, focusWindow } = useWindowStore.getState();
-    if (useWindowStore.getState().isOpen(appId)) {
-      focusWindow(winId);
-    } else {
-      openWindow({
-        windowId: winId,
-        appId,
-        title: app.title,
-        position: { x: 200, y: 160 },
-        dimensions: { width: 740, height: 560 },
-        zIndex: 10,
-        isOpen: true,
-        isMinimized: false,
-        isMaximized: false,
-      });
-    }
+    onAppOpen(appId);
     setOpen(false);
   };
 
