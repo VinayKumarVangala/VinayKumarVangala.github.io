@@ -86,11 +86,23 @@
   --terminal-path: #7cb7ff;
   --terminal-error: #f08a8a;
   --terminal-tab: rgb(22 27 25 / 0.96);
+  --terminal-border: rgb(255 255 255 / 0.08);
   --app-bg: var(--terminal-bg);
   color: var(--terminal-fg);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   scrollbar-color: #35413b transparent;
+}
+
+@keyframes terminal-cursor-blink {
+  50% {
+    background: transparent;
+    color: inherit;
+  }
+}
+
+.terminal-cursor {
+  animation: terminal-cursor-blink 1.1s steps(1) infinite;
 }
 
 /* resume: Viewer. Neutral grey backdrop behind a white page. */

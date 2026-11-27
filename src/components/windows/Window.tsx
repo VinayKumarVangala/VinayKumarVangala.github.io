@@ -117,7 +117,8 @@ export const Window = ({ windowId }: WindowProps) => {
       onPointerDownCapture={() => actions.focusWindow(windowId)}
       onKeyDown={onKeyDown}
       className={cn(
-        'window-enter fixed flex flex-col overflow-hidden border bg-surface outline-none',
+        'window-enter fixed flex flex-col overflow-hidden border outline-none',
+        win.appId === 'terminal' ? 'bg-transparent' : 'bg-surface',
         maximized ? 'rounded-none' : 'rounded-lg',
         isActive ? 'border-accent/50' : 'border-border',
       )}

@@ -6,7 +6,7 @@ const APPS: Array<{ id: string; title: string; unique: string }> = [
   { id: 'experience', title: 'Experience', unique: 'Hyderabad City Police' },
   { id: 'projects', title: 'Projects', unique: 'Facial Attendance' },
   { id: 'open-source', title: 'Open Source', unique: 'GitHub Profile' },
-  { id: 'terminal', title: 'Terminal', unique: 'vinay@workspace:~$' },
+  { id: 'terminal', title: 'Terminal', unique: 'vinay@workspace: ~' },
   { id: 'resume', title: 'Resume', unique: 'Download PDF' },
   { id: 'contact', title: 'Contact', unique: 'Get in touch' },
   { id: 'settings', title: 'Settings', unique: 'Reset to defaults' },
