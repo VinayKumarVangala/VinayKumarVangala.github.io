@@ -5,10 +5,10 @@ Copy the owner has not written yet. Each entry has two options; the marked defau
 ## Landing intro (`src/data/landing.ts`)
 
 **A**
-> I'm Vinay, an AI/ML student at SNIST who builds backend systems, cloud infrastructure and AI tools. Right now I'm a Technical Engineer with the Hyderabad City Police IT Cell, automating field operations and keeping police applications running across Telangana. Pull up a window and look around.
+> I'm Vinay, an AI/ML student at SNIST who builds backend systems, cloud infrastructure and AI tools. Right now I'm a Software Infrastructure Engineer with the Hyderabad City Police IT Cell, automating field operations and keeping police applications running across Telangana. Pull up a window and look around.
 
 **B (live)**
-> Hi, I'm Vinay. I build backend services, cloud infrastructure and AI tools, and I'm studying AI/ML at SNIST while working as a Technical Engineer with the Hyderabad City Police IT Cell. Take a look around.
+> Hi, I'm Vinay. I build backend services, cloud infrastructure and AI tools, and I'm studying AI/ML at SNIST while working as a Software Infrastructure Engineer with the Hyderabad City Police IT Cell. Take a look around.
 
 ## Contact supporting line (`src/data/contact.ts`)
 
@@ -20,7 +20,7 @@ Copy the owner has not written yet. Each entry has two options; the marked defau
 
 ## Landing role line (`src/data/landing.ts`)
 
-Live: Technical Engineer · AI/ML student · Backend and infrastructure · Open-source contributor. Replace or reorder freely; the first item is what visitors with reduced motion see.
+Live: Software Infrastructure Engineer · AI/ML student · Backend and infrastructure · Open-source contributor. Replace or reorder freely; the first item is what visitors with reduced motion see.
 
 ## Blog empty state (`src/applications/blog/BlogApp.tsx`)
 

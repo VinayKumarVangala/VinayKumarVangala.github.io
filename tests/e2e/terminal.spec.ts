@@ -32,7 +32,7 @@ test('a session runs neofetch, ls, cat and reports a bad command', async ({ page
   const log = win.getByRole('log', { name: 'Terminal output' });
 
   await run(page, 'neofetch');
-  await expect(log.getByText('Role: Technical Engineer, Hyderabad City Police, IT Cell')).toBeVisible();
+  await expect(log.getByText('Role: Software Infrastructure Engineer, Hyderabad City Police, IT Cell')).toBeVisible();
 
   await run(page, 'ls');
   await expect(log.getByText('certifications', { exact: true })).toBeVisible();

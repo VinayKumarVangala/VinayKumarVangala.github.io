@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const WORK = [
-  { role: 'Technical Engineer', org: 'Hyderabad City Police, IT Cell' },
+  { role: 'Software Infrastructure Engineer', org: 'Hyderabad City Police, IT Cell' },
   { role: 'Infrastructure & Systems Engineering Intern', org: 'Medapati Technologies Pvt. Ltd.' },
   { role: 'Community and Open-Source Contributor', org: 'Swecha Telangana' },
   { role: 'AI and DevOps Tech Lead', org: 'VISWAM.ai' },

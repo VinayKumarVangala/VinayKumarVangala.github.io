@@ -55,7 +55,7 @@ describe('commands', () => {
 
   it('cat prints real resume content', () => {
     const text = output('cat experience/hyderabad-city-police.txt');
-    expect(text).toContain('Technical Engineer');
+    expect(text).toContain('Software Infrastructure Engineer');
     expect(text).toContain('Hyderabad City Police, IT Cell');
     expect(text).toContain('Developed software solutions to automate field operations and digitize manual workflows.');
   });
@@ -81,7 +81,7 @@ describe('commands', () => {
   it('neofetch shows real fields and hides a zero repo count', () => {
     const text = output('neofetch');
     expect(text).toContain('Theme: Obsidian');
-    expect(text).toContain('Role: Technical Engineer, Hyderabad City Police, IT Cell');
+    expect(text).toContain('Role: Software Infrastructure Engineer, Hyderabad City Police, IT Cell');
     expect(text).toContain('Uptime: 2 min');
     expect(text).not.toContain('Repos');
     expect(output('neofetch', { env: { ...ctx().env, repoCount: 12 } })).toContain('Repos: 12');

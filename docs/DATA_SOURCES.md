@@ -37,7 +37,7 @@ Every profile field carries one of: **Verified** (from docx), **Derived** (compu
 Type values: Employment, Internship, Volunteering, Leadership, Community. No dates/responsibilities/metrics fabricated.
 
 ### 4.1 Hyderabad City Police — IT Cell
-- Role: Technical Engineer
+- Role: Software Infrastructure Engineer
 - Type: Employment
 - Period: September 2026 – Present
 - Description: Developed software solutions to automate field operations and digitize manual workflows. Built, maintained, and secured IT infrastructure supporting applications across Telangana State Police (TSP), Hyderabad City Police (HCP), and Hyderabad City Security Council (HCSC). Supported application infrastructure operations, troubleshooting, and maintenance to ensure service reliability and operational continuity.
@@ -119,7 +119,7 @@ Cloud & DevOps: AWS Cloud Quest Cloud Practitioner (AWS); OCI 2024 Data Science 
 
 AI/ML: Google Cloud Big Data and ML Fundamentals (Google Cloud); Prompt Design with Vertex AI (Google Cloud); Develop GenAI Apps with Gemini and Streamlit (Google Cloud); Build Real World AI Applications with Gemini and Imagen (Google Cloud).
 
-Databases & Cybersecurity: Foundations of Cybersecurity (Google); Advent of Cyber (TryHackMe); Pre Security (TryHackMe); Understanding Basics of SQL (Coursera).
+Cybersecurity: Foundations of Cybersecurity (Google); Advent of Cyber (TryHackMe); Pre Security (TryHackMe). Understanding Basics of SQL (Coursera) is listed under Cloud & DevOps.
 
 Programming & Development: Crash Course on Python (Google); HTML, JavaScript and Bootstrap (Udemy); DSA with Java (LetsUpgrade).
 

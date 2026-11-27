@@ -1,4 +1,5 @@
 import { profile, site } from './profile';
+import { currentRole } from './work';
 
 export const contact = {
   email: profile.email,
@@ -14,7 +15,7 @@ export const buildVCard = () =>
     'VERSION:3.0',
     'N:Vangala;Vinay Kumar;;;',
     'FN:Vinay Kumar Vangala',
-    'TITLE:Technical Engineer',
+    `TITLE:${currentRole.role}`,
     `EMAIL;TYPE=INTERNET:${contact.email}`,
     ...contact.profiles.map((l) => `URL;TYPE=${l.label}:${l.url}`),
     'ADR;TYPE=WORK:;;;Hyderabad;Telangana;;India',

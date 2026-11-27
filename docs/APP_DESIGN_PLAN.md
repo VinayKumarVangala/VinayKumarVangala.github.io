@@ -120,7 +120,7 @@ Motion shows structure or gives feedback. One feature effect per window. Stagger
 3. B.Tech, Artificial Intelligence and Machine Learning, Sreenidhi Institute of Science and Technology (SNIST), Hyderabad. Expected May 2028.
 
 **Work and training (bullets verbatim from the PDF)**
-1. Technical Engineer, Hyderabad City Police, IT Cell. Sep 2026 to present.
+1. Software Infrastructure Engineer, Hyderabad City Police, IT Cell. Sep 2026 to present.
 2. Infrastructure & Systems Engineering Intern, Medapati Technologies Pvt. Ltd. Jun 2026 to Sep 2026.
 3. Community and Open-Source Contributor, Swecha Telangana. Aug 2025 to present.
 4. AI and DevOps Tech Lead, VISWAM.ai. May 2025 to Jul 2025.
@@ -150,7 +150,7 @@ The landing is the desktop itself. It must make a stranger understand in five se
   1. Eyebrow, mono, accent: `WELCOME TO VK'S WORKSPACE`.
   2. Greeting, mono, muted: "Good morning / afternoon / evening" from the visitor's own clock.
   3. Name, display size, 700, revealed word by word (`BlurText` or `SplitText` style). Text: "Vinay Kumar Vangala".
-  4. Role line, 24px, cycling with `RotatingText`: "Technical Engineer", "AI/ML student", "Backend and infrastructure", "Open-source contributor". Pause on hover; static first item under reduced motion.
+  4. Role line, 24px, cycling with `RotatingText`: "Software Infrastructure Engineer", "AI/ML student", "Backend and infrastructure", "Open-source contributor". Pause on hover; static first item under reduced motion.
   5. Intro paragraph, max 60ch (copy options below, owner picks).
   6. Buttons: primary "Explore my work" (opens Projects), secondary "See my experience", ghost "Resume". Under them a mono hint: `Press Super to search apps`.
   7. Icon row: GitHub, LinkedIn, Mail with tooltips.
@@ -170,8 +170,8 @@ The landing is the desktop itself. It must make a stranger understand in five se
 **Mobile (under 768px):** intro on top, widgets in a horizontal scroll strip, bottom navigation instead of the dock.
 
 **Copy options for the intro (owner chooses; put in `docs/COPY_PROPOSALS.md`):**
-- A: "I'm Vinay, an AI/ML student at SNIST who builds backend systems, cloud infrastructure and AI tools. Right now I'm a Technical Engineer with the Hyderabad City Police IT Cell, automating field operations and keeping police applications running across Telangana. Pull up a window and look around."
-- B: "Hi, I'm Vinay. I build backend services, cloud infrastructure and AI tools, and I'm studying AI/ML at SNIST while working as a Technical Engineer with the Hyderabad City Police IT Cell. Take a look around."
+- A: "I'm Vinay, an AI/ML student at SNIST who builds backend systems, cloud infrastructure and AI tools. Right now I'm a Software Infrastructure Engineer with the Hyderabad City Police IT Cell, automating field operations and keeping police applications running across Telangana. Pull up a window and look around."
+- B: "Hi, I'm Vinay. I build backend services, cloud infrastructure and AI tools, and I'm studying AI/ML at SNIST while working as a Software Infrastructure Engineer with the Hyderabad City Police IT Cell. Take a look around."
 
 Until the owner chooses, use B.
 
