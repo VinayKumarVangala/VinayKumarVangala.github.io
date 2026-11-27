@@ -24,9 +24,9 @@ test('Top panel has launcher, clock, theme, GitHub, settings', async ({
 
 test('Dock has app icons', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('button[title="Home"]')).toBeVisible();
-  await expect(page.locator('button[title="About"]')).toBeVisible();
-  await expect(page.locator('button[title="Settings"]').last()).toBeVisible();
+  await expect(page.locator('button[aria-label="Home"]')).toBeVisible();
+  await expect(page.locator('button[aria-label="About"]')).toBeVisible();
+  await expect(page.locator('button[aria-label="Settings"]').last()).toBeVisible();
 });
 
 test('Launcher opens via click and search works', async ({ page }) => {
@@ -56,14 +56,15 @@ test('Theme switch toggles without error', async ({ page }) => {
 
 test('All dock buttons are visible', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('button[title="Home"]')).toBeVisible();
-  await expect(page.locator('button[title="About"]')).toBeVisible();
-  await expect(page.locator('button[title="Experience"]')).toBeVisible();
-  await expect(page.locator('button[title="Projects"]')).toBeVisible();
-  await expect(page.locator('button[title="Engineering Lab"]')).toBeVisible();
-  await expect(page.locator('button[title="Open Source"]')).toBeVisible();
-  await expect(page.locator('button[title="Knowledge Base"]')).toBeVisible();
-  await expect(page.locator('button[title="Resume"]')).toBeVisible();
-  await expect(page.locator('button[title="Contact"]')).toBeVisible();
-  await expect(page.locator('button[title="Settings"]').last()).toBeVisible();
+  await expect(page.locator('button[aria-label="Home"]')).toBeVisible();
+  await expect(page.locator('button[aria-label="About"]')).toBeVisible();
+  await expect(page.locator('button[aria-label="Experience"]')).toBeVisible();
+  await expect(page.locator('button[aria-label="Projects"]')).toBeVisible();
+  await expect(page.locator('button[aria-label="DSA Lab"]')).toBeVisible();
+  await expect(page.locator('button[aria-label="Stack"]')).toBeVisible();
+  await expect(page.locator('button[aria-label="Open Source"]')).toBeVisible();
+  await expect(page.locator('button[aria-label="Terminal"]')).toBeVisible();
+  await expect(page.locator('button[aria-label="Resume"]')).toBeVisible();
+  await expect(page.locator('button[aria-label="Contact"]')).toBeVisible();
+  await expect(page.locator('button[aria-label="Settings"]').last()).toBeVisible();
 });

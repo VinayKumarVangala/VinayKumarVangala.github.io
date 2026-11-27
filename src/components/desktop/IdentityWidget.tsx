@@ -11,7 +11,12 @@ const interestIcons: Record<string, React.ElementType> = {
   'Cybersecurity': Shield,
 };
 
-export const IdentityWidget = () => {
+interface IdentityWidgetProps {
+  hidden?: boolean;
+}
+
+export const IdentityWidget = ({ hidden }: IdentityWidgetProps) => {
+  if (hidden) return null;
   return (
     <div className="z-10 relative flex flex-col items-center gap-4 p-8 md:p-12 max-w-2xl mx-auto">
       <div className="flex items-center gap-3">

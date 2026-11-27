@@ -25,6 +25,8 @@
   --surface-elevated: var(--color-background-elevated);
   --surface-panel: var(--color-surface);
   --surface-raised: var(--color-surface-raised);
+  --wallpaper-overlay: rgba(0, 0, 0, 0.55);
+  --wallpaper-scrim: rgba(0, 0, 0, 0.45);
   --border: var(--color-border);
   --accent: var(--color-accent);
   --accent-hover: var(--color-accent-hover);

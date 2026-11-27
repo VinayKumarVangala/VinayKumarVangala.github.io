@@ -22,7 +22,7 @@ export const themes: Theme[] = [
   {
     id: 'obsidian',
     label: 'Obsidian',
-    wallpaper: '/media/wallpaper.jpg',
+    wallpaper: '/media/wallpaper-obsidian.webp',
     surfaceBg: '#101312',
     surfaceElevated: '#171C19',
     surfacePanel: '#202725',
@@ -38,7 +38,7 @@ export const themes: Theme[] = [
   {
     id: 'mist',
     label: 'Mist',
-    wallpaper: '/media/wallpaper.jpg',
+    wallpaper: '/media/wallpaper-mist.webp',
     surfaceBg: '#F4F7F5',
     surfaceElevated: '#E9EFEC',
     surfacePanel: '#FFFFFF',
@@ -54,7 +54,7 @@ export const themes: Theme[] = [
   {
     id: 'neon',
     label: 'Neon',
-    wallpaper: '/media/wallpaper.jpg',
+    wallpaper: '/media/wallpaper-neon.webp',
     surfaceBg: '#0B0E10',
     surfaceElevated: '#12181E',
     surfacePanel: '#161E26',
@@ -70,7 +70,7 @@ export const themes: Theme[] = [
   {
     id: 'classic',
     label: 'Classic',
-    wallpaper: '/media/wallpaper.jpg',
+    wallpaper: '/media/wallpaper-classic.webp',
     surfaceBg: '#C0C0C0',
     surfaceElevated: '#A8A8A8',
     surfacePanel: '#FFFFFF',

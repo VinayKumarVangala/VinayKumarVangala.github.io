@@ -1,5 +1,6 @@
 import { useLauncherStore } from '@/stores/launcherStore';
 import { apps } from '@/applications/registry';
+import { AppIcon } from '@/lib/icons';
 import { Search, ArrowUp, ArrowDown } from 'lucide-react';
 
 export interface LauncherProps {
@@ -57,7 +58,7 @@ export const Launcher = ({ onAppOpen }: LauncherProps) => {
         if (e.target === e.currentTarget) setOpen(false);
       }}
     >
-      <div className="w-full max-w-md bg-surface-panel border border-border rounded-2xl shadow-2xl flex flex-col">
+      <div className="w-full max-w-md bg-surface-panel/96 backdrop-blur-sm border border-border rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.7)] flex flex-col">
         <div className="p-4 border-b border-border flex items-center gap-2">
           <Search className="w-5 h-5 text-accent" />
           <input
@@ -68,7 +69,7 @@ export const Launcher = ({ onAppOpen }: LauncherProps) => {
             autoFocus
           />
         </div>
-        <div className="max-h-96 overflow-y-auto">
+        <div className="max-h-96 overflow-y-auto bg-surface-panel/50">
           {results.length === 0 ? (
             <div className="p-6 text-center text-muted-text">
               No results found for "{query}"
@@ -86,7 +87,9 @@ export const Launcher = ({ onAppOpen }: LauncherProps) => {
                       : 'hover:bg-surface-raised'
                   }`}
                 >
-                  <span className="w-6 text-center">{app.icon}</span>
+                  <span className="w-6 text-center">
+                    <AppIcon icon={app.icon} className="w-5 h-5" />
+                  </span>
                   <div className="flex-1">
                     <div className="font-medium">{app.title}</div>
                     <div className="text-[11px] text-muted-text">{app.description}</div>
@@ -96,7 +99,7 @@ export const Launcher = ({ onAppOpen }: LauncherProps) => {
             })
           )}
         </div>
-        <div className="p-3 border-t border-border text-[11px] text-muted-text flex justify-between">
+        <div className="p-3 border-t border-border bg-surface-panel/50 text-[11px] text-muted-text flex justify-between">
           <span>
             <ArrowUp className="w-3 h-3 mr-1 inline" /> /
             <ArrowDown className="w-3 h-3 mr-1 inline" /> navigate
