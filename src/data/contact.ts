@@ -1,11 +1,9 @@
 import { profile, site } from './profile';
 
-const link = (icon: string) => profile.socialLinks.find((l) => l.icon === icon)?.url ?? '';
-
 export const contact = {
   email: profile.email,
-  linkedin: link('linkedin'),
-  github: link('github'),
+  /** Every profile link except email, in the order set in /admin. */
+  profiles: profile.socialLinks.filter((l) => l.icon !== 'mail'),
   supportLine: site.contact.supportLine,
 };
 
@@ -18,8 +16,7 @@ export const buildVCard = () =>
     'FN:Vinay Kumar Vangala',
     'TITLE:Technical Engineer',
     `EMAIL;TYPE=INTERNET:${contact.email}`,
-    `URL;TYPE=LinkedIn:${contact.linkedin}`,
-    `URL;TYPE=GitHub:${contact.github}`,
+    ...contact.profiles.map((l) => `URL;TYPE=${l.label}:${l.url}`),
     'ADR;TYPE=WORK:;;;Hyderabad;Telangana;;India',
     'END:VCARD',
   ].join('\r\n');

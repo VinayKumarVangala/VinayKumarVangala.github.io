@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react';
-import { Activity, Brain, Cloud, Github, Linkedin, Mail, MapPin, Network, Server, ShieldCheck, Terminal } from 'lucide-react';
+import { Activity, Brain, Cloud, MapPin, Network, Server, ShieldCheck, Terminal } from 'lucide-react';
 import photo from '@/generated/profile-photo.json';
 import { bio, focusAreas, location, objective } from '@/data/about';
 import { education } from '@/data/education';
 import { profile } from '@/data/profile';
 import { OrgLogo } from '@/components/shared/OrgLogo';
+import { SocialIcon } from '@/components/shared/SocialIcon';
 import { Tooltip } from '@/components/shared/Tooltip';
 import { SpotlightCard } from '@/components/effects/SpotlightCard';
 import { formatMonth } from '@/lib/dates';
@@ -21,7 +22,6 @@ const FOCUS_ICONS: Record<string, React.ElementType> = {
   Cybersecurity: ShieldCheck,
 };
 
-const SOCIAL_ICONS: Record<string, React.ElementType> = { github: Github, linkedin: Linkedin, mail: Mail };
 
 const photoFile = (photo as { file: string | null }).file;
 const photoUrl = photoFile ? `${import.meta.env.BASE_URL}media/${photoFile}` : null;
@@ -53,7 +53,6 @@ const ProfileCard = () => (
     </div>
     <ul className="relative z-[2] flex gap-1">
       {profile.socialLinks.map((link) => {
-        const Icon = SOCIAL_ICONS[link.icon] ?? Mail;
         return (
           <li key={link.label}>
             <Tooltip text={link.label} side="top">
@@ -63,7 +62,7 @@ const ProfileCard = () => (
                 {...(link.url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                 className="flex h-9 w-9 items-center justify-center rounded-md text-secondary-text transition-colors hover:bg-surface-raised hover:text-primary-text"
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
+                <SocialIcon icon={link.icon} className="h-4 w-4" />
               </a>
             </Tooltip>
           </li>

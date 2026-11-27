@@ -7,7 +7,7 @@ import type { GitHubClient } from './github';
 import { describeError, useRepoJson } from './useRepoFile';
 import { ErrorList, LinesField, Loading, Panel, SaveNotice, TextArea, TextField, type SaveStatus } from './ui';
 
-const ICONS: SocialLink['icon'][] = ['github', 'linkedin', 'mail'];
+const ICONS: SocialLink['icon'][] = ['github', 'linkedin', 'x', 'medium', 'mail'];
 
 const tidySite = (site: SiteCopy): SiteCopy => ({
   ...site,

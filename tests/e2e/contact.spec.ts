@@ -8,11 +8,13 @@ test.beforeEach(async ({ page }) => {
   await page.goto('#/app/contact');
 });
 
-test('three channels with the full email on one line, and no phone number', async ({ page }) => {
+test('five channels, including X and Medium, with the full email on one line, and no phone number', async ({ page }) => {
   const win = page.getByRole('dialog', { name: 'Contact' });
   await expect(win.getByRole('heading', { name: /Say hello/ })).toBeVisible();
   const channels = win.getByRole('list', { name: 'Ways to reach me' }).getByRole('listitem');
-  await expect(channels).toHaveCount(3);
+  await expect(channels).toHaveCount(5);
+  await expect(win.getByRole('link', { name: 'Open X' })).toHaveAttribute('href', 'https://x.com/vinaykumarv_');
+  await expect(win.getByRole('link', { name: 'Open Medium' })).toHaveAttribute('href', 'https://medium.com/@vinaykumarvangala05');
   const email = win.locator('[aria-hidden="true"]', { hasText: 'vinaykumarvangala05@gmail.com' }).first();
   await expect(email).toBeVisible();
   const box = await email.boundingBox();

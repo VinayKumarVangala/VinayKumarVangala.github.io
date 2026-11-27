@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react';
-import { Check, Copy, ExternalLink, Github, Linkedin, Mail, Send, UserPlus } from 'lucide-react';
+import { Check, Copy, ExternalLink, Send, UserPlus } from 'lucide-react';
 import { SpotlightCard } from '@/components/effects/SpotlightCard';
 import { DecryptedText } from '@/components/effects/DecryptedText';
 import { Magnet } from '@/components/effects/Magnet';
 import { Button } from '@/components/shared/Button';
 import { Tooltip } from '@/components/shared/Tooltip';
 import { LeaveNoteForm } from '@/components/shared/LeaveNoteForm';
+import { SocialIcon } from '@/components/shared/SocialIcon';
+import type { SocialLink } from '@/content/schema';
 import { buildVCard, contact } from '@/data/contact';
 import { useElementWidth } from '@/lib/useElementWidth';
 import { cn } from '@/lib/utils';
@@ -15,14 +17,20 @@ interface Channel {
   label: string;
   value: string;
   href: string;
-  icon: React.ElementType;
+  icon: SocialLink['icon'];
   external: boolean;
 }
 
+/** The address shown on a tile: no scheme or "www.", and LinkedIn shortened to in/<name> so it fits. */
+const displayUrl = (url: string) =>
+  url
+    .replace(/^https?:\/\/(www\.)?/, '')
+    .replace(/^linkedin\.com\//, '')
+    .replace(/\/$/, '');
+
 const CHANNELS: Channel[] = [
-  { id: 'email', label: 'Email', value: contact.email, href: `mailto:${contact.email}`, icon: Mail, external: false },
-  { id: 'linkedin', label: 'LinkedIn', value: contact.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\//, ''), href: contact.linkedin, icon: Linkedin, external: true },
-  { id: 'github', label: 'GitHub', value: contact.github.replace(/^https?:\/\//, ''), href: contact.github, icon: Github, external: true },
+  { id: 'email', label: 'Email', value: contact.email, href: `mailto:${contact.email}`, icon: 'mail', external: false },
+  ...contact.profiles.map((l) => ({ id: l.icon, label: l.label, value: displayUrl(l.url), href: l.url, icon: l.icon, external: true })),
 ];
 
 const copyText = async (value: string) => {
@@ -37,7 +45,6 @@ const copyText = async (value: string) => {
 const ChannelTile = ({ channel, compact }: { channel: Channel; compact: boolean }) => {
   const [hovered, setHovered] = useState(false);
   const [copied, setCopied] = useState(false);
-  const Icon = channel.icon;
   const isEmail = channel.id === 'email';
 
   const onCopy = async () => {
@@ -70,7 +77,7 @@ const ChannelTile = ({ channel, compact }: { channel: Channel; compact: boolean 
         className={cn('flex min-h-[72px] items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-surface px-4 py-3', compact && 'flex-wrap')}
       >
         <span className="relative z-[2] flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-surface-raised text-accent">
-          <Icon className="h-5 w-5" aria-hidden="true" />
+          <SocialIcon icon={channel.icon} className="h-5 w-5" />
         </span>
         <span className="relative z-[2] min-w-0 flex-1">
           <span className="meta-label block">{channel.label}</span>

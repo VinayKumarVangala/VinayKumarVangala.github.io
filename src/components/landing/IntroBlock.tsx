@@ -1,12 +1,11 @@
-import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/shared/Button';
+import { SocialIcon } from '@/components/shared/SocialIcon';
 import { Tooltip } from '@/components/shared/Tooltip';
 import { socialLinks } from '@/data/social-links';
 import { landingCopy } from '@/data/landing';
 import { openApp } from '@/lib/openApp';
 import { cn } from '@/lib/utils';
-
-const SOCIAL_ICONS: Record<string, React.ElementType> = { github: Github, linkedin: Linkedin, mail: Mail };
 
 export const greetingFor = (hour: number) => {
   if (hour < 12) return 'Good morning';
@@ -56,7 +55,6 @@ export const IntroBlock = ({ entrance }: { entrance: boolean }) => {
       </div>
       <ul className={cn('mt-5 flex items-center gap-1', rise(440).className)} style={rise(440).style}>
         {socialLinks.map((link) => {
-          const Icon = SOCIAL_ICONS[link.icon] ?? Mail;
           const external = !link.url.startsWith('mailto:');
           return (
             <li key={link.label}>
@@ -67,7 +65,7 @@ export const IntroBlock = ({ entrance }: { entrance: boolean }) => {
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className="flex h-10 w-10 items-center justify-center rounded-md text-secondary-text transition-colors hover:bg-surface-raised/70 hover:text-primary-text"
                 >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+                  <SocialIcon icon={link.icon} className="h-5 w-5" />
                 </a>
               </Tooltip>
             </li>

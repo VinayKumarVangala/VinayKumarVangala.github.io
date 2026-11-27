@@ -85,7 +85,7 @@ export interface SkillGroup {
 export interface SocialLink {
   label: string;
   url: string;
-  icon: 'github' | 'linkedin' | 'mail';
+  icon: 'github' | 'linkedin' | 'x' | 'medium' | 'mail';
 }
 
 export interface SiteCopy {

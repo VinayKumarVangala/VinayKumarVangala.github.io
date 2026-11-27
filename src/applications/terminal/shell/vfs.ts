@@ -84,10 +84,8 @@ const certificationFiles = Object.fromEntries(
 );
 
 const contactLines = () => {
-  const email = profile.email;
-  const linkedin = profile.socialLinks.find((l) => l.icon === 'linkedin')?.url ?? '';
-  const github = profile.socialLinks.find((l) => l.icon === 'github')?.url ?? '';
-  return [`Email     ${email}`, `LinkedIn  ${linkedin}`, `GitHub    ${github}`, 'Location  Hyderabad, Telangana'].join('\n');
+  const links = profile.socialLinks.filter((l) => l.icon !== 'mail').map((l) => `${l.label.padEnd(10)}${l.url}`);
+  return [`Email     ${profile.email}`, ...links, 'Location  Hyderabad, Telangana'].join('\n');
 };
 
 export const createFileSystem = (): FsNode =>
