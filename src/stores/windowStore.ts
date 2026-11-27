@@ -1,5 +1,6 @@
 import { create } from 'zustand';
-import { WindowState } from '@/types';
+import type { WindowState } from '@/types';
+import { clampRect, isMobileViewport, type Rect, type Viewport } from '@/lib/windowGeometry';
 
 type WindowStore = {
   windows: WindowState[];
@@ -11,11 +12,15 @@ type WindowStore = {
   restoreWindow: (windowId: string) => void;
   maximizeWindow: (windowId: string) => void;
   focusWindow: (windowId: string) => void;
-  updatePosition: (windowId: string, position: { x: number; y: number }) => void;
-  updateDimensions: (windowId: string, dimensions: { width: number; height: number }) => void;
+  setWindowRect: (windowId: string, rect: Rect) => void;
+  clampAll: (viewport: Viewport) => void;
+  minimizeAll: () => void;
   getWindow: (windowId: string) => WindowState | undefined;
   isOpen: (appId: string) => boolean;
 };
+
+const update = (windows: WindowState[], windowId: string, patch: (w: WindowState) => Partial<WindowState>) =>
+  windows.map((w) => (w.windowId === windowId ? { ...w, ...patch(w) } : w));
 
 export const useWindowStore = create<WindowStore>((set, get) => ({
   windows: [],
@@ -24,79 +29,58 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
 
   openWindow: (window) =>
     set((state) => {
+      const zIndex = state.zIndexCounter + 1;
       const existing = state.windows.find((w) => w.windowId === window.windowId);
-      if (existing && !existing.isOpen) {
-        return {
-          windows: state.windows.map((w) =>
-            w.windowId === window.windowId
-              ? { ...w, isOpen: true, isMinimized: false, zIndex: state.zIndexCounter + 1 }
-              : w
-          ),
-          focusedWindowId: window.windowId,
-          zIndexCounter: state.zIndexCounter + 1,
-        };
-      }
-      if (existing) {
-        return {
-          focusedWindowId: window.windowId,
-          windows: state.windows.map((w) =>
-            w.windowId === window.windowId
-              ? { ...w, zIndex: state.zIndexCounter + 1 }
-              : w
-          ),
-          zIndexCounter: state.zIndexCounter + 1,
-        };
-      }
-      return {
-        windows: [...state.windows, { ...window, zIndex: state.zIndexCounter + 1 }],
-        focusedWindowId: window.windowId,
-        zIndexCounter: state.zIndexCounter + 1,
-      };
+      const windows = existing
+        ? update(state.windows, window.windowId, (w) => ({
+            isOpen: true,
+            isMinimized: false,
+            zIndex,
+            ...(w.isOpen ? {} : { position: window.position, dimensions: window.dimensions, isMaximized: window.isMaximized }),
+          }))
+        : [...state.windows, { ...window, zIndex }];
+      return { windows, focusedWindowId: window.windowId, zIndexCounter: zIndex };
     }),
 
   closeWindow: (windowId) =>
     set((state) => ({
-      windows: state.windows.map((w) =>
-        w.windowId === windowId ? { ...w, isOpen: false, isMinimized: false } : w
-      ),
+      windows: update(state.windows, windowId, () => ({ isOpen: false, isMinimized: false })),
       focusedWindowId: state.focusedWindowId === windowId ? null : state.focusedWindowId,
     })),
 
   minimizeWindow: (windowId) =>
     set((state) => ({
-      windows: state.windows.map((w) =>
-        w.windowId === windowId ? { ...w, isMinimized: true, isMaximized: false } : w
-      ),
+      windows: update(state.windows, windowId, () => ({ isMinimized: true })),
       focusedWindowId: state.focusedWindowId === windowId ? null : state.focusedWindowId,
     })),
 
   restoreWindow: (windowId) =>
-    set((state) => ({
-      windows: state.windows.map((w) =>
-        w.windowId === windowId
-          ? {
-              ...w,
-              isMinimized: false,
-              isOpen: true,
-              dimensions: w.previousDimensions ?? w.dimensions,
-            }
-          : w
-      ),
-      focusedWindowId: windowId,
-    })),
+    set((state) => {
+      const zIndex = state.zIndexCounter + 1;
+      return {
+        windows: update(state.windows, windowId, (w) =>
+          w.isMinimized
+            ? { isMinimized: false, isOpen: true, zIndex }
+            : {
+                isMaximized: false,
+                position: w.previousPosition ?? w.position,
+                dimensions: w.previousDimensions ?? w.dimensions,
+                zIndex,
+              },
+        ),
+        focusedWindowId: windowId,
+        zIndexCounter: zIndex,
+      };
+    }),
 
   maximizeWindow: (windowId) =>
     set((state) => ({
-      windows: state.windows.map((w) =>
-        w.windowId === windowId
-          ? {
-              ...w,
-              isMaximized: true,
-              isMinimized: false,
-              previousDimensions: w.dimensions,
-            }
-          : w
-      ),
+      windows: update(state.windows, windowId, (w) => ({
+        isMaximized: true,
+        isMinimized: false,
+        previousPosition: w.position,
+        previousDimensions: w.dimensions,
+      })),
       focusedWindowId: windowId,
     })),
 
@@ -104,31 +88,44 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
     set((state) => {
       const win = state.windows.find((w) => w.windowId === windowId);
       if (!win) return state;
+      if (state.focusedWindowId === windowId && win.zIndex === state.zIndexCounter) return state;
+      const zIndex = state.zIndexCounter + 1;
       return {
         focusedWindowId: windowId,
-        windows: state.windows.map((w) =>
-          w.windowId === windowId ? { ...w, zIndex: state.zIndexCounter + 1 } : w
-        ),
-        zIndexCounter: state.zIndexCounter + 1,
+        windows: update(state.windows, windowId, () => ({ zIndex })),
+        zIndexCounter: zIndex,
       };
     }),
 
-  updatePosition: (windowId, position) =>
+  setWindowRect: (windowId, rect) =>
     set((state) => ({
-      windows: state.windows.map((w) =>
-        w.windowId === windowId ? { ...w, position, isMaximized: false } : w
-      ),
+      windows: update(state.windows, windowId, () => ({
+        position: { x: rect.x, y: rect.y },
+        dimensions: { width: rect.width, height: rect.height },
+        isMaximized: false,
+      })),
     })),
 
-  updateDimensions: (windowId, dimensions) =>
+  clampAll: (viewport) =>
     set((state) => ({
-      windows: state.windows.map((w) =>
-        w.windowId === windowId ? { ...w, dimensions, isMaximized: false } : w
-      ),
+      windows: state.windows.map((w) => {
+        const rect = clampRect({ ...w.position, ...w.dimensions }, viewport);
+        return {
+          ...w,
+          position: { x: rect.x, y: rect.y },
+          dimensions: { width: rect.width, height: rect.height },
+          isMaximized: isMobileViewport(viewport) ? true : w.isMaximized,
+        };
+      }),
+    })),
+
+  minimizeAll: () =>
+    set((state) => ({
+      windows: state.windows.map((w) => (w.isOpen ? { ...w, isMinimized: true } : w)),
+      focusedWindowId: null,
     })),
 
   getWindow: (windowId) => get().windows.find((w) => w.windowId === windowId),
 
-  isOpen: (appId) =>
-    get().windows.some((w) => w.appId === appId && w.isOpen && !w.isMinimized),
+  isOpen: (appId) => get().windows.some((w) => w.appId === appId && w.isOpen && !w.isMinimized),
 }));

@@ -115,3 +115,4 @@ export const apps = [
 ] as const;
 
 export const appById = new Map(apps.map((a) => [a.id, a]));
+export type AppId = (typeof apps)[number]['id'];

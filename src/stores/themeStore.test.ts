@@ -1,22 +1,25 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { useThemeStore } from './themeStore';
+import { useThemeStore, loadSavedTheme } from './themeStore';
 import { themes } from '@/data/themes';
 
 beforeEach(() => {
   vi.restoreAllMocks();
+  localStorage.clear();
   useThemeStore.setState({ themeId: 'obsidian' });
 });
 
 describe('Theme Store', () => {
-  it('defaults to obsidian theme', () => {
+  it('defaults to obsidian when nothing is saved', () => {
+    expect(loadSavedTheme()).toBe('obsidian');
     expect(useThemeStore.getState().themeId).toBe('obsidian');
   });
 
-  it('setTheme updates and persists to localStorage', () => {
+  it('setTheme updates state, persists, and writes data-theme on <html>', () => {
     const setItemSpy = vi.spyOn(Storage.prototype, 'setItem');
     useThemeStore.getState().setTheme('mist');
     expect(useThemeStore.getState().themeId).toBe('mist');
     expect(setItemSpy).toHaveBeenCalledWith('vk-theme', 'mist');
+    expect(document.documentElement.dataset.theme).toBe('mist');
   });
 
   it('getTheme returns the matching theme object', () => {
@@ -26,11 +29,11 @@ describe('Theme Store', () => {
   });
 
   it('ignores invalid saved theme values', () => {
-    vi.spyOn(Storage.prototype, 'getItem').mockReturnValue('not-a-theme');
-    // create a fresh store isn't possible easily; just verify themes list
-    expect(themes.some((t) => t.id === 'obsidian')).toBe(true);
-    expect(themes.some((t) => t.id === 'mist')).toBe(true);
-    expect(themes.some((t) => t.id === 'neon')).toBe(true);
-    expect(themes.some((t) => t.id === 'classic')).toBe(true);
+    localStorage.setItem('vk-theme', 'not-a-theme');
+    expect(loadSavedTheme()).toBe('obsidian');
+  });
+
+  it('defines exactly the four themes', () => {
+    expect(themes.map((t) => t.id)).toEqual(['obsidian', 'mist', 'neon', 'classic']);
   });
 });

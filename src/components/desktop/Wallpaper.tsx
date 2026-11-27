@@ -1,20 +1,17 @@
-export const Wallpaper = () => {
-  const baseUrl = import.meta.env.BASE_URL || '/';
-
-  return (
-    <>
-      <img
-        src={`${baseUrl}media/wallpaper.jpg`}
-        alt=""
-        className="fixed inset-0 z-0 w-full h-full object-cover"
-        aria-hidden="true"
-      />
-      <div
-        className="fixed inset-0 z-0"
-        style={{
-          background: 'linear-gradient(90deg, var(--wallpaper-scrim) 72%, transparent)',
-        }}
-      />
-    </>
-  );
-};
+export const Wallpaper = () => (
+  <div aria-hidden="true" className="fixed inset-0 z-0 bg-background">
+    <img
+      src={`${import.meta.env.BASE_URL}media/wallpaper.jpg`}
+      alt=""
+      decoding="async"
+      fetchPriority="high"
+      className="h-full w-full object-cover"
+    />
+    <div
+      className="absolute inset-0"
+      style={{
+        background: 'linear-gradient(90deg, rgb(var(--scrim-rgb) / 0.72) 0%, rgb(var(--scrim-rgb) / 0) 70%)',
+      }}
+    />
+  </div>
+);

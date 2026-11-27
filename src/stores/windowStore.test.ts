@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { useWindowStore } from './windowStore';
-import { act } from 'react-dom/test-utils';
+import { act } from 'react';
 
 const baseWindow = {
   windowId: 'win-home',
@@ -109,15 +109,57 @@ describe('Window Store', () => {
     expect(get().isOpen('home')).toBe(true);
   });
 
-  it('increments zIndex on focus', () => {
-    const { openWindow, focusWindow } = get();
+  it('raises a background window above the others on focus', () => {
     act(() => {
-      openWindow(baseWindow);
+      get().openWindow(baseWindow);
+      get().openWindow({ ...baseWindow, windowId: 'win-about', appId: 'about' });
     });
-    const firstZ = get().windows[0].zIndex;
+    const aboutZ = get().getWindow('win-about')!.zIndex;
     act(() => {
-      focusWindow('win-home');
+      get().focusWindow('win-home');
     });
-    expect(get().windows[0].zIndex).toBeGreaterThan(firstZ);
+    expect(get().getWindow('win-home')!.zIndex).toBeGreaterThan(aboutZ);
+  });
+
+  it('re-opening a minimized window brings it back', () => {
+    act(() => {
+      get().openWindow(baseWindow);
+      get().minimizeWindow('win-home');
+      get().openWindow(baseWindow);
+    });
+    expect(get().windows[0].isMinimized).toBe(false);
+    expect(get().focusedWindowId).toBe('win-home');
+  });
+
+  it('restoring a maximized window returns its previous rect', () => {
+    act(() => {
+      get().openWindow(baseWindow);
+      get().maximizeWindow('win-home');
+      get().restoreWindow('win-home');
+    });
+    const w = get().windows[0];
+    expect(w.isMaximized).toBe(false);
+    expect(w.position).toEqual({ x: 100, y: 100 });
+    expect(w.dimensions).toEqual({ width: 700, height: 500 });
+  });
+
+  it('clampAll pulls windows back inside a smaller viewport', () => {
+    act(() => {
+      get().openWindow({ ...baseWindow, position: { x: 1200, y: 700 } });
+      get().clampAll({ width: 1024, height: 768 });
+    });
+    const w = get().windows[0];
+    expect(w.position.x + w.dimensions.width).toBeLessThanOrEqual(1024 - 16);
+    expect(w.position.y + w.dimensions.height).toBeLessThanOrEqual(768 - 88);
+  });
+
+  it('minimizeAll hides every open window', () => {
+    act(() => {
+      get().openWindow(baseWindow);
+      get().openWindow({ ...baseWindow, windowId: 'win-about', appId: 'about' });
+      get().minimizeAll();
+    });
+    expect(get().windows.every((w) => w.isMinimized)).toBe(true);
+    expect(get().focusedWindowId).toBeNull();
   });
 });

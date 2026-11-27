@@ -29,12 +29,6 @@ const README_FILENAMES = [
   'README.txt',
 ];
 
-// Targeted repo files to inspect (never download everything)
-const TARGET_FILES = ['package.json', 'requirements.txt', 'Dockerfile', 'docker-compose.yml', 'LICENSE'];
-
-// Rate limit thresholds
-const RATE_LIMIT_WARNING = 100;
-const RATE_LIMIT_CRITICAL = 10;
 
 interface GitHubUser {
   login: string;
@@ -191,7 +185,6 @@ async function fetchRepoReadme(repo: GitHubRepo): Promise<{ content: string | nu
 function categorizeRepo(repo: GitHubRepo, readme: string | null): string[] {
   const cats: string[] = [];
   const text = `${repo.name} ${repo.description || ''} ${readme || ''} ${repo.topics.join(' ')}`.toLowerCase();
-  const lang = (repo.language || '').toLowerCase();
 
   const rules: [string, RegExp[]][] = [
     ['Backend', [/\bapi\b/, /\bexpress\b/, /\bfastapi\b/, /\bflask\b/, /\bbackend\b/, /\brest\b/]],

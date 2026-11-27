@@ -11,7 +11,6 @@ export const Tooltip = ({ text, children }: TooltipProps) => {
       role="tooltip"
       aria-label={text}
       className="relative inline-block"
-      {...(children as any).props}
     >
       {React.cloneElement(children as React.ReactElement, {
         'aria-label': text,

@@ -28,13 +28,6 @@ function check(condition: boolean, msg: string) {
   }
 }
 
-function warn(condition: boolean, msg: string) {
-  if (!condition) {
-    warnings.push(msg);
-    process.stdout.write(`  [WARN] ${msg}\n`);
-  }
-}
-
 async function main() {
   process.stdout.write('=== Content Validation ===\n\n');
 
@@ -70,7 +63,6 @@ async function main() {
 
   // 3. Resume link
   process.stdout.write('\n3. Resume link...\n');
-  const resumePath = join(ROOT, 'public', 'resume');
   const mediaResume = join(ROOT, 'media', 'VANGALA VINAY KUMAR.pdf');
   check(existsSync(mediaResume), 'Resume PDF exists at media/VANGALA VINAY KUMAR.pdf');
 

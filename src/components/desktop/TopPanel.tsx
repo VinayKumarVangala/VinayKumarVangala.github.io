@@ -1,58 +1,71 @@
-import { LayoutDashboard, Moon, Sun, Github, Settings } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { LayoutGrid, Moon, Sun, Github, Settings } from 'lucide-react';
 import { useThemeStore } from '@/stores/themeStore';
 import { useLauncherStore } from '@/stores/launcherStore';
+import { openApp } from '@/lib/openApp';
 
 export interface TopPanelProps {
   currentAppTitle?: string;
-  onLauncherClick?: () => void;
 }
 
-export const TopPanel = ({ currentAppTitle, onLauncherClick }: TopPanelProps) => {
-  const { themeId, setTheme } = useThemeStore();
-  const { setOpen: setLauncherOpen } = useLauncherStore();
+const useNow = (intervalMs: number) => {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), intervalMs);
+    return () => window.clearInterval(id);
+  }, [intervalMs]);
+  return now;
+};
 
-  const now = new Date();
-  const dateString = now.toLocaleDateString(undefined, {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  });
-  const timeString = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+const panelButton =
+  'flex h-8 w-8 items-center justify-center rounded text-secondary-text transition-colors hover:bg-surface-raised hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
 
-  const isDark = themeId === 'obsidian' || themeId === 'neon';
+export const TopPanel = ({ currentAppTitle }: TopPanelProps) => {
+  const theme = useThemeStore((s) => s.getTheme());
+  const setTheme = useThemeStore((s) => s.setTheme);
+  const setLauncherOpen = useLauncherStore((s) => s.setOpen);
+  const now = useNow(15_000);
+
+  const date = now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  const time = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  const nextTheme = theme.isDark ? 'mist' : 'obsidian';
+  const themeLabel = `Theme: ${theme.label}. Switch to ${nextTheme === 'mist' ? 'Mist' : 'Obsidian'}`;
 
   return (
-    <header className="fixed top-0 left-0 right-0 h-12 z-50 border-b border-border bg-surface-bg/90 backdrop-blur-md flex items-center justify-between px-4">
-      <div className="flex items-center gap-3">
+    <header className="fixed left-0 right-0 top-0 z-50 flex h-12 items-center justify-between border-b border-border bg-background/85 px-3 backdrop-blur-md">
+      <div className="flex min-w-0 items-center gap-3">
         <button
-          onClick={() => {
-            setLauncherOpen(true);
-            onLauncherClick?.();
-          }}
+          type="button"
+          onClick={() => setLauncherOpen(true)}
           aria-label="Open application launcher"
-          className="p-2 rounded-md hover:bg-surface-raised transition-colors"
+          title="Applications"
+          className={panelButton}
         >
-          <LayoutDashboard className="w-5 h-5 text-accent" />
+          <LayoutGrid className="h-[18px] w-[18px] text-accent" />
         </button>
         {currentAppTitle && (
-          <span className="text-xs text-muted-text truncate max-w-[200px]">
+          <span className="hidden max-w-[220px] truncate text-[13px] font-semibold text-primary-text sm:inline">
             {currentAppTitle}
           </span>
         )}
       </div>
-      <div className="flex items-center gap-2 text-xs font-mono text-muted-text">
-        <span>{dateString}</span>
-        <span className="mx-1">·</span>
-        <span>{timeString}</span>
-      </div>
-      <div className="flex items-center gap-2">
+      <time
+        dateTime={now.toISOString()}
+        className="absolute left-1/2 -translate-x-1/2 font-mono text-xs tabular-nums text-secondary-text"
+      >
+        <span className="hidden sm:inline">{date} · </span>
+        {time}
+      </time>
+      <div className="flex items-center gap-1">
         <button
-          onClick={() => setTheme(themeId === 'obsidian' ? 'mist' : 'obsidian')}
-          aria-label="Switch theme"
-          title="Switch theme"
-          className="p-2 rounded-md hover:bg-surface-raised transition-colors"
+          type="button"
+          onClick={() => setTheme(nextTheme)}
+          aria-label={themeLabel}
+          title={themeLabel}
+          data-theme-state={theme.id}
+          className={panelButton}
         >
-          {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          {theme.isDark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
         </button>
         <a
           href="https://github.com/VinayKumarVangala"
@@ -60,17 +73,12 @@ export const TopPanel = ({ currentAppTitle, onLauncherClick }: TopPanelProps) =>
           rel="noopener noreferrer"
           aria-label="GitHub profile"
           title="GitHub"
-          className="p-2 rounded-md hover:bg-surface-raised transition-colors"
+          className={panelButton}
         >
-          <Github className="w-4 h-4" />
+          <Github className="h-4 w-4" />
         </a>
-        <button
-          onClick={() => setLauncherOpen(true)}
-          aria-label="Open settings"
-          title="Settings"
-          className="p-2 rounded-md hover:bg-surface-raised transition-colors"
-        >
-          <Settings className="w-4 h-4" />
+        <button type="button" onClick={() => openApp('settings')} aria-label="Open settings" title="Settings" className={panelButton}>
+          <Settings className="h-4 w-4" />
         </button>
       </div>
     </header>

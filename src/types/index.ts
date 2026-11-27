@@ -95,6 +95,6 @@ export interface AppRegistration {
   alias: string[];
   description: string;
   category: string;
-  lazy: () => Promise<{ default: React.ComponentType<any> }>;
+  lazy: () => Promise<{ default: React.ComponentType }>;
   singleton: boolean;
 }

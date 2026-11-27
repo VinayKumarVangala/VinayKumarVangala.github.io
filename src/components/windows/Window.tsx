@@ -1,227 +1,218 @@
-import React, { Suspense, useEffect, useState } from 'react';
-import { Maximize, X, Minus } from 'lucide-react';
+import { Suspense, lazy, useCallback, useEffect, useRef, type ComponentType, type LazyExoticComponent } from 'react';
+import { Copy, Minus, Square, X } from 'lucide-react';
+import { useWindowStore } from '@/stores/windowStore';
+import { appById, type AppId } from '@/applications/registry';
+import { MIN_WINDOW, clampRect, currentViewport, getWorkspace, isMobileViewport, type Rect } from '@/lib/windowGeometry';
+import { cn } from '@/lib/utils';
 
-const MOBILE_BREAKPOINT = 768;
+const KEYBOARD_STEP = 16;
+
+const lazyComponents = new Map<string, LazyExoticComponent<ComponentType>>();
+
+const componentFor = (appId: string) => {
+  const cached = lazyComponents.get(appId);
+  if (cached) return cached;
+  const app = appById.get(appId as AppId);
+  if (!app) return null;
+  const component = lazy(app.lazy as () => Promise<{ default: ComponentType }>);
+  lazyComponents.set(appId, component);
+  return component;
+};
+
+type Gesture = { kind: 'move' | 'resize'; pointerId: number; startX: number; startY: number; start: Rect; rect: Rect };
 
 interface WindowProps {
   windowId: string;
-  appId: string;
-  title: string;
-  lazy: () => Promise<{ default: React.ComponentType<any> }>;
-  isOpen: boolean;
-  isMinimized: boolean;
-  isMaximized: boolean;
-  isActive: boolean;
-  position: { x: number; y: number };
-  dimensions: { width: number; height: number };
-  zIndex: number;
-  onClose: () => void;
-  onMinimize: () => void;
-  onMaximize: () => void;
-  onRestore: () => void;
-  onFocus: () => void;
-  onUpdatePosition: (position: { x: number; y: number }) => void;
-  onUpdateDimensions: (dimensions: { width: number; height: number }) => void;
 }
 
-export const Window = ({
-  title,
-  lazy,
-  isOpen,
-  isMinimized,
-  isMaximized,
-  isActive,
-  position,
-  dimensions,
-  zIndex,
-  onClose,
-  onMinimize,
-  onMaximize,
-  onRestore,
-  onFocus,
-  onUpdatePosition,
-  onUpdateDimensions,
-}: WindowProps) => {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const headerRef = React.useRef<HTMLDivElement>(null);
-  const [mobile, setMobile] = useState<boolean>(typeof window !== 'undefined' && window.innerWidth < MOBILE_BREAKPOINT);
+export const Window = ({ windowId }: WindowProps) => {
+  const win = useWindowStore((s) => s.windows.find((w) => w.windowId === windowId));
+  const isActive = useWindowStore((s) => s.focusedWindowId === windowId);
+  const ref = useRef<HTMLDivElement>(null);
+  const gesture = useRef<Gesture | null>(null);
+
+  const actions = useWindowStore.getState();
+
+  const applyRect = (rect: Rect) => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.left = `${rect.x}px`;
+    el.style.top = `${rect.y}px`;
+    el.style.width = `${rect.width}px`;
+    el.style.height = `${rect.height}px`;
+  };
 
   useEffect(() => {
-    const onResize = () => setMobile(window.innerWidth < MOBILE_BREAKPOINT);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
+    if (win?.isOpen && !win.isMinimized) ref.current?.focus({ preventScroll: true });
+  }, [win?.isOpen, win?.isMinimized]);
 
-  const cbRef = React.useRef({
-    onFocus,
-    onClose,
-    onMinimize,
-    onMaximize,
-    onRestore,
-    onUpdatePosition,
-    onUpdateDimensions,
-  });
-  cbRef.current = { onFocus, onClose, onMinimize, onMaximize, onRestore, onUpdatePosition, onUpdateDimensions };
-
-  const LazyComponent = React.useMemo(() => React.lazy(lazy), [lazy]);
-
-  React.useEffect(() => {
-    if (isOpen && !isMinimized) {
-      cbRef.current.onFocus();
-      ref.current?.focus();
-    }
-  }, [isOpen, isMinimized]);
-
-  const handleMouseDown = React.useCallback(
-    (e: React.MouseEvent) => {
-      if (mobile) return;
-      if (!headerRef.current?.contains(e.target as Node)) return;
-      cbRef.current.onFocus();
-      const startX = e.clientX;
-      const startY = e.clientY;
-      const win = ref.current!;
-      const startLeft = position.x;
-      const startTop = position.y;
-      const panelHeight = 48;
-      const dockBuffer = 80;
-
-      const clampPosition = (left: number, top: number) => {
-        const maxLeft = window.innerWidth - win.offsetWidth - 24;
-        const maxTop = window.innerHeight - win.offsetHeight - dockBuffer;
-        return {
-          x: Math.max(24, Math.min(left, maxLeft)),
-          y: Math.max(panelHeight + 12, Math.min(top, maxTop)),
-        };
-      };
-
-      const onMove = (ev: MouseEvent) => {
-        if (isMaximized) return;
-        const nextLeft = startLeft + ev.clientX - startX;
-        const nextTop = startTop + ev.clientY - startY;
-        const clamped = clampPosition(nextLeft, nextTop);
-        win.style.left = `${clamped.x}px`;
-        win.style.top = `${clamped.y}px`;
-        cbRef.current.onUpdatePosition({ x: clamped.x, y: clamped.y });
-      };
-      const onUp = () => {
-        window.removeEventListener('mousemove', onMove);
-        window.removeEventListener('mouseup', onUp);
-      };
-      window.addEventListener('mousemove', onMove);
-      window.addEventListener('mouseup', onUp);
-    },
-    [isMaximized, position.x, position.y]
-  );
-
-  const MIN_WIDTH = 480;
-  const MIN_HEIGHT = 360;
-
-  const handleResizeDown = React.useCallback(
-    (e: React.PointerEvent) => {
-      if (mobile || isMaximized) return;
+  const beginGesture = useCallback(
+    (kind: Gesture['kind']) => (e: React.PointerEvent<HTMLElement>) => {
+      const current = useWindowStore.getState().getWindow(windowId);
+      if (!current || e.button !== 0) return;
+      if (current.isMaximized || isMobileViewport(currentViewport())) return;
+      if (kind === 'move' && (e.target as HTMLElement).closest('button')) return;
       e.preventDefault();
-      const win = ref.current!;
-      const startX = e.clientX;
-      const startY = e.clientY;
-      const startWidth = dimensions.width;
-      const startHeight = dimensions.height;
-      win.setPointerCapture(e.pointerId);
-
-      const onMove = (ev: PointerEvent) => {
-        let nextWidth = startWidth + ev.clientX - startX;
-        let nextHeight = startHeight + ev.clientY - startY;
-        nextWidth = Math.max(MIN_WIDTH, Math.min(nextWidth, window.innerWidth - win.offsetLeft - 24));
-        nextHeight = Math.max(MIN_HEIGHT, Math.min(nextHeight, window.innerHeight - win.offsetTop - 88));
-        win.style.width = `${nextWidth}px`;
-        win.style.height = `${nextHeight}px`;
-        cbRef.current.onUpdateDimensions({ width: nextWidth, height: nextHeight });
-      };
-      const onUp = () => {
-        win.releasePointerCapture(e.pointerId);
-        window.removeEventListener('pointermove', onMove);
-        window.removeEventListener('pointerup', onUp);
-      };
-      window.addEventListener('pointermove', onMove);
-      window.addEventListener('pointerup', onUp);
+      useWindowStore.getState().focusWindow(windowId);
+      const start = { ...current.position, ...current.dimensions };
+      e.currentTarget.setPointerCapture(e.pointerId);
+      gesture.current = { kind, pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, start, rect: start };
     },
-    [mobile, isMaximized, dimensions.width, dimensions.height]
+    [windowId],
   );
 
-  const isMaximizedStyle = isMaximized
-    ? mobile
-      ? { top: 0, left: 0, right: 0, bottom: 0, width: 'auto', height: 'auto' }
-      : { top: 48, left: 0, right: 0, bottom: 64, width: 'auto', height: 'auto' }
-    : {
-        top: position.y,
-        left: position.x,
-        width: dimensions.width,
-        height: dimensions.height,
-      };
+  const onGestureMove = (e: React.PointerEvent<HTMLElement>) => {
+    const g = gesture.current;
+    if (!g || g.pointerId !== e.pointerId) return;
+    const dx = e.clientX - g.startX;
+    const dy = e.clientY - g.startY;
+    const next =
+      g.kind === 'move'
+        ? { ...g.start, x: g.start.x + dx, y: g.start.y + dy }
+        : resizeWithinWorkspace(g.start, dx, dy);
+    g.rect = clampRect(next, currentViewport());
+    applyRect(g.rect);
+  };
+
+  const endGesture = (e: React.PointerEvent<HTMLElement>) => {
+    const g = gesture.current;
+    if (!g || g.pointerId !== e.pointerId) return;
+    e.currentTarget.releasePointerCapture(e.pointerId);
+    gesture.current = null;
+    useWindowStore.getState().setWindowRect(windowId, g.rect);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!e.altKey || !win || win.isMaximized) return;
+    const delta = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!delta) return;
+    e.preventDefault();
+    const [dx, dy] = delta.map((d) => d * KEYBOARD_STEP);
+    const start = { ...win.position, ...win.dimensions };
+    const next = e.shiftKey
+      ? { ...start, width: start.width + dx, height: start.height + dy }
+      : { ...start, x: start.x + dx, y: start.y + dy };
+    actions.setWindowRect(windowId, clampRect(next, currentViewport()));
+  };
+
+  if (!win || !win.isOpen) return null;
+  const Body = componentFor(win.appId);
+  if (!Body) return null;
+
+  const viewport = currentViewport();
+  const maximizedRect = getWorkspace(viewport);
+  const frame = win.isMaximized
+    ? maximizedRect
+    : { ...win.position, ...win.dimensions };
+  const mobile = isMobileViewport(viewport);
+  const maximized = win.isMaximized || mobile;
 
   return (
-    <div
+    <section
       ref={ref}
       tabIndex={-1}
-      className={`fixed rounded-xl flex flex-col overflow-hidden backdrop-blur-sm ${
-        isMaximized ? '' : ''
-      } ${isActive ? 'border border-accent/60 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.7)]' : 'border border-border shadow-lg'}`}
+      role="dialog"
+      aria-label={win.title}
+      data-window-id={windowId}
+      onPointerDownCapture={() => actions.focusWindow(windowId)}
+      onKeyDown={onKeyDown}
+      className={cn(
+        'window-enter fixed flex flex-col overflow-hidden border bg-surface outline-none',
+        maximized ? 'rounded-none' : 'rounded-lg',
+        isActive ? 'border-accent/50' : 'border-border',
+      )}
       style={{
-        zIndex,
-        display: isOpen ? 'flex' : 'none',
-        opacity: isMinimized ? 0 : 1,
-        backgroundColor: 'var(--surface-panel)',
-        ...isMaximizedStyle,
+        zIndex: win.zIndex,
+        display: win.isMinimized ? 'none' : 'flex',
+        left: frame.x,
+        top: frame.y,
+        width: frame.width,
+        height: frame.height,
+        boxShadow: 'var(--shadow-window)',
       }}
-      onMouseDown={handleMouseDown}
     >
-      <div
-        ref={headerRef}
-        className={`flex items-center justify-between px-4 py-2.5 border-b border-border bg-surface-elevated/90 backdrop-blur-md cursor-default select-none ${
-          isActive ? 'border-b-accent/80' : 'border-b-border/60'
-        }`}
+      <header
+        onPointerDown={beginGesture('move')}
+        onPointerMove={onGestureMove}
+        onPointerUp={endGesture}
+        onPointerCancel={endGesture}
+        onDoubleClick={() => (win.isMaximized ? actions.restoreWindow(windowId) : actions.maximizeWindow(windowId))}
+        className={cn(
+          'flex h-10 shrink-0 select-none items-center justify-between border-b pl-4 pr-1.5',
+          'bg-background-elevated',
+          isActive ? 'border-accent/30' : 'border-border',
+        )}
+        style={{ touchAction: 'none' }}
       >
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-primary-text">{title}</span>
+        <h2 className={cn('truncate text-[13px] font-semibold', isActive ? 'text-primary-text' : 'text-muted-text')}>
+          {win.title}
+        </h2>
+        <div className="flex items-center gap-0.5">
+          <TitleButton label="Minimize" onClick={() => actions.minimizeWindow(windowId)}>
+            <Minus className="h-4 w-4" />
+          </TitleButton>
+          {!mobile && (
+            <TitleButton
+              label={win.isMaximized ? 'Restore' : 'Maximize'}
+              onClick={() => (win.isMaximized ? actions.restoreWindow(windowId) : actions.maximizeWindow(windowId))}
+            >
+              {win.isMaximized ? <Copy className="h-3.5 w-3.5" /> : <Square className="h-3.5 w-3.5" />}
+            </TitleButton>
+          )}
+          <TitleButton label="Close" danger onClick={() => actions.closeWindow(windowId)}>
+            <X className="h-4 w-4" />
+          </TitleButton>
         </div>
-        <div className="flex items-center gap-1">
-          <button
-            onClick={cbRef.current.onMinimize}
-            aria-label="Minimize"
-            className="w-6 h-6 rounded hover:bg-surface-raised flex items-center justify-center text-xs"
-            title="Minimize"
-          >
-            <Minus className="w-3 h-3" />
-          </button>
-          <button
-            onClick={isMaximized ? cbRef.current.onRestore : cbRef.current.onMaximize}
-            aria-label={isMaximized ? 'Restore' : 'Maximize'}
-            className="w-6 h-6 rounded hover:bg-surface-raised flex items-center justify-center text-xs"
-            title={isMaximized ? 'Restore' : 'Maximize'}
-          >
-            <Maximize className="w-3 h-3" />
-          </button>
-          <button
-            onClick={cbRef.current.onClose}
-            aria-label="Close"
-            className="w-6 h-6 rounded hover:bg-error hover:text-white flex items-center justify-center text-xs"
-            title="Close"
-          >
-            <X className="w-3 h-3" />
-          </button>
-        </div>
-      </div>
-      <div className="flex-1 overflow-auto p-4 bg-surface-panel">
-        <Suspense fallback={<div className="p-4 text-muted-text">Loading {title}...</div>}>
-          <LazyComponent />
+      </header>
+      <div data-app={win.appId} className="app-body relative min-h-0 flex-1 overflow-auto">
+        <Suspense fallback={<div className="p-4 font-mono text-xs text-muted-text">Loading</div>}>
+          <Body />
         </Suspense>
       </div>
-      {!isMaximized && !mobile && (
+      {!maximized && (
         <div
-          onPointerDown={handleResizeDown}
-          className="absolute right-0 bottom-0 w-6 h-6 cursor-se-resize"
+          aria-hidden="true"
+          onPointerDown={beginGesture('resize')}
+          onPointerMove={onGestureMove}
+          onPointerUp={endGesture}
+          onPointerCancel={endGesture}
+          className="absolute bottom-0 right-0 h-4 w-4 cursor-se-resize"
           style={{ touchAction: 'none' }}
         />
       )}
-    </div>
+    </section>
   );
 };
+
+/** Grows from the bottom-right corner while the top-left corner stays put. */
+const resizeWithinWorkspace = (start: Rect, dx: number, dy: number): Rect => {
+  const workspace = getWorkspace(currentViewport());
+  return {
+    ...start,
+    width: Math.max(MIN_WINDOW.width, Math.min(start.width + dx, workspace.x + workspace.width - start.x)),
+    height: Math.max(MIN_WINDOW.height, Math.min(start.height + dy, workspace.y + workspace.height - start.y)),
+  };
+};
+
+interface TitleButtonProps {
+  label: string;
+  danger?: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}
+
+const TitleButton = ({ label, danger, onClick, children }: TitleButtonProps) => (
+  <button
+    type="button"
+    aria-label={label}
+    title={label}
+    onClick={onClick}
+    className={cn(
+      'flex h-7 w-7 items-center justify-center rounded text-muted-text transition-colors',
+      'hover:bg-surface-raised hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent',
+      danger && 'hover:bg-error hover:text-accent-contrast',
+    )}
+  >
+    {children}
+  </button>
+);

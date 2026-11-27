@@ -10,7 +10,6 @@ beforeEach(() => {
 describe('Settings Store', () => {
   it('has default settings', () => {
     const s = useSettingsStore.getState().settings;
-    expect(s.theme).toBe('obsidian');
     expect(s.soundEffects).toBe(false);
     expect(s.dockVisible).toBe(true);
     expect(s.reducedMotion).toBe(false);
@@ -21,7 +20,6 @@ describe('Settings Store', () => {
     useSettingsStore.getState().updateSettings({ soundEffects: true });
     const s = useSettingsStore.getState().settings;
     expect(s.soundEffects).toBe(true);
-    expect(s.theme).toBe('obsidian'); // unchanged
     expect(setItemSpy).toHaveBeenCalledWith(
       'vk-settings',
       expect.stringContaining('"soundEffects":true')

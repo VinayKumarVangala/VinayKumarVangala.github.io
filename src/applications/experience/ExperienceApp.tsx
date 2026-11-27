@@ -12,6 +12,7 @@ const engagementColors: EngagementColor = {
 };
 
 export const ExperienceApp = () => {
+  const [expandedId, setExpandedId] = React.useState<string | null>(null);
   return (
     <div className="h-full overflow-y-auto p-6 gap-4">
       <div className="flex flex-col gap-6">
@@ -20,14 +21,14 @@ export const ExperienceApp = () => {
           const dateRange = isCurrent
             ? `${entry.startDate} – Present`
             : `${entry.startDate} – ${entry.endDate}`;
-          const [expanded, setExpanded] = React.useState(false);
+          const expanded = expandedId === entry.id;
           return (
             <Card
               key={entry.id}
               raised
               padded
               className="cursor-pointer group hover:bg-surface-raised transition-colors border-b-0 mb-0"
-              onClick={() => setExpanded(!expanded)}
+              onClick={() => setExpandedId(expanded ? null : entry.id)}
             >
               <div className="flex items-center justify-between gap-3">
                 <div>

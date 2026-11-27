@@ -1,8 +1,6 @@
 import { apps } from '@/applications/registry';
 import { AppIcon } from '@/lib/icons';
 
-export interface DesktopShortcutsProps {}
-
 export const DesktopShortcuts = () => {
   return (
     <div className="absolute bottom-8 left-8 flex flex-col gap-4 z-20">

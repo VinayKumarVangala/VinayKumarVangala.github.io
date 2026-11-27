@@ -75,7 +75,7 @@ export const KnowledgeBaseApp = () => {
               <div className="flex items-center gap-2 text-xs text-muted-text mt-1">
                 <Badge variant="muted">{article?.category}</Badge>
                 <span>{article?.readTime}</span>
-                <span>{new Date(article?.date!).toLocaleDateString()}</span>
+                <span>{new Date(article?.date ?? '').toLocaleDateString()}</span>
               </div>
             </div>
             <Button

@@ -1,8 +1,6 @@
 import { create } from 'zustand';
 
 type Settings = {
-  theme: string;
-  wallpaper: string;
   reducedMotion: boolean;
   soundEffects: boolean;
   dockVisible: boolean;
@@ -11,8 +9,6 @@ type Settings = {
 };
 
 const defaultSettings: Settings = {
-  theme: 'obsidian',
-  wallpaper: '/media/wallpaper.jpg',
   reducedMotion: false,
   soundEffects: false,
   dockVisible: true,

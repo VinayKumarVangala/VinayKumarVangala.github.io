@@ -1,105 +1,42 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { DesktopShell } from '@/components/desktop/DesktopShell';
 import Dock from '@/components/dock/Dock';
 import { Launcher } from '@/components/launcher/Launcher';
 import { WindowManager } from '@/components/windows/WindowManager';
 import { useWindowStore } from '@/stores/windowStore';
 import { useThemeStore } from '@/stores/themeStore';
-import { useDockStore } from '@/stores/dockStore';
-import { apps, appById } from '@/applications/registry';
+import { apps } from '@/applications/registry';
 import { AppIcon } from '@/lib/icons';
+import { openApp } from '@/lib/openApp';
 
-const surfaceVars: Record<string, string> = {
-  '--surface-bg': 'surfaceBg',
-  '--surface-elevated': 'surfaceElevated',
-  '--surface-panel': 'surfacePanel',
-  '--surface-raised': 'surfaceRaised',
-  '--border': 'border',
-  '--accent': 'accent',
-  '--accent-hover': 'accentHover',
-  '--text-primary': 'textPrimary',
-  '--text-secondary': 'textSecondary',
-  '--text-muted': 'textMuted',
-  '--shadow': 'shadow',
+const APP_HASH = /^#\/app\/([^/?#]+)$/;
+
+const launch = (appId: string) => {
+  if (openApp(appId)) window.history.replaceState(null, '', `#/app/${appId}`);
 };
 
 export const App = () => {
-  const themeId = useThemeStore((state) => state.themeId);
-
-  useEffect(() => {
-    const theme = useThemeStore.getState().getTheme();
-    const root = document.documentElement;
-    for (const [cssVar, key] of Object.entries(surfaceVars)) {
-      root.style.setProperty(cssVar, theme[key as keyof typeof theme]);
-    }
-  }, [themeId]);
-
-  const [currentAppTitle, setCurrentAppTitle] = useState<string | undefined>();
-
-  const handleAppOpen = (appId: string) => {
-    const app = appById.get(appId as (typeof apps)[number]['id']);
-    if (!app) return;
-    setCurrentAppTitle(app.title);
-    const winId = `win-${appId}`;
-    const { openWindow, focusWindow, isOpen } = useWindowStore.getState();
-    if (isOpen(appId)) {
-      focusWindow(winId);
-      return;
-    }
-    const mobile = window.innerWidth < 768;
-    const openCount = useWindowStore
-      .getState()
-      .windows.filter((w) => w.isOpen && !w.isMinimized).length;
-    const isHome = appId === 'home';
-    const widthPercent = isHome ? 0.78 : 0.70;
-    const heightPercent = isHome ? 0.78 : 0.75;
-    const cascadeOffset = 28;
-    const offset = openCount * cascadeOffset;
-    const width = mobile
-      ? window.innerWidth
-      : Math.max(480, Math.min(960, Math.floor(window.innerWidth * widthPercent)));
-    const height = mobile
-      ? window.innerHeight
-      : Math.max(360, Math.min(720, Math.floor(window.innerHeight * heightPercent)));
-    const panelHeight = 48;
-    const dockBuffer = 80;
-    const workspaceWidth = window.innerWidth;
-    const workspaceHeight = window.innerHeight - panelHeight - dockBuffer;
-    const centeredX = Math.max(24, Math.floor((workspaceWidth - width) / 2));
-    const centeredY = Math.max(panelHeight + 12, Math.floor((workspaceHeight - height) / 2) + panelHeight);
-    const x = mobile
-      ? 0
-      : Math.min(centeredX + offset, Math.max(24, window.innerWidth - width - 24));
-    const y = mobile
-      ? 0
-      : Math.min(centeredY + offset, Math.max(panelHeight + 12, window.innerHeight - height - dockBuffer));
-    openWindow({
-      windowId: winId,
-      appId,
-      title: app.title,
-      position: { x, y },
-      dimensions: { width, height },
-      zIndex: 10,
-      isOpen: true,
-      isMinimized: false,
-      isMaximized: mobile,
-    });
-    window.location.hash = `#/app/${appId}`;
-  };
+  const isDarkTheme = useThemeStore((s) => s.getTheme().isDark);
+  const runningAppIds = useWindowStore(
+    useShallow((s) => s.windows.filter((w) => w.isOpen).map((w) => w.appId)),
+  );
+  const focusedTitle = useWindowStore(
+    (s) => s.windows.find((w) => w.windowId === s.focusedWindowId && w.isOpen && !w.isMinimized)?.title,
+  );
 
   useEffect(() => {
     const openFromHash = () => {
-      const match = window.location.hash.match(/^#\/app\/([^/?#]+)$/);
-      if (match) {
-        handleAppOpen(match[1]);
-      }
+      const match = window.location.hash.match(APP_HASH);
+      if (match) openApp(match[1]);
     };
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.ctrlKey && e.altKey && e.key === 't') {
+      if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 't') {
         e.preventDefault();
-        handleAppOpen('terminal');
+        launch('terminal');
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -109,22 +46,20 @@ export const App = () => {
     };
   }, []);
 
-  const { activeAppId } = useDockStore((state) => ({ activeAppId: state.activeAppId }));
-
   const dockItems = apps.map((app) => ({
-    icon: <AppIcon icon={app.icon} className="w-5 h-5" />,
+    icon: <AppIcon icon={app.icon} className="h-5 w-5" />,
     label: app.title,
-    active: activeAppId === app.id,
-    onClick: () => handleAppOpen(app.id),
+    active: runningAppIds.includes(app.id),
+    onClick: () => launch(app.id),
     dividerBefore: app.id === 'settings',
   }));
 
   return (
-    <div className="relative w-full h-full overflow-hidden">
-      <DesktopShell currentAppTitle={currentAppTitle} />
+    <div className="relative h-full w-full overflow-hidden">
+      <DesktopShell currentAppTitle={focusedTitle} />
       <WindowManager />
-      <Dock items={dockItems} />
-      <Launcher onAppOpen={handleAppOpen} />
+      <Dock items={dockItems} theme={isDarkTheme ? 'dark' : 'light'} accentColor="var(--color-accent)" />
+      <Launcher onAppOpen={launch} />
     </div>
   );
 };

@@ -164,7 +164,7 @@ function DockMenu({
     onDismiss: DockMenuProps['onDismiss'];
     onBack: DockMenuProps['onBack'];
     onExited: DockMenuProps['onExited'];
-  }>({} as any);
+  }>({ onSelect, onDismiss, onBack, onExited });
   const [active, setActive] = useState(-1);
   const [sub, setSub] = useState<{ index: number; keyboard: boolean; edge: { left: number; right: number; top: number } } | null>(null);
   const [blink, setBlink] = useState(false);
@@ -945,7 +945,7 @@ export default function Dock({
     pressRef.current = null;
   };
 
-  const startPress = (event: any, index: number) => {
+  const startPress = (event: React.PointerEvent<HTMLButtonElement>, index: number) => {
     endPress();
     const target = event.currentTarget as Element | null;
     const press = { id: event.pointerId, x: event.clientX, y: event.clientY, timer: 0, cleanup: () => {} };
