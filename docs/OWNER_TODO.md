@@ -5,7 +5,7 @@ Facts and files only the owner can supply. The site shows nothing (or a placehol
 ## Files to drop in (no code change needed)
 
 - [ ] Profile photo: `public/media/profile.jpg`. About and the landing show a monogram until it exists.
-- [ ] Organisation logos in `public/media/orgs/<slug>.{svg,webp,png,jpg}`. Present: `c3`, `sdc`, `sarc`, `hcp-it-cell`, `swecha`, `viswam-ai`, `sv-global`. Missing: `medapati`, `snist`, `gie`, `st-patricks`, `aws`, `oracle`, `google-cloud`, `google`, `tryhackme`, `ibm`, `geeksforgeeks`, `coursera`, `udemy`, `letsupgrade`. Run `npm run dev` or `npm run build` after adding files.
+- [ ] Organisation logos in `public/media/orgs/<slug>.{svg,webp,png,jpg}`. All work, community and education logos are present. Missing (certificate issuers only): `aws`, `oracle`, `google-cloud`, `google`, `tryhackme`, `ibm`, `geeksforgeeks`, `coursera`, `udemy`, `letsupgrade`. Run `npm run dev` or `npm run build` after adding files.
 - [ ] `media/VK Logo.png` is not used yet. Say where it belongs (favicon, About photo placeholder, or neither).
 - [ ] Project screenshots (optional): `public/media/projects/<project-id>.webp` replaces the generated cover.
 
