@@ -8,7 +8,7 @@ const APPS: Array<{ id: string; title: string; unique: string }> = [
   { id: 'open-source', title: 'Open Source', unique: 'Swecha Telangana' },
   { id: 'terminal', title: 'Terminal', unique: 'vinay@workspace: ~' },
   { id: 'resume', title: 'Resume', unique: 'At a glance' },
-  { id: 'contact', title: 'Contact', unique: 'Get in touch' },
+  { id: 'contact', title: 'Contact', unique: 'Say hello' },
   { id: 'settings', title: 'Settings', unique: 'Reset workspace' },
 ];
 

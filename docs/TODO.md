@@ -11,7 +11,7 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - [x] 7. Terminal
 - [x] 8. Projects (README tab appears once the sync writes sanitized `readmeHtml` per repo; task 9)
 - [x] 9. Open Source (sync verified against the live API on 27 Nov 2026, with a token)
-- [ ] 10. Contact, Resume, Settings
+- [x] 10. Contact, Resume, Settings (tiling mode and widget reset wait for task 16; density setting dropped because nothing used it)
 - [ ] 11. DSA Lab
 - [ ] 12. Stack
 - [ ] 13. Blog

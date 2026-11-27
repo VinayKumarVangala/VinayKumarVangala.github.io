@@ -10,6 +10,14 @@ Copy the owner has not written yet. Each entry has two options; the marked defau
 **B (live)**
 > Hi, I'm Vinay. I build backend services, cloud infrastructure and AI tools, and I'm studying AI/ML at SNIST while working as a Technical Engineer with the Hyderabad City Police IT Cell. Take a look around.
 
+## Contact supporting line (`src/data/contact.ts`)
+
+**A (live)**
+> I read every message.
+
+**B**
+> Opportunities, collaborations and questions are all welcome here.
+
 ## Landing role line (`src/data/landing.ts`)
 
 Live: Technical Engineer · AI/ML student · Backend and infrastructure · Open-source contributor. Replace or reorder freely; the first item is what visitors with reduced motion see.

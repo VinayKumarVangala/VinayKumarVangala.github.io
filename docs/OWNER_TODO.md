@@ -11,7 +11,6 @@ Facts and files only the owner can supply. The site shows nothing (or a placehol
 ## Facts
 
 - [ ] The resume PDF (`public/resume/Vinay-Kumar-Vangala-Resume.pdf`) contains your phone number. The site never shows it in its own UI (the mobile preview image has it removed), but the embedded and downloadable PDF does. Replace the PDF with a version without the number if you want it off the site entirely, then regenerate the preview.
-
 - [ ] Education start years for the B.Tech, Diploma and ICSE (`src/data/education.ts`). The Experience chart shows completion milestones until then.
 - [ ] Start and end months for the C³, SDC and SARC roles (`src/data/community.ts`).
 - [ ] Hugging Face Space URLs for Corpus Collection Engine and Gatekeeper (`src/data/projects.ts`, `demoUrl`).
