@@ -270,7 +270,7 @@ export const Visualizers = () => {
   );
 
   const inspector = (
-    <aside aria-label="Inspector" className={cn('flex min-h-0 flex-col', wide ? 'border-l border-border' : 'border-t border-border')}>
+    <aside aria-label="Inspector" className={cn('flex flex-col', wide ? 'min-h-0 border-l border-border' : 'shrink-0 border-t border-border')}>
       <div role="tablist" aria-label="Inspector" className="flex gap-1 border-b border-border px-3">
         {(
           [
@@ -340,7 +340,7 @@ export const Visualizers = () => {
   return (
     <div ref={rootRef} className={cn('h-full', wide ? 'grid grid-cols-[200px_minmax(0,1fr)_300px]' : 'flex flex-col overflow-y-auto')}>
       {topicPicker}
-      <section aria-label={`${topic.label} visualizer`} className="flex min-h-0 min-w-0 flex-col">
+      <section aria-label={`${topic.label} visualizer`} className={cn('flex min-w-0 flex-col', wide ? 'min-h-0' : 'shrink-0')}>
         <div className={cn('min-h-0 flex-1 p-4', !wide && 'h-[320px] flex-none')}>{canvas}</div>
         {legend && <div className="px-4 pb-2">{legend}</div>}
         {controls}

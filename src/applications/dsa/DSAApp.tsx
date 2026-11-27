@@ -16,7 +16,7 @@ export const DSAApp = () => {
   const [view, setView] = useState<View>('visualizers');
   return (
     <div className="flex h-full flex-col">
-      <div role="tablist" aria-label="DSA Lab" className="flex shrink-0 gap-1 border-b border-border px-3">
+      <div role="tablist" aria-label="DSA Lab" className="flex shrink-0 gap-1 overflow-x-auto border-b border-border px-3">
         {VIEWS.map((v) => (
           <button
             key={v.id}
@@ -27,7 +27,7 @@ export const DSAApp = () => {
             aria-controls={`dsa-panel-${v.id}`}
             onClick={() => setView(v.id)}
             className={cn(
-              '-mb-px border-b-2 px-3 py-2 font-mono text-xs uppercase tracking-[0.06em] transition-colors',
+              '-mb-px whitespace-nowrap border-b-2 px-3 py-2 font-mono text-xs uppercase tracking-[0.06em] transition-colors',
               view === v.id ? 'border-accent text-primary-text' : 'border-transparent text-muted-text hover:text-primary-text',
             )}
           >
