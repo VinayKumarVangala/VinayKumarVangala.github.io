@@ -10,8 +10,7 @@ Facts and files only the owner can supply. The site shows nothing (or a placehol
 
 ## Admin page
 
-- [ ] Create a fine-grained token at https://github.com/settings/personal-access-tokens/new: repository access "Only select repositories" > this repository, permission "Contents: Read and write", an expiry you are comfortable with. Paste it at `<site>/admin/`. Revoke it on GitHub if a device is lost.
-- [ ] The admin commits to branch `v2`, which the deploy workflow publishes. If you change the deploy branch, change `DEFAULT_TARGET` in `src/admin/github.ts`.
+- [ ] Follow `docs/ADMIN_Manual.md` (kept on your machine only, not in the repository) to create the access token for /admin.
 - [ ] Confirm the issuer and group chosen for the three new certificates (ADK, Multimodal RAG, AWS Academy Data Engineering), in /admin > Certifications.
 
 ## Facts

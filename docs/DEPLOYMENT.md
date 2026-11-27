@@ -1,7 +1,6 @@
 # Deployment — VK's Workspace
 
-**Status:** Phase 0 — Draft  
-**Last updated:** 2026-11-26
+**Last updated:** 2026-11-27
 
 ## 1. GitHub Pages Compatibility
 
@@ -34,7 +33,7 @@ Hash-based routing is used (`#/app/home`, etc.) so GitHub Pages serves `index.ht
 
 ## 4. GitHub Actions — Deploy (`.github/workflows/deploy.yml`)
 
-Triggers: push to deployment branch + `workflow_dispatch` (manual).
+Triggers: push to `v2` + `workflow_dispatch` (manual). Pages is set to build from GitHub Actions, and the `github-pages` environment allows the `v2` branch.
 
 Steps:
 
@@ -43,19 +42,20 @@ Steps:
 3. Run linting (`npm run lint`).
 4. Run type checks (`npm run typecheck` / `tsc --noEmit`).
 5. Run tests (`npm test`).
-6. Build the project (`npm run build`).
-7. Upload the generated static artifact.
-8. Deploy to GitHub Pages using official `actions/deploy-pages`.
+6. Validate content (`npm run validate:content`).
+7. Build the project (`npm run build`), which refreshes GitHub and DSA data first.
+8. Upload the generated static artifact.
+9. Deploy to GitHub Pages using official `actions/deploy-pages`.
 
 Uses least-privilege permissions (`contents: read`, `pages: write`, `id-token: write`). Pinned action versions. Deployment does not proceed if build or validation fails.
 
 ## 5. GitHub Actions — Project Data Sync (optional, `.github/workflows/sync-github.yml`)
 
-Separate workflow to refresh GitHub project metadata periodically, with manual execution available. Runs `npm run sync:github`, commits updated `src/generated/` JSON if changed. No tokens embedded in application source; uses repository `GITHUB_TOKEN` or a scoped secret for the sync only.
+Daily, plus manual runs. Runs `npm run sync:github` and `npm run sync:dsa`, and commits `src/generated/` JSON if it changed. No tokens embedded in application source; both workflows use only the built-in `GITHUB_TOKEN`; the repository defines no other secrets.
 
 ## 6. Assets
 
-- Wallpaper: locally stored, optimized, under `public/assets/`.
+- Wallpaper: optimised copies under `public/media/`; the full-size original stays out of the repository.
 - Resume PDF: under `public/resume/` (predictable path); placeholder if absent.
 - No dependence on external image services for the primary background.
 

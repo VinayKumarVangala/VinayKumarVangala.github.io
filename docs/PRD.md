@@ -45,7 +45,7 @@ All profile content is sourced from `Vangala Vinay Kumar.docx` (owner's resume).
 | LinkedIn | linkedin.com/in/vinay-kumar-vangala | docx | Verified |
 | GitHub | github.com/VinayKumarVangala | docx | Verified |
 | Portfolio | vinaykumarvangala.github.io | docx | Verified |
-| Mobile | +91 8121007035 | docx | Verified |
+| Mobile | Not recorded here; never published | docx | Withheld |
 | Education — B.Tech AI & ML | May 2028, Sreenidhi Institute of Science and Technology, Hyderabad | docx | Verified |
 | Education — Diploma Cloud & Big Data | April 2025, Government Institute of Electronics, Secunderabad | docx | Verified |
 | Education — High School ICSE | May 2022, St. Patrick's High School, Secunderabad | docx | Verified |

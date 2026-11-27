@@ -19,7 +19,7 @@ test('five channels, including X and Medium, with the full email on one line, an
   await expect(email).toBeVisible();
   const box = await email.boundingBox();
   expect(box!.height).toBeLessThan(24);
-  await expect(win).not.toContainText('8121007035');
+  await expect(win).not.toContainText(/\+91|(^|[^\w])[6-9]\d{4}\s?\d{5}(?!\w)/);
   await expect(win.getByText('No contact form', { exact: false })).toHaveCount(0);
 });
 

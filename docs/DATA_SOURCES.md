@@ -16,7 +16,7 @@ Every profile field carries one of: **Verified** (from docx), **Derived** (compu
 | LinkedIn | linkedin.com/in/vinay-kumar-vangala | docx | Verified |
 | GitHub | github.com/VinayKumarVangala | docx | Verified |
 | Portfolio | vinaykumarvangala.github.io | docx | Verified |
-| Mobile | +91 8121007035 | docx | Verified |
+| Mobile | Not recorded here; never published | docx | Withheld |
 
 ## 3. Education
 

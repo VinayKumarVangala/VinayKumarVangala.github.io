@@ -28,7 +28,6 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - The wallpaper scrim is stronger than the plan's 0.72 to 0 gradient (0.9 to 0.8 across the intro, clear by 75%, flat 0.8 under 1100px): the plan values left the intro unreadable over this wallpaper. `--scrim-strength` is ready for the Settings slider.
 
 - Projects match synced repositories by name (case and punctuation ignored). If a repo name differs from the project name, add an explicit mapping in `src/applications/projects/projectModel.ts`.
-- `public/media/wallpaper-{obsidian,mist,neon,classic}.webp` are unused solid-colour placeholders; delete them.
-- Root `media/wallpaper.jpg` is the 10 MB original; the site serves the re-encoded `public/media/wallpaper.jpg`.
+- Owner originals (`media/`, the resume `.docx`) and `docs/ADMIN_Manual.md` are gitignored and live only on the owner's machine.
 - /admin (`admin/index.html`, `src/admin/`) is a second Vite entry: 11 KB gzipped, plus the 112 KB Markdown preview chunk loaded only when a post is previewed. It ships `unified`/`rehype` to the admin page only, never to the site. It commits through the GitHub contents API; every save is one commit, and CI validation rejects content the schema refuses.
 - The admin has no image upload for blog posts yet; add images under `public/media/blog/` by commit and reference them in Markdown.

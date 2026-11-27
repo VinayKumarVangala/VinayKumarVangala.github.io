@@ -44,6 +44,6 @@ describe('resume data integrity', () => {
 
   it('never includes a phone number', () => {
     const text = JSON.stringify({ projects, certifications, work, education, communityRoles, skillGroups });
-    expect(text).not.toMatch(/\+91|8121007035/);
+    expect(text).not.toMatch(/\+91|(^|[^\w])[6-9]\d{4}\s?\d{5}(?!\w)/);
   });
 });

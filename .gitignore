@@ -43,3 +43,24 @@ test-artifacts/
 src/generated/blog/
 public/rss.xml
 public/sitemap-blog.xml
+
+# Secrets and keys (never commit; the site needs none, CI uses the built-in GITHUB_TOKEN)
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+secrets/
+.secrets/
+credentials*.json
+.dev.vars
+.wrangler/
+
+# Owner-only material, kept on this machine
+docs/ADMIN_Manual.md
+Progress.md
+*.docx
+# Original, full-size media; the site serves the optimised copies in public/
+/media/
