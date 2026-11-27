@@ -15,6 +15,8 @@
  */
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { projects } from '../src/data/projects';
+import { matchRepo } from '../src/lib/repoMatch';
 import { GitHubClient } from './github/client';
 import { renderReadme } from './github/readme';
 import {
@@ -90,7 +92,7 @@ const main = async () => {
     write('github-profile.json', {
       login: user.login,
       name: user.name,
-      bio: user.bio,
+      bio: user.bio?.replace(/\s+/g, ' ').trim() || null,
       followers: user.followers,
       public_repos: user.public_repos,
       html_url: user.html_url,
@@ -105,17 +107,26 @@ const main = async () => {
     const repos = toRepositories(rawRepos, LOGIN);
     write('repositories.json', { repositories: repos, last_synced: syncedAt, status: 'synced' });
 
+    // READMEs only for the resume projects: nothing else displays them, and they ship in the Projects chunk.
+    const projectRepos = new Set(projects.flatMap((p) => matchRepo(p, repos)?.id ?? []));
+    // A section is written only when every request in it succeeded; a partial result would replace good data.
     const readmes: Record<string, { readmeHtml: string }> = {};
     const languages: Array<Record<string, number>> = [];
+    let readmesComplete = true;
+    let languagesComplete = true;
     for (const repo of repos) {
-      const branch = rawRepos.find((r) => r.name === repo.id)?.default_branch ?? 'main';
-      const markdown = await client.getRaw(`/repos/${LOGIN}/${repo.id}/readme`);
-      if (markdown) readmes[repo.id] = { readmeHtml: await renderReadme(markdown, repo.repoUrl, branch) };
+      if (projectRepos.has(repo.id)) {
+        const branch = rawRepos.find((r) => r.name === repo.id)?.default_branch ?? 'main';
+        const markdown = await client.getRaw(`/repos/${LOGIN}/${repo.id}/readme`);
+        if (markdown === undefined) readmesComplete = false;
+        else if (markdown) readmes[repo.id] = { readmeHtml: await renderReadme(markdown, repo.repoUrl, branch) };
+      }
       const bytes = await client.get<Record<string, number>>(`/repos/${LOGIN}/${repo.id}/languages`);
       if (bytes) languages.push(bytes);
+      else languagesComplete = false;
     }
-    write('project-details.json', { projects: readmes, last_synced: syncedAt, status: 'synced' });
-    write('languages.json', { languages: toLanguageShare(languages), last_synced: syncedAt, status: 'synced' });
+    if (readmesComplete) write('project-details.json', { projects: readmes, last_synced: syncedAt, status: 'synced' });
+    if (languagesComplete) write('languages.json', { languages: toLanguageShare(languages), last_synced: syncedAt, status: 'synced' });
   }
 
   const search = async (type: 'pr' | 'issue') =>

@@ -14,13 +14,13 @@ interface CardProps {
 }
 
 const RepoFacts = ({ project }: { project: ProjectView }) =>
-  project.repo && (project.repo.stars > 0 || project.repo.language) ? (
+  project.repository && (project.repository.stars > 0 || project.repository.language) ? (
     <span className="flex items-center gap-3 font-mono text-[11px] text-muted-text">
-      {project.repo.language && <span>{project.repo.language}</span>}
-      {project.repo.stars > 0 && (
+      {project.repository.language && <span>{project.repository.language}</span>}
+      {project.repository.stars > 0 && (
         <span className="flex items-center gap-1">
           <Star className="h-3 w-3" aria-hidden="true" />
-          {project.repo.stars}
+          {project.repository.stars}
         </span>
       )}
     </span>

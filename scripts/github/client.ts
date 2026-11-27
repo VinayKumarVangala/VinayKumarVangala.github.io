@@ -34,13 +34,22 @@ export class GitHubClient {
     }
   }
 
-  /** Raw file body (README markdown), or null when missing. */
-  async getRaw(path: string): Promise<string | null> {
+  /**
+   * Raw file body (README markdown). `null` means the file does not exist (404);
+   * `undefined` means the request failed, so callers can keep their previous data.
+   */
+  async getRaw(path: string): Promise<string | null | undefined> {
     try {
       const res = await fetch(`${API}${path}`, { headers: this.headers('application/vnd.github.raw+json') });
-      return res.ok ? await res.text() : null;
-    } catch {
-      return null;
+      if (res.status === 404) return null;
+      if (!res.ok) {
+        this.errors.push(`${res.status} ${path}${res.headers.get('x-ratelimit-remaining') === '0' ? ' (rate limit reached)' : ''}`);
+        return undefined;
+      }
+      return await res.text();
+    } catch (error) {
+      this.errors.push(`network error ${path}: ${(error as Error).message}`);
+      return undefined;
     }
   }
 

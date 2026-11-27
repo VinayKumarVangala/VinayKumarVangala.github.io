@@ -69,10 +69,10 @@ export const ProjectDetail = ({ project, narrow, onClose }: ProjectDetailProps) 
             <span className="rounded-sm border border-warning/60 px-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-warning">In progress</span>
           )}
         </div>
-        {(project.repo || project.demoUrl) && (
+        {(project.repository || project.demoUrl) && (
           <div className="flex flex-wrap gap-2">
-            {project.repo && (
-              <a href={project.repo.repoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-3 text-[13px] font-medium text-primary-text hover:bg-surface-raised">
+            {project.repository && (
+              <a href={project.repository.repoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-3 text-[13px] font-medium text-primary-text hover:bg-surface-raised">
                 <Github className="h-4 w-4" aria-hidden="true" /> View repository
               </a>
             )}

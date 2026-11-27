@@ -10,6 +10,8 @@ export interface ProjectEntry {
   inProgress?: boolean;
   /** Deployed demo, for example a Hugging Face Space. */
   demoUrl?: string;
+  /** GitHub repository name, when it differs from the project name. */
+  repo?: string;
 }
 
 export const projects: ProjectEntry[] = [
@@ -22,6 +24,7 @@ export const projects: ProjectEntry[] = [
     ],
     stack: ['Python', 'OpenCV', 'AWS (IAM, EC2, S3)', 'Flask'],
     category: ['AI/ML', 'Cloud'],
+    repo: 'FacialAttendance_AWS',
   },
   {
     id: 'remote-desktop-controller',

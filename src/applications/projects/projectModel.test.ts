@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { projects } from '@/data/projects';
 import { groupByLayer, technologyLayer } from '@/data/stack-layers';
-import { matchRepo, matchesQuery, projectViews, summarise } from './projectModel';
+import { matchesQuery, projectViews, summarise } from './projectModel';
+import { matchRepo } from '@/lib/repoMatch';
 
 const repo = (id: string) => ({ id, repoUrl: `https://github.com/VinayKumarVangala/${id}`, stars: 0, language: null, updatedAt: '' });
 
@@ -22,6 +23,7 @@ describe('projects model', () => {
     expect(matchRepo({ id: 'jeevan-setu', name: 'Jeevan Setu' }, repos)?.id).toBe('Jeevan-Setu');
     expect(matchRepo({ id: 'scout-io', name: 'Scout.io' }, repos)?.id).toBe('Scout.io');
     expect(matchRepo({ id: 'gatekeeper', name: 'Gatekeeper' }, repos)).toBeUndefined();
+    expect(matchRepo({ id: 'x', name: 'X', repo: 'unrelated' }, repos)?.id).toBe('unrelated');
   });
 
   it('summarises with the first sentence of the first bullet', () => {

@@ -1,5 +1,258 @@
 {
-  "repositories": [],
-  "status": "awaiting_sync",
-  "last_synced": null
+  "repositories": [
+    {
+      "id": "VinayKumarVangala.github.io",
+      "repoUrl": "https://github.com/VinayKumarVangala/VinayKumarVangala.github.io",
+      "description": "My Portfolio ",
+      "stars": 0,
+      "language": "HTML",
+      "updatedAt": "2026-11-26T10:38:17Z",
+      "archived": false
+    },
+    {
+      "id": "Notes",
+      "repoUrl": "https://github.com/VinayKumarVangala/Notes",
+      "description": null,
+      "stars": 0,
+      "language": null,
+      "updatedAt": "2026-11-23T01:28:31Z",
+      "archived": false
+    },
+    {
+      "id": "HCP-Seized-Vehicle-Auction",
+      "repoUrl": "https://github.com/VinayKumarVangala/HCP-Seized-Vehicle-Auction",
+      "description": null,
+      "stars": 0,
+      "language": "TypeScript",
+      "updatedAt": "2026-11-06T09:44:42Z",
+      "archived": false
+    },
+    {
+      "id": "NEST",
+      "repoUrl": "https://github.com/VinayKumarVangala/NEST",
+      "description": "Hosting on Network",
+      "stars": 0,
+      "language": "TypeScript",
+      "updatedAt": "2026-10-26T09:52:17Z",
+      "archived": false
+    },
+    {
+      "id": "Ganesh-Bandobast-HCP",
+      "repoUrl": "https://github.com/VinayKumarVangala/Ganesh-Bandobast-HCP",
+      "description": null,
+      "stars": 0,
+      "language": "Dart",
+      "updatedAt": "2026-09-13T13:56:19Z",
+      "archived": false
+    },
+    {
+      "id": "DIH-Report",
+      "repoUrl": "https://github.com/VinayKumarVangala/DIH-Report",
+      "description": null,
+      "stars": 0,
+      "language": "HTML",
+      "updatedAt": "2026-08-29T10:44:42Z",
+      "archived": false
+    },
+    {
+      "id": "Certs",
+      "repoUrl": "https://github.com/VinayKumarVangala/Certs",
+      "description": "An automated certs generator and email sender application. ",
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2026-07-28T19:20:22Z",
+      "archived": false
+    },
+    {
+      "id": "inx",
+      "repoUrl": "https://github.com/VinayKumarVangala/inx",
+      "description": null,
+      "stars": 0,
+      "language": null,
+      "updatedAt": "2026-06-12T15:12:29Z",
+      "archived": false
+    },
+    {
+      "id": "Green-Corridor",
+      "repoUrl": "https://github.com/VinayKumarVangala/Green-Corridor",
+      "description": "Emergency response ecosystem",
+      "stars": 0,
+      "language": "TypeScript",
+      "updatedAt": "2026-06-12T15:08:45Z",
+      "archived": false
+    },
+    {
+      "id": "Scout.io",
+      "repoUrl": "https://github.com/VinayKumarVangala/Scout.io",
+      "description": "Scout.io is a secure, embeddable chatbot platform that integrates into any web application via a lightweight script snippet. It appears as a floating chat button and expands into a floating chat interface.",
+      "stars": 0,
+      "language": "TypeScript",
+      "updatedAt": "2026-05-21T17:40:42Z",
+      "archived": false
+    },
+    {
+      "id": "GateKeeper",
+      "repoUrl": "https://github.com/VinayKumarVangala/GateKeeper",
+      "description": null,
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2026-04-12T16:30:22Z",
+      "archived": false
+    },
+    {
+      "id": "JeevanSetu",
+      "repoUrl": "https://github.com/VinayKumarVangala/JeevanSetu",
+      "description": null,
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2026-04-04T17:00:35Z",
+      "archived": false
+    },
+    {
+      "id": "GitScore",
+      "repoUrl": "https://github.com/VinayKumarVangala/GitScore",
+      "description": "GitScore is a mystical analytical engine designed to scry the depths of a developer's GitHub profile and visualize their engineering aura.",
+      "stars": 0,
+      "language": "TypeScript",
+      "updatedAt": "2026-03-01T09:49:00Z",
+      "archived": false
+    },
+    {
+      "id": "Cloud-OS",
+      "repoUrl": "https://github.com/VinayKumarVangala/Cloud-OS",
+      "description": null,
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2026-02-14T08:45:35Z",
+      "archived": false
+    },
+    {
+      "id": "setLedgerEX",
+      "repoUrl": "https://github.com/VinayKumarVangala/setLedgerEX",
+      "description": "Upgraded version of setLedger Package ",
+      "stars": 0,
+      "language": "TypeScript",
+      "updatedAt": "2026-02-14T07:36:12Z",
+      "archived": false
+    },
+    {
+      "id": "setLedger-v1.1",
+      "repoUrl": "https://github.com/VinayKumarVangala/setLedger-v1.1",
+      "description": "Upgraded version of setLedger Package ",
+      "stars": 0,
+      "language": "TypeScript",
+      "updatedAt": "2026-02-14T07:21:36Z",
+      "archived": false
+    },
+    {
+      "id": "VMeet",
+      "repoUrl": "https://github.com/VinayKumarVangala/VMeet",
+      "description": "A Virtual meet web application supported with Lobby",
+      "stars": 0,
+      "language": null,
+      "updatedAt": "2025-12-28T11:39:50Z",
+      "archived": false
+    },
+    {
+      "id": "setLedger",
+      "repoUrl": "https://github.com/VinayKumarVangala/setLedger",
+      "description": "setLedger is an AI-powered financial management suite for businesses, featuring automated billing, GST compliance, inventory tracking, and intelligent analytics. ",
+      "stars": 0,
+      "language": "JavaScript",
+      "updatedAt": "2025-11-06T12:16:30Z",
+      "archived": false
+    },
+    {
+      "id": "VISWAM.AI-SoAI",
+      "repoUrl": "https://github.com/VinayKumarVangala/VISWAM.AI-SoAI",
+      "description": "Activities and workflows during SoAI",
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2025-09-12T17:57:08Z",
+      "archived": false
+    },
+    {
+      "id": "Rupya-Rakshak",
+      "repoUrl": "https://github.com/VinayKumarVangala/Rupya-Rakshak",
+      "description": "Rupya Rakshak is a comprehensive AI-powered personal finance management system designed for Indian users. It combines intelligent expense tracking, GST fraud detection, and personalized financial insights to help users manage their finances effectively.",
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2025-09-12T17:32:48Z",
+      "archived": false
+    },
+    {
+      "id": "Canvas-Morpher",
+      "repoUrl": "https://github.com/VinayKumarVangala/Canvas-Morpher",
+      "description": "A web tool to convert PNG, JPEG, and PDF (including Figma exports) into CanvasJS code with real-time preview, beautiful UI, and one-click export.",
+      "stars": 0,
+      "language": "JavaScript",
+      "updatedAt": "2025-09-12T16:56:38Z",
+      "archived": false
+    },
+    {
+      "id": "Corpus-Collection-Engine",
+      "repoUrl": "https://github.com/VinayKumarVangala/Corpus-Collection-Engine",
+      "description": "An AI-powered, open-source Streamlit application for preserving Indian culture and diversity through multi-media corpus collection with persistent data storage and secure authentication",
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2025-09-06T16:14:02Z",
+      "archived": false
+    },
+    {
+      "id": "Pingenix",
+      "repoUrl": "https://github.com/VinayKumarVangala/Pingenix",
+      "description": "A comprehensive real-time messaging application backend built with Node.js, Express, MongoDB, and Socket.IO.",
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2025-08-28T10:38:01Z",
+      "archived": false
+    },
+    {
+      "id": "SoAI-Corpus-Collection-Engine",
+      "repoUrl": "https://github.com/VinayKumarVangala/SoAI-Corpus-Collection-Engine",
+      "description": "An open-source, AI-powered Streamlit application built by Team-XX as part of the **Viswam.AI Open-Source Challenge**.   Our mission: **Enable users to preserve and share India's rich linguistic and cultural heritage while contributing to a high-quality corpus dataset.",
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2025-08-24T16:16:19Z",
+      "archived": false
+    },
+    {
+      "id": "DataScience_Exercises",
+      "repoUrl": "https://github.com/VinayKumarVangala/DataScience_Exercises",
+      "description": "Hands-on mini projects that showcase foundational data science skills through real-world inspired exercises. Each notebook walks through a different aspect of the data science workflow from data visualization to EDA and machine learning modeling.",
+      "stars": 0,
+      "language": "Jupyter Notebook",
+      "updatedAt": "2025-06-13T17:59:48Z",
+      "archived": false
+    },
+    {
+      "id": "SoAI-Streamlit",
+      "repoUrl": "https://github.com/VinayKumarVangala/SoAI-Streamlit",
+      "description": null,
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2025-06-07T08:57:34Z",
+      "archived": false
+    },
+    {
+      "id": "Dexile",
+      "repoUrl": "https://github.com/VinayKumarVangala/Dexile",
+      "description": "Dexile is a powerful web-based remote desktop control application that allows you to control your desktop from any mobile device or web browser with mouse/touchpad control, keyboard input, gesture support, and seamless file transfer capabilities.",
+      "stars": 0,
+      "language": "JavaScript",
+      "updatedAt": "2025-06-04T13:08:14Z",
+      "archived": false
+    },
+    {
+      "id": "FacialAttendance_AWS",
+      "repoUrl": "https://github.com/VinayKumarVangala/FacialAttendance_AWS",
+      "description": "This project is a Facial Recognition Attendance System designed for efficient and secure attendance management. It uses OpenCV for face detection, scikit-learn for recognition, and integrates with AWS S3 for cloud storage. Attendance can be recorded in real time and viewed via a Streamlit dashboard or an interactive HTML interface.",
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2024-11-22T19:19:10Z",
+      "archived": false
+    }
+  ],
+  "last_synced": "2026-11-27T11:07:59.386Z",
+  "status": "synced"
 }

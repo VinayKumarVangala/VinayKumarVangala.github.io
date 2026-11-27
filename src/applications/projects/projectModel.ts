@@ -2,6 +2,7 @@ import repositoriesJson from '@/generated/repositories.json';
 import detailsJson from '@/generated/project-details.json';
 import coverFiles from '@/generated/project-cover-files.json';
 import { projects, type ProjectEntry } from '@/data/projects';
+import { matchRepo } from '@/lib/repoMatch';
 
 /** A repository from the build-time sync. Forks are already excluded there. */
 export interface SyncedRepo {
@@ -18,7 +19,7 @@ interface SyncedDetails {
 
 export interface ProjectView extends ProjectEntry {
   summary: string;
-  repo?: SyncedRepo;
+  repository?: SyncedRepo;
   coverUrl?: string;
   readmeHtml?: string;
 }
@@ -29,14 +30,6 @@ const repositories: SyncedRepo[] = ((repositoriesJson as { repositories?: Partia
 
 const details = ((detailsJson as { projects?: Record<string, SyncedDetails> }).projects ?? {}) as Record<string, SyncedDetails>;
 
-const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
-
-/** Matches a repository to a project by name, ignoring case and punctuation ("Jeevan-Setu" matches "jeevan-setu"). */
-export const matchRepo = (project: Pick<ProjectEntry, 'id' | 'name'>, repos: SyncedRepo[]) => {
-  const keys = new Set([normalise(project.id), normalise(project.name)]);
-  return repos.find((repo) => keys.has(normalise(repo.id)));
-};
-
 /** First sentence of the first resume bullet. */
 export const summarise = (bullet: string) => {
   const match = bullet.match(/^.*?[.!?](?=\s|$)/);
@@ -46,18 +39,18 @@ export const summarise = (bullet: string) => {
 const covers = coverFiles as Partial<Record<string, string>>;
 
 export const projectViews: ProjectView[] = projects.map((project) => {
-  const repo = matchRepo(project, repositories);
+  const repository = matchRepo(project, repositories);
   const cover = covers[project.id];
   return {
     ...project,
     summary: summarise(project.bullets[0]),
-    repo,
+    repository,
     coverUrl: cover ? `${import.meta.env.BASE_URL}media/projects/${cover}` : undefined,
-    readmeHtml: repo ? details[repo.id]?.readmeHtml : undefined,
+    readmeHtml: repository ? details[repository.id]?.readmeHtml : undefined,
   };
 });
 
-const matchedIds = new Set(projectViews.flatMap((p) => (p.repo ? [p.repo.id] : [])));
+const matchedIds = new Set(projectViews.flatMap((p) => (p.repository ? [p.repository.id] : [])));
 
 /** Owned repositories that are not one of the seven resume projects, most recently updated first. */
 export const otherRepositories = repositories
