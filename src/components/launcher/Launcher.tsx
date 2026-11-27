@@ -83,7 +83,7 @@ export const Launcher = ({ onAppOpen }: LauncherProps) => {
             autoFocus
           />
         </div>
-        <ul ref={listRef} id="launcher-results" role="listbox" className="max-h-[360px] overflow-y-auto p-1.5">
+        <ul ref={listRef} id="launcher-results" role="listbox" aria-label="Applications" tabIndex={0} className="max-h-[360px] overflow-y-auto p-1.5">
           {results.length === 0 ? (
             <li className="px-3 py-6 text-center text-sm text-muted-text">No app matches "{query}"</li>
           ) : (

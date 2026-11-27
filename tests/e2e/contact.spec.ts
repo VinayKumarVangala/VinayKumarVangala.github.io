@@ -13,7 +13,7 @@ test('three channels with the full email on one line, and no phone number', asyn
   await expect(win.getByRole('heading', { name: /Say hello/ })).toBeVisible();
   const channels = win.getByRole('list', { name: 'Ways to reach me' }).getByRole('listitem');
   await expect(channels).toHaveCount(3);
-  const email = win.getByLabel('vinaykumarvangala05@gmail.com');
+  const email = win.locator('[aria-hidden="true"]', { hasText: 'vinaykumarvangala05@gmail.com' }).first();
   await expect(email).toBeVisible();
   const box = await email.boundingBox();
   expect(box!.height).toBeLessThan(24);

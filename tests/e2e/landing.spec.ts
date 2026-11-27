@@ -12,7 +12,7 @@ test('landing introduces the owner and links into the apps', async ({ page }) =>
   const desktop = page.getByRole('main', { name: 'Desktop' });
   await expect(desktop.getByText("Welcome to VK's Workspace")).toBeVisible();
   await expect(desktop.getByText(/^Good (morning|afternoon|evening)$/)).toBeVisible();
-  await expect(desktop.getByRole('heading', { level: 1 })).toHaveText('Vinay Kumar Vangala');
+  await expect(desktop.getByRole('heading', { level: 1 })).toHaveAccessibleName('Vinay Kumar Vangala');
   await expect(desktop.getByText("Hi, I'm Vinay.", { exact: false })).toBeVisible();
   await expect(page.getByText('Available')).toHaveCount(0);
 
@@ -29,9 +29,8 @@ test('widgets show the current role, Hyderabad time and real counts', async ({ p
   await expect(now.getByText('since Sep 2026')).toBeVisible();
   await expect(page.getByRole('region', { name: 'Local time' }).getByText('Hyderabad, IST', { exact: false })).toBeVisible();
   const glance = page.getByRole('region', { name: 'At a glance' });
-  await expect(glance.getByLabel('7', { exact: true })).toBeVisible();
-  await expect(glance.getByLabel('15', { exact: true })).toBeVisible();
-  await expect(glance.getByLabel('5', { exact: true })).toBeVisible();
+  // Screen-reader text carries the final value while the visible number counts up.
+  for (const value of ['7', '15', '5']) await expect(glance.locator('.sr-only').filter({ hasText: new RegExp(`^${value}$`) })).toHaveCount(1);
 });
 
 test('the clock opens a calendar popover', async ({ page }) => {

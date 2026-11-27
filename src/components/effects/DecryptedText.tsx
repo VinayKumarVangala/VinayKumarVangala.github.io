@@ -45,7 +45,8 @@ export const DecryptedText = ({ text, active, className }: DecryptedTextProps) =
   }, [active, reducedMotion, text]);
 
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">{shown}</span>
     </span>
   );

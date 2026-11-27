@@ -31,7 +31,8 @@ export const CountUp = ({ to, durationMs = 900, instant, className }: CountUpPro
   }, [to, durationMs, instant]);
 
   return (
-    <span className={className} aria-label={String(to)}>
+    <span className={className}>
+      <span className="sr-only">{to}</span>
       <span aria-hidden="true">{value}</span>
     </span>
   );

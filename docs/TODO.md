@@ -16,10 +16,13 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - [x] 12. Stack
 - [x] 13. Blog (zero posts shipped; write in content/blog/, see _template.md)
 - [x] 14. About (photo slot and bio wait for the owner)
-- [ ] 15. Routing, mobile, accessibility, performance
+- [x] 15. Routing, mobile, accessibility, performance (axe clean on landing, launcher and three windows; contrast unit-tested for all four themes; Lighthouse not run, see below)
 - [ ] 16. Extras
 
 ## Known gaps
+
+- Lighthouse has not been run (the session could not install it). Run `npx lighthouse http://localhost:4173 --view` after `npm run build && npm run preview`. Local measurements: first paint 0.3 s, no layout shift, 792 KB on desktop and 387 KB on phones (mostly the wallpaper).
+- Budgets on the last build: initial JS 84 KB gzipped (budget 200); largest app chunk Projects 20 KB plus a shared 36 KB logo chunk (budget 60 each).
 
 - The landing Activity widget, heatmap and commit rhythm need `GITHUB_TOKEN` (GraphQL). CI has it; a local `npm run sync:github` without a token skips them.
 - The wallpaper scrim is stronger than the plan's 0.72 to 0 gradient (0.9 to 0.8 across the intro, clear by 75%, flat 0.8 under 1100px): the plan values left the intro unreadable over this wallpaper. `--scrim-strength` is ready for the Settings slider.

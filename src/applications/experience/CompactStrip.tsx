@@ -14,7 +14,6 @@ export const CompactStrip = ({ selectedId, onSelect }: { selectedId: string | nu
           {i > 0 && <span aria-hidden="true" className="h-px w-3 shrink-0 bg-border" />}
           <button
             type="button"
-            aria-label={`${entry.role}, ${entry.organization}`}
             aria-pressed={selectedId === entry.id}
             onClick={() => onSelect(entry.id)}
             className={cn(
@@ -24,6 +23,7 @@ export const CompactStrip = ({ selectedId, onSelect }: { selectedId: string | nu
           >
             <OrgLogo slug={entry.orgSlug} size={32} />
             <span className="font-mono text-[11px] tabular-nums text-muted-text">{parseYearMonth(entry.start).year}</span>
+            <span className="sr-only">{entry.role}</span>
           </button>
         </li>
       ))}

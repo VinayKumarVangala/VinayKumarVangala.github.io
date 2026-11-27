@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { DesktopShell } from '@/components/desktop/DesktopShell';
 import Dock from '@/components/dock/Dock';
+import { BottomNav } from '@/components/dock/BottomNav';
+import { useIsMobile } from '@/lib/useIsMobile';
 import { Launcher } from '@/components/launcher/Launcher';
 import { TourLauncher } from '@/components/landing/Tour';
 import { WindowManager } from '@/components/windows/WindowManager';
@@ -32,6 +34,7 @@ export const App = () => {
   );
 
   const settings = useSettingsStore((s) => s.settings);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -71,7 +74,8 @@ export const App = () => {
     <div className="relative h-full w-full overflow-hidden">
       <DesktopShell currentAppTitle={focusedTitle} />
       <WindowManager />
-      {settings.dockVisible && (
+      {isMobile && <BottomNav />}
+      {!isMobile && settings.dockVisible && (
         <Dock
           items={dockItems}
           theme={isDarkTheme ? 'dark' : 'light'}

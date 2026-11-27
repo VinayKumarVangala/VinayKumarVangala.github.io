@@ -23,7 +23,19 @@ test('top panel has launcher, clock, show desktop, theme, GitHub and settings', 
   await expect(page.locator('header time')).toHaveText(/\d{1,2}:\d{2}/);
 });
 
-test('dock lists the enabled apps and no removed ones', async ({ page }) => {
+test('phones get a bottom navigation instead of the dock', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Phone layout only');
+  const nav = page.getByRole('navigation', { name: 'Apps' });
+  await expect(page.getByRole('toolbar', { name: 'Dock' })).toHaveCount(0);
+  await nav.getByRole('button', { name: 'Projects' }).click();
+  await expect(page.getByRole('dialog', { name: 'Projects' })).toBeVisible();
+  await expect(nav.getByRole('button', { name: 'Projects' })).toHaveAttribute('aria-current', 'page');
+  await nav.getByRole('button', { name: 'All apps' }).click();
+  await expect(page.getByPlaceholder('Search applications...')).toBeVisible();
+});
+
+test('dock lists the enabled apps and no removed ones', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones use the bottom navigation');
   const dock = page.getByRole('toolbar', { name: 'Dock' });
   for (const title of DOCK_APPS) {
     await expect(dock.getByRole('button', { name: title, exact: true })).toBeVisible();

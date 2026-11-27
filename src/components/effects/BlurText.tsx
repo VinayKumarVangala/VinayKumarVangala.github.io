@@ -18,7 +18,8 @@ export interface BlurTextProps {
 export const BlurText = ({ text, animate, delay = 0, step = 90, className }: BlurTextProps) => {
   const words = text.split(' ');
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      <span className="sr-only">{text}</span>
       {words.map((word, i) => (
         <span
           key={`${word}-${i}`}
