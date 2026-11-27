@@ -4,6 +4,7 @@ import { useWindowStore } from '@/stores/windowStore';
 import { appById } from '@/applications/registry';
 import { MIN_WINDOW, clampRect, currentViewport, getWorkspace, isMobileViewport, type Rect } from '@/lib/windowGeometry';
 import { cn } from '@/lib/utils';
+import { WindowErrorBoundary } from './WindowErrorBoundary';
 
 const KEYBOARD_STEP = 16;
 
@@ -166,9 +167,11 @@ export const Window = ({ windowId }: WindowProps) => {
         </div>
       </header>
       <div data-app={win.appId} className="app-body relative min-h-0 flex-1 overflow-auto">
-        <Suspense fallback={<div className="p-4 font-mono text-xs text-muted-text">Loading</div>}>
-          <Body />
-        </Suspense>
+        <WindowErrorBoundary>
+          <Suspense fallback={<div className="p-4 font-mono text-xs text-muted-text">Loading</div>}>
+            <Body />
+          </Suspense>
+        </WindowErrorBoundary>
       </div>
       {!maximized && (
         <div
