@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 // Each enabled app must show a string unique to its own screen. Update the string when a screen is rebuilt.
 const APPS: Array<{ id: string; title: string; unique: string }> = [
-  { id: 'about', title: 'About', unique: 'Introduction' },
+  { id: 'about', title: 'About', unique: 'Objective' },
   { id: 'experience', title: 'Experience', unique: 'Hyderabad City Police' },
   { id: 'projects', title: 'Projects', unique: 'Facial Attendance' },
   { id: 'open-source', title: 'Open Source', unique: 'Swecha Telangana' },

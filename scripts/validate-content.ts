@@ -81,11 +81,10 @@ async function main() {
 
   // 5. No invented metrics - check for percentage/proficiency claims
   process.stdout.write('\n5. No invented metrics...\n');
-  const aboutPath = join(ROOT, 'src', 'applications', 'about', 'AboutApp.tsx');
-  if (existsSync(aboutPath)) {
-    const content = readFileSync(aboutPath, 'utf-8');
-    check(!/\d+%/.test(content), 'No percentage proficiency claims');
-  }
+  // Content lives in src/data; component files are skipped because CSS values such as 16.6% are not claims.
+  const contentFiles = ['skills.ts', 'about.ts', 'profile.ts', 'work.ts', 'projects.ts'].map((f) => join(ROOT, 'src', 'data', f));
+  const content = contentFiles.filter(existsSync).map((f) => readFileSync(f, 'utf-8')).join('\n');
+  check(!/\d+\s*%/.test(content), 'No percentage proficiency claims in src/data');
 
   // 6. Generated data integrity
   process.stdout.write('\n6. Generated data integrity...\n');

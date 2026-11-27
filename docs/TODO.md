@@ -15,7 +15,7 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - [x] 11. DSA Lab (practice log empty until a handle is added)
 - [x] 12. Stack
 - [x] 13. Blog (zero posts shipped; write in content/blog/, see _template.md)
-- [ ] 14. About
+- [x] 14. About (photo slot and bio wait for the owner)
 - [ ] 15. Routing, mobile, accessibility, performance
 - [ ] 16. Extras
 
@@ -24,7 +24,7 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - The landing Activity widget, heatmap and commit rhythm need `GITHUB_TOKEN` (GraphQL). CI has it; a local `npm run sync:github` without a token skips them.
 - The wallpaper scrim is stronger than the plan's 0.72 to 0 gradient (0.9 to 0.8 across the intro, clear by 75%, flat 0.8 under 1100px): the plan values left the intro unreadable over this wallpaper. `--scrim-strength` is ready for the Settings slider.
 
-- `src/data/profile.ts` and `src/data/experience.ts` still feed the old screens (About; `validate-content.ts` reads experience.ts). Each screen moves to the typed files (`work.ts`, `projects.ts`, ...) when it is rebuilt; delete the old files after the last consumer goes.
+- `src/data/experience.ts` is only read by `scripts/validate-content.ts`; every screen uses `src/data/work.ts`. Each screen moves to the typed files (`work.ts`, `projects.ts`, ...) when it is rebuilt; delete the old files after the last consumer goes.
 - Projects match synced repositories by name (case and punctuation ignored). If a repo name differs from the project name, add an explicit mapping in `src/applications/projects/projectModel.ts`.
 - `public/media/wallpaper-{obsidian,mist,neon,classic}.webp` are unused solid-colour placeholders; delete them.
 - Root `media/wallpaper.jpg` is the 10 MB original; the site serves the re-encoded `public/media/wallpaper.jpg`.

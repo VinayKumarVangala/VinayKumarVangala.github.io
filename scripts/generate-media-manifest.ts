@@ -5,6 +5,7 @@
  *
  *   public/media/orgs/<slug>.<ext>      -> src/generated/org-logo-files.json
  *   public/media/projects/<id>.<ext>    -> src/generated/project-cover-files.json
+ *   public/media/profile.<ext>          -> src/generated/profile-photo.json
  */
 import { readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, parse } from 'node:path';
@@ -31,3 +32,6 @@ const write = (sourceDir: string, output: string) => {
 
 write('orgs', 'org-logo-files.json');
 write('projects', 'project-cover-files.json');
+
+const photo = manifestFor(join(process.cwd(), 'public', 'media')).profile ?? null;
+writeFileSync(join(process.cwd(), 'src', 'generated', 'profile-photo.json'), `${JSON.stringify({ file: photo }, null, 2)}\n`);

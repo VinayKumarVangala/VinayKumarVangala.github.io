@@ -36,27 +36,3 @@ export const profile: Profile = {
     'Cybersecurity',
   ],
 };
-
-export const leadershipAndCommunity = [
-  {
-    role: 'Vice President',
-    organization: 'Cloud Community Club (C³)',
-    type: 'Leadership' as const,
-    logo: 'media/orgs/c3.jpg',
-    verification: 'Verified' as const,
-  },
-  {
-    role: 'Technical Team Member',
-    organization: 'Student Developers Community (SDC)',
-    type: 'Community' as const,
-    logo: 'media/orgs/sdc.jpg',
-    verification: 'Verified' as const,
-  },
-  {
-    role: 'Public Relations Head',
-    organization: 'Student Alumni Relations Cell (SARC)',
-    type: 'Leadership' as const,
-    logo: 'media/orgs/sarc.jpg',
-    verification: 'Verified' as const,
-  },
-];
