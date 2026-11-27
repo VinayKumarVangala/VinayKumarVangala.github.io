@@ -9,7 +9,6 @@ import { Tooltip } from '@/components/shared/Tooltip';
 import { buildMailto, buildVCard, contact, type ContactSubject } from '@/data/contact';
 import { useElementWidth } from '@/lib/useElementWidth';
 import { cn } from '@/lib/utils';
-import { Radar } from './Radar';
 
 interface Channel {
   id: string;
@@ -172,10 +171,7 @@ export const ContactApp = () => {
           </Button>
         </div>
       </div>
-      <div className="flex flex-col gap-6">
-        <Radar />
-        <Composer />
-      </div>
+      <Composer />
     </div>
   );
 };

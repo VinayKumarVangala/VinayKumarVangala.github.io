@@ -8,8 +8,6 @@ export const contact = {
   github: link('github'),
   // TODO(owner): write one supporting line in your own voice; see docs/COPY_PROPOSALS.md.
   supportLine: 'I read every message.',
-  location: 'Hyderabad, Telangana',
-  coordinates: { lat: 17.385, lon: 78.4867 },
   subjects: ['Opportunity', 'Collaboration', 'Question'] as const,
 };
 

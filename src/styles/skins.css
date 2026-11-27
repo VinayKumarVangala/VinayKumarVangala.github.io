@@ -129,22 +129,6 @@
   --app-bg: var(--color-background-elevated);
 }
 
-@keyframes radar-ping {
-  from {
-    r: 6px;
-    opacity: 0.8;
-  }
-  to {
-    r: 100px;
-    opacity: 0;
-  }
-}
-
-/* Three pings when Contact opens, then still: the radar shows place, not activity. */
-.radar-ping {
-  animation: radar-ping 2.7s ease-out 3 both;
-}
-
 /* settings: Control panel. Standard surface with a sidebar. */
 [data-app='settings'] {
   --app-bg: var(--color-surface);
