@@ -2,6 +2,7 @@ import { apps, findApp } from '@/applications/registry';
 import { themes, isThemeId } from '@/data/themes';
 import { currentRole } from '@/data/work';
 import { profile } from '@/data/profile';
+import { blogPosts, findPost } from '@/applications/blog/blogData';
 import { lookup, resolvePath, type FsNode } from './vfs';
 import { lines, plain, text, type CommandResult, type CommandSpec, type OutputLine, type ShellContext } from './types';
 
@@ -246,8 +247,19 @@ export const commands: Record<string, CommandSpec> = {
     summary: 'list articles, or open one',
     usage: 'blog [open <slug>]',
     run: (args) => {
-      if (args[0] === 'open') return fail(`blog: ${args[1] ?? ''}: no such post`);
-      return { lines: [text('No articles published yet.', 'dim')] };
+      if (args[0] === 'open') {
+        const post = args[1] ? findPost(args[1]) : undefined;
+        if (!post) return fail(`blog: ${args[1] ?? ''}: no such post. Run \`blog\` to list them.`);
+        return { lines: [text(`Opening ${post.title}`, 'dim')], effects: { openBlogPost: post.slug } };
+      }
+      if (!blogPosts.length) return { lines: [text('No articles published yet.', 'dim')] };
+      return {
+        lines: blogPosts.map((p): OutputLine => [
+          { text: `${p.date}  `, tone: 'dim' },
+          { text: p.slug.padEnd(28), tone: 'accent' },
+          { text: p.title },
+        ]),
+      };
     },
   },
   github: {

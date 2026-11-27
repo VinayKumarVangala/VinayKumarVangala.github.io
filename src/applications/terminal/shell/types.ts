@@ -17,6 +17,7 @@ export interface ShellEffects {
   setTheme?: ThemeId;
   openUrl?: string;
   requestClose?: boolean;
+  openBlogPost?: string;
 }
 
 export interface ShellEnv {

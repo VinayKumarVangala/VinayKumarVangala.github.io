@@ -4,6 +4,7 @@ import { TextType } from '@/components/effects/TextType';
 import { useThemeStore } from '@/stores/themeStore';
 import { useSettingsStore, type TerminalCursor } from '@/stores/settingsStore';
 import { useWindowStore } from '@/stores/windowStore';
+import { useBlogRoute } from '@/applications/blog/blogData';
 import { openApp, windowIdFor } from '@/lib/openApp';
 import { useNow } from '@/lib/useNow';
 import { useReducedMotion } from '@/lib/useReducedMotion';
@@ -126,6 +127,10 @@ export const TerminalApp = () => {
     setCwd(result.cwd);
     if (result.effects.setTheme) setTheme(result.effects.setTheme);
     if (result.effects.openApp) openApp(result.effects.openApp);
+    if (result.effects.openBlogPost) {
+      useBlogRoute.getState().setSlug(result.effects.openBlogPost);
+      openApp('blog', `#/blog/${result.effects.openBlogPost}`);
+    }
     if (result.effects.requestClose) closeTerminal();
   };
 

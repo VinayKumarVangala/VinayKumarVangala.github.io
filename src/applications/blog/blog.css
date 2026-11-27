@@ -1,0 +1,170 @@
+/* Loaded with the Blog chunk only, together with Source Serif 4. */
+
+.article {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: var(--leading-reading);
+  color: var(--reader-fg);
+  max-width: var(--reader-measure);
+}
+
+.article > * + * {
+  margin-top: 1.1em;
+}
+
+.article :is(h2, h3) {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  color: var(--color-primary-text);
+  margin-top: 1.8em;
+  scroll-margin-top: 16px;
+}
+
+.article h2 {
+  font-size: 24px;
+}
+
+.article h3 {
+  font-size: 19px;
+}
+
+.article .heading-anchor {
+  margin-left: 0.4em;
+  color: var(--color-muted-text);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.article :is(h2, h3):hover .heading-anchor,
+.article .heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.article a:not(.heading-anchor) {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article :is(ul, ol) {
+  padding-left: 1.4em;
+}
+
+.article ul {
+  list-style: disc;
+}
+
+.article ol {
+  list-style: decimal;
+}
+
+.article li + li {
+  margin-top: 0.35em;
+}
+
+.article blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1em;
+  color: var(--color-secondary-text);
+  font-style: italic;
+}
+
+.article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.article :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-primary-text) 8%, transparent);
+}
+
+.article pre {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-background) 85%, black);
+  color: #d6e2d8;
+}
+
+.article table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.article :is(th, td) {
+  border: 1px solid var(--color-border);
+  padding: 6px 10px;
+}
+
+.article hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #35413b;
+  background: #171c19;
+  color: #a8b3ab;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.article pre:hover .code-copy,
+.code-copy:focus-visible {
+  opacity: 1;
+}
+
+/* Syntax colours for rehype-highlight's hljs classes. Code blocks stay dark in both reader modes. */
+.article .hljs-keyword,
+.article .hljs-built_in,
+.article .hljs-literal {
+  color: #a6f28b;
+}
+
+.article .hljs-string,
+.article .hljs-regexp {
+  color: #f0c779;
+}
+
+.article .hljs-number,
+.article .hljs-symbol {
+  color: #7cb7ff;
+}
+
+.article .hljs-comment {
+  color: #78847c;
+  font-style: italic;
+}
+
+.article .hljs-title,
+.article .hljs-function {
+  color: #8fd3c7;
+}
+
+.article .hljs-attr,
+.article .hljs-property,
+.article .hljs-variable {
+  color: #e7a5a5;
+}

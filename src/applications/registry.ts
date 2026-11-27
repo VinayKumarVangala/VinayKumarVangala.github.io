@@ -101,7 +101,8 @@ export const allApps: AppDefinition[] = [
     icon: PenLine,
     alias: ['articles', 'posts', 'writing'],
     description: 'Articles I publish',
-    enabled: false,
+    enabled: true,
+    lazy: () => import('@/applications/blog/BlogApp').then((m) => ({ default: m.BlogApp })),
   },
   {
     id: 'terminal',

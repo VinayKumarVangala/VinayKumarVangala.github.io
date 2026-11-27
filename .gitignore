@@ -38,3 +38,8 @@ coverage/
 tests/e2e/screenshots/
 tests/e2e/*-check.spec.ts
 test-artifacts/
+
+# Built from content/blog/ by scripts/build-blog.ts on every dev and build run
+src/generated/blog/
+public/rss.xml
+public/sitemap-blog.xml

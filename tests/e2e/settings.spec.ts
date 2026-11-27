@@ -19,7 +19,7 @@ const openSection = async (page: import('@playwright/test').Page, name: string) 
 
 test('theme cards switch the theme and mark the selection', async ({ page }) => {
   const win = page.getByRole('dialog', { name: 'Settings' });
-  await win.getByRole('radio', { name: /Mist/ }).check({ force: true });
+  await win.getByText('Soft light surfaces').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'mist');
   await expect(win.getByRole('radio', { name: /Mist/ })).toBeChecked();
   await expect(win.getByRole('radio', { name: /Obsidian/ })).not.toBeChecked();

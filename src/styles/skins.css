@@ -75,8 +75,18 @@
   --color-muted-text: #6b6257;
   --color-border: #d9cfbf;
   --color-accent: #7a4f1d;
+  --color-accent-contrast: #ffffff;
+  --color-surface: #fbf8f1;
+  --color-surface-raised: #ece4d5;
+  --color-background-elevated: #efe8da;
   background: var(--app-bg);
   color: var(--reader-fg);
+}
+
+/* Paper fills the whole window body, scrollbar gutter included. */
+[data-app='blog']:has([data-reader='paper']) {
+  --app-bg: #f6f1e7;
+  scrollbar-color: #d9cfbf transparent;
 }
 
 /* terminal: fixed dark scheme in every theme. */

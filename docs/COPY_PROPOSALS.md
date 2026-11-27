@@ -21,3 +21,13 @@ Copy the owner has not written yet. Each entry has two options; the marked defau
 ## Landing role line (`src/data/landing.ts`)
 
 Live: Technical Engineer · AI/ML student · Backend and infrastructure · Open-source contributor. Replace or reorder freely; the first item is what visitors with reduced motion see.
+
+## Blog empty state (`src/applications/blog/BlogApp.tsx`)
+
+Heading (from the plan): "First article is on its way".
+
+**A (live)**
+> Notes on backend systems, infrastructure and the things I build will appear here.
+
+**B**
+> Nothing published yet.

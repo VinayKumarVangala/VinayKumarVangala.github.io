@@ -18,11 +18,9 @@ describe('app registry', () => {
     ]);
   });
 
-  it('keeps unbuilt screens off the dock', () => {
-    const hidden = allApps.filter((a) => !a.enabled).map((a) => a.id);
-    expect(hidden).toEqual(['blog']);
-    expect(apps.some((a) => hidden.includes(a.id))).toBe(false);
-    expect(appById.has('blog')).toBe(false);
+  it('has every screen built and on the dock', () => {
+    expect(allApps.filter((a) => !a.enabled)).toEqual([]);
+    expect(appById.size).toBe(11);
   });
 
   it('has no removed apps', () => {
@@ -38,7 +36,7 @@ describe('app registry', () => {
   it('resolves aliases', () => {
     expect(findApp('cv')?.id).toBe('resume');
     expect(findApp('Open Source')?.id).toBe('open-source');
-    expect(findApp('blog')).toBeUndefined();
+    expect(findApp('posts')?.id).toBe('blog');
     expect(findApp('skills')?.id).toBe('stack');
   });
 });

@@ -6,16 +6,17 @@ export const windowIdFor = (appId: string) => `win-${appId}`;
 
 /**
  * Opens an app window, or brings it forward if it is already open, and records it in the
- * #/app/<id> hash. Returns false for unknown or disabled apps.
+ * URL hash (#/app/<id> unless a deeper `hash` such as #/blog/<slug> is given).
+ * Returns false for unknown or disabled apps.
  */
-export const openApp = (appId: string): boolean => {
+export const openApp = (appId: string, hash = `#/app/${appId}`): boolean => {
   const app = appById.get(appId);
   if (!app) return false;
 
   const store = useWindowStore.getState();
   const windowId = windowIdFor(appId);
   const existing = store.getWindow(windowId);
-  if (typeof window !== 'undefined') window.history.replaceState(null, '', `#/app/${appId}`);
+  if (typeof window !== 'undefined' && window.location.hash !== hash) window.history.replaceState(null, '', hash);
   if (existing?.isOpen && !existing.isMinimized) {
     store.focusWindow(windowId);
     return true;

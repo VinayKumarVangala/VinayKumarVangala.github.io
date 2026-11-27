@@ -10,9 +10,11 @@ import { useThemeStore } from '@/stores/themeStore';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { apps } from '@/applications/registry';
 import { openApp } from '@/lib/openApp';
+import { useBlogRoute } from '@/applications/blog/blogData';
 import { useGlobalShortcuts } from '@/lib/useGlobalShortcuts';
 
 const APP_HASH = /^#\/app\/([^/?#]+)$/;
+const BLOG_HASH = /^#\/blog\/([a-z0-9-]+)$/;
 
 const launch = (appId: string) => {
   openApp(appId);
@@ -41,6 +43,12 @@ export const App = () => {
 
   useEffect(() => {
     const openFromHash = () => {
+      const post = window.location.hash.match(BLOG_HASH);
+      if (post) {
+        useBlogRoute.getState().setSlug(post[1]);
+        openApp('blog', window.location.hash);
+        return;
+      }
       const match = window.location.hash.match(APP_HASH);
       if (match) openApp(match[1]);
     };

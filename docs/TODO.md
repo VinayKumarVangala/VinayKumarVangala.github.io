@@ -14,7 +14,7 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - [x] 10. Contact, Resume, Settings (tiling mode and widget reset wait for task 16; density setting dropped because nothing used it)
 - [x] 11. DSA Lab (practice log empty until a handle is added)
 - [x] 12. Stack
-- [ ] 13. Blog
+- [x] 13. Blog (zero posts shipped; write in content/blog/, see _template.md)
 - [ ] 14. About
 - [ ] 15. Routing, mobile, accessibility, performance
 - [ ] 16. Extras
