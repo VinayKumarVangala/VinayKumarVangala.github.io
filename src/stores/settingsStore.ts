@@ -2,7 +2,6 @@ import { create } from 'zustand';
 
 type Settings = {
   reducedMotion: boolean;
-  soundEffects: boolean;
   dockVisible: boolean;
   animationIntensity: 'low' | 'medium' | 'high';
   desktopDensity: 'compact' | 'comfortable' | 'spacious';
@@ -10,7 +9,6 @@ type Settings = {
 
 const defaultSettings: Settings = {
   reducedMotion: false,
-  soundEffects: false,
   dockVisible: true,
   animationIntensity: 'medium',
   desktopDensity: 'comfortable',

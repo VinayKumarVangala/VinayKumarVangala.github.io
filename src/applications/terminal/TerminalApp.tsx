@@ -96,7 +96,7 @@ export const TerminalApp = () => {
   }, [input, handleSubmit]);
 
   return (
-    <div className="h-full flex flex-col overflow-hidden">
+    <div className="h-full flex flex-col overflow-hidden font-mono">
       <div className="border-b border-border bg-surface-elevated px-4 py-2 flex items-center justify-between">
         <div className="flex items-center gap-2 text-xs text-muted-text">
           <span className="w-3 h-3 rounded-full bg-error" />
@@ -113,8 +113,7 @@ export const TerminalApp = () => {
         <div ref={autoScrollRef} />
       </div>
       <div className="border-t border-border bg-surface p-2 flex items-center gap-2">
-        <span className="text-accent">vinay@workspace</span>
-        <span className="text-muted-text">:~$</span>
+        <span className="whitespace-pre"><span className="text-accent">vinay@workspace</span>:~$</span>
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}

@@ -6,6 +6,7 @@ import { Launcher } from '@/components/launcher/Launcher';
 import { WindowManager } from '@/components/windows/WindowManager';
 import { useWindowStore } from '@/stores/windowStore';
 import { useThemeStore } from '@/stores/themeStore';
+import { useSettingsStore } from '@/stores/settingsStore';
 import { apps } from '@/applications/registry';
 import { AppIcon } from '@/lib/icons';
 import { openApp } from '@/lib/openApp';
@@ -24,6 +25,13 @@ export const App = () => {
   const focusedTitle = useWindowStore(
     (s) => s.windows.find((w) => w.windowId === s.focusedWindowId && w.isOpen && !w.isMinimized)?.title,
   );
+
+  const reducedMotion = useSettingsStore((s) => s.settings.reducedMotion);
+  const dockVisible = useSettingsStore((s) => s.settings.dockVisible);
+
+  useEffect(() => {
+    document.documentElement.dataset.reducedMotion = String(reducedMotion);
+  }, [reducedMotion]);
 
   useEffect(() => {
     const openFromHash = () => {
@@ -58,7 +66,7 @@ export const App = () => {
     <div className="relative h-full w-full overflow-hidden">
       <DesktopShell currentAppTitle={focusedTitle} />
       <WindowManager />
-      <Dock items={dockItems} theme={isDarkTheme ? 'dark' : 'light'} accentColor="var(--color-accent)" />
+      {dockVisible && <Dock items={dockItems} theme={isDarkTheme ? 'dark' : 'light'} accentColor="var(--color-accent)" />}
       <Launcher onAppOpen={launch} />
     </div>
   );

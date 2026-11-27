@@ -10,28 +10,27 @@ beforeEach(() => {
 describe('Settings Store', () => {
   it('has default settings', () => {
     const s = useSettingsStore.getState().settings;
-    expect(s.soundEffects).toBe(false);
     expect(s.dockVisible).toBe(true);
     expect(s.reducedMotion).toBe(false);
   });
 
   it('updateSettings merges and persists', () => {
     const setItemSpy = vi.spyOn(Storage.prototype, 'setItem');
-    useSettingsStore.getState().updateSettings({ soundEffects: true });
+    useSettingsStore.getState().updateSettings({ dockVisible: false });
     const s = useSettingsStore.getState().settings;
-    expect(s.soundEffects).toBe(true);
+    expect(s.dockVisible).toBe(false);
     expect(setItemSpy).toHaveBeenCalledWith(
       'vk-settings',
-      expect.stringContaining('"soundEffects":true')
+      expect.stringContaining('"dockVisible":false')
     );
   });
 
   it('resetSettings restores defaults', () => {
-    useSettingsStore.getState().updateSettings({ soundEffects: true });
+    useSettingsStore.getState().updateSettings({ dockVisible: false });
     const removeItemSpy = vi.spyOn(Storage.prototype, 'removeItem');
     useSettingsStore.getState().resetSettings();
     const s = useSettingsStore.getState().settings;
-    expect(s.soundEffects).toBe(false);
+    expect(s.dockVisible).toBe(true);
     expect(removeItemSpy).toHaveBeenCalledWith('vk-settings');
   });
 });

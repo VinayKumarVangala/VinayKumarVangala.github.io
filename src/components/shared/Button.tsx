@@ -1,42 +1,43 @@
 import { forwardRef } from 'react';
+import { cn } from '@/lib/utils';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type Size = 'sm' | 'md' | 'lg';
 
-interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
   size?: Size;
 }
 
 const variantStyles: Record<Variant, string> = {
-  primary: 'bg-accent text-[#101312] hover:bg-accent-hover shadow-sm',
-  secondary: 'bg-surface-raised border border-border hover:bg-[#304038]',
-  ghost: 'hover:bg-surface-raised hover:text-primary-text',
-  danger: 'bg-error text-white hover:bg-[#d97575]',
+  primary: 'bg-accent text-accent-contrast hover:bg-accent-hover active:brightness-95',
+  secondary: 'border border-border text-primary-text hover:bg-surface-raised active:bg-surface-raised/70',
+  ghost: 'text-secondary-text hover:text-primary-text hover:bg-surface-raised/60 active:bg-surface-raised',
+  danger: 'border border-error/60 text-error hover:bg-error hover:text-accent-contrast active:brightness-95',
 };
 
 const sizeStyles: Record<Size, string> = {
-  sm: 'h-8 px-3 text-xs',
-  md: 'h-10 px-4 py-2',
-  lg: 'h-11 px-6 text-base',
+  sm: 'h-8 gap-1.5 px-3 text-[13px]',
+  md: 'h-9 gap-2 px-4 text-sm',
+  lg: 'h-11 gap-2 px-5 text-sm',
 };
 
-const baseStyles =
-  'inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent disabled:opacity-50 disabled:pointer-events-none';
-
-const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = 'secondary', size = 'md', ...props }, ref) => {
-    return (
-      <button
-        ref={ref}
-        className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className ?? ''}`.trim()}
-        {...props}
-      />
-    );
-  }
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant = 'secondary', size = 'md', type = 'button', ...props }, ref) => (
+    <button
+      ref={ref}
+      type={type}
+      className={cn(
+        'inline-flex select-none items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors',
+        'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+        'disabled:pointer-events-none disabled:opacity-50',
+        variantStyles[variant],
+        sizeStyles[size],
+        className,
+      )}
+      {...props}
+    />
+  ),
 );
 
 Button.displayName = 'Button';
-
-export { Button };

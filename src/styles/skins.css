@@ -1,0 +1,111 @@
+/*
+ * Per-app skins. Each window body carries data-app="<id>". A skin re-points the
+ * palette tokens for its subtree, so Tailwind classes such as bg-surface pick up
+ * the skin automatically. Only palette tokens are mixed here; the one exception is
+ * the terminal, whose colours are fixed in every theme.
+ */
+
+.app-body {
+  background: var(--app-bg, var(--color-surface));
+  color: var(--color-primary-text);
+}
+
+/* about: Profile. Graphite surface with a faint dot grid. */
+[data-app='about'] {
+  --app-bg: var(--color-surface);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-border) 70%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* experience: Chronicle. Darkest surface, accent spine, raised logo tiles. */
+[data-app='experience'] {
+  --app-bg: var(--color-background);
+  --color-surface: var(--color-background-elevated);
+  --spine: var(--color-accent);
+}
+
+/* projects: Gallery. Elevated background, cover-led cards. */
+[data-app='projects'] {
+  --app-bg: var(--color-background-elevated);
+}
+
+/* open-source: Git. Dense dashboard; heatmap in five accent steps. */
+[data-app='open-source'] {
+  --app-bg: var(--color-background);
+  --heat-0: var(--color-surface-raised);
+  --heat-1: color-mix(in srgb, var(--color-accent) 25%, var(--color-surface-raised));
+  --heat-2: color-mix(in srgb, var(--color-accent) 50%, var(--color-surface-raised));
+  --heat-3: color-mix(in srgb, var(--color-accent) 75%, var(--color-surface-raised));
+  --heat-4: var(--color-accent);
+}
+
+/* dsa: IDE. Near-black canvas with algorithm state colours. */
+[data-app='dsa'] {
+  --app-bg: color-mix(in srgb, var(--color-background) 80%, black);
+  --color-surface: color-mix(in srgb, var(--color-background) 90%, black);
+  --state-compare: var(--color-warning);
+  --state-swap: var(--color-error);
+  --state-sorted: var(--color-success);
+  --state-pivot: var(--color-accent);
+}
+
+/* stack: Atlas. Dark canvas for the graph, grid view on surface. */
+[data-app='stack'] {
+  --app-bg: var(--color-background);
+  --graph-canvas: color-mix(in srgb, var(--color-background) 85%, black);
+}
+
+/* blog: Reader. Soft graphite with an optional warm paper page. */
+[data-app='blog'] {
+  --app-bg: color-mix(in srgb, var(--color-surface) 70%, var(--color-background));
+  --reader-fg: color-mix(in srgb, var(--color-primary-text) 92%, var(--color-surface));
+  --reader-measure: 68ch;
+}
+
+[data-app='blog'] [data-reader='paper'] {
+  --app-bg: #f6f1e7;
+  --reader-fg: #2b2620;
+  --color-primary-text: #2b2620;
+  --color-secondary-text: #4d463d;
+  --color-muted-text: #6b6257;
+  --color-border: #d9cfbf;
+  --color-accent: #7a4f1d;
+  background: var(--app-bg);
+  color: var(--reader-fg);
+}
+
+/* terminal: fixed dark scheme in every theme. */
+[data-app='terminal'] {
+  --terminal-bg: rgb(12 15 14 / 0.94);
+  --terminal-fg: #d6e2d8;
+  --terminal-dim: #78847c;
+  --terminal-user: #a6f28b;
+  --terminal-path: #7cb7ff;
+  --terminal-error: #f08a8a;
+  --terminal-tab: rgb(22 27 25 / 0.96);
+  --app-bg: var(--terminal-bg);
+  color: var(--terminal-fg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  scrollbar-color: #35413b transparent;
+}
+
+/* resume: Viewer. Neutral grey backdrop behind a white page. */
+[data-app='resume'] {
+  --app-bg: color-mix(in srgb, var(--color-muted-text) 30%, var(--color-background));
+  --page-bg: #ffffff;
+}
+
+/* contact: Studio. Large type, accent used boldly in small areas. */
+[data-app='contact'] {
+  --app-bg: var(--color-background-elevated);
+}
+
+/* settings: Control panel. Standard surface with a sidebar. */
+[data-app='settings'] {
+  --app-bg: var(--color-surface);
+  --sidebar-bg: var(--color-background-elevated);
+}
