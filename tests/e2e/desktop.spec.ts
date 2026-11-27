@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const DOCK_APPS = ['About', 'Experience', 'Projects', 'Open Source', 'DSA Lab', 'Stack', 'Blog', 'Terminal', 'Resume', 'Contact', 'Settings'];
+const DOCK_APPS = ['About', 'Experience', 'Projects', 'Open Source', 'DSA', 'Stack', 'Blog', 'Terminal', 'Resume', 'Contact', 'Settings'];
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');

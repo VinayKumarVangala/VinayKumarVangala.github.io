@@ -15,9 +15,7 @@ Facts and files only the owner can supply. The site shows nothing (or a placehol
 - [ ] Education start years for the B.Tech, Diploma and ICSE (`src/data/education.ts`). The Experience chart shows completion milestones until then.
 - [ ] Start and end months for the C³, SDC and SARC roles (`src/data/community.ts`).
 - [ ] Hugging Face Space URLs for Corpus Collection Engine and Gatekeeper (`src/data/projects.ts`, `demoUrl`).
-- [ ] Certification verification URLs (`src/data/certifications.ts`, `url`). "Verify" links appear only for entries that have one.
 - [ ] Confirm the engagement type labels in `src/data/work.ts`: VISWAM.ai as Employment, SV Global Services as Training, Swecha Telangana as Community.
-- [ ] LeetCode, GeeksforGeeks or Codeforces handle for the DSA Lab practice log (optional).
 
 ## Copy
 

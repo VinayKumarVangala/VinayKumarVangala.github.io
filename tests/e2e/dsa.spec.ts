@@ -1,57 +1,39 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const { platforms } = JSON.parse(readFileSync(join(process.cwd(), 'src', 'generated', 'dsa-stats.json'), 'utf-8'));
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => {
-    window.sessionStorage.setItem('vk-entrance-played', '1');
-    window.localStorage.setItem('vk-tour-dismissed', '1');
-  });
+  await page.addInitScript(() => window.sessionStorage.setItem('vk-entrance-played', '1'));
+  // Keep the test independent of Codeforces being reachable.
+  await page.route('https://codeforces.com/api/**', (route) => route.abort());
   await page.goto('#/app/dsa');
 });
 
-const pick = async (page: import('@playwright/test').Page, group: string, label: string) => {
-  const win = page.getByRole('dialog', { name: 'DSA Lab' });
-  const nav = win.getByRole('navigation', { name: 'Algorithms' });
-  await expect(nav.or(win.getByLabel('Algorithm'))).toBeVisible();
-  if (await nav.isVisible()) await nav.getByRole('button', { name: label, exact: true }).click();
-  else await win.getByLabel('Algorithm').selectOption({ label: `${group}: ${label}` });
-  return win;
-};
-
-test('stepping a sort advances the step counter and back again', async ({ page }) => {
-  const win = page.getByRole('dialog', { name: 'DSA Lab' });
-  const inspector = win.getByRole('complementary', { name: 'Inspector' });
-  await expect(inspector.getByText(/^1 \/ \d+$/)).toBeVisible();
-  await win.getByRole('button', { name: /^Step forward/ }).click();
-  await win.getByRole('button', { name: /^Step forward/ }).click();
-  await expect(inspector.getByText(/^3 \/ \d+$/)).toBeVisible();
-  await win.getByRole('button', { name: /^Step back/ }).click();
-  await expect(inspector.getByText(/^2 \/ \d+$/)).toBeVisible();
+test('shows a card per synced platform with a link to the profile', async ({ page }) => {
+  const win = page.getByRole('dialog', { name: 'DSA' });
+  for (const [key, name] of [['leetcode', 'LeetCode'], ['codeforces', 'Codeforces'], ['codechef', 'CodeChef']]) {
+    const card = win.getByRole('region', { name });
+    if (!platforms[key]) {
+      await expect(card).toHaveCount(0);
+      continue;
+    }
+    await expect(card).toBeVisible();
+    await expect(card.getByRole('link', { name: new RegExp(`@${platforms[key].handle}`) })).toHaveAttribute('href', platforms[key].url);
+  }
 });
 
-test('the inspector offers a labelled Java reference', async ({ page }) => {
-  const win = page.getByRole('dialog', { name: 'DSA Lab' });
-  await win.getByRole('tab', { name: 'Reference implementation (Java)' }).click();
-  await expect(win.getByText('static void bubbleSort(int[] a)')).toBeVisible();
+test('LeetCode shows solved counts by difficulty from the snapshot', async ({ page }) => {
+  test.skip(!platforms.leetcode, 'No LeetCode snapshot');
+  const card = page.getByRole('dialog', { name: 'DSA' }).getByRole('region', { name: 'LeetCode' });
+  await expect(card.getByRole('list', { name: 'Solved by difficulty' }).getByRole('listitem')).toHaveCount(3);
+  await expect(card).toContainText(`${platforms.leetcode.solved.total} / `);
 });
 
-test('binary search finds the default target', async ({ page }) => {
-  const win = await pick(page, 'Searching', 'Binary search');
-  const forward = win.getByRole('button', { name: /^Step forward/ });
-  while (await forward.isEnabled()) await forward.click();
-  await expect(win.getByRole('complementary', { name: 'Inspector' }).getByText(/^index \d+$/)).toBeVisible();
-  await expect(forward).toBeDisabled();
-});
-
-test('systems demos carry the illustrative-demo labels', async ({ page }) => {
-  const win = page.getByRole('dialog', { name: 'DSA Lab' });
-  await win.getByRole('tab', { name: 'Systems demos' }).click();
-  await expect(win.getByText("Illustrative demo inspired by Gatekeeper. Not the project's code.")).toBeVisible();
-  await expect(win.getByText("Illustrative demo inspired by Jeevan Setu. Not the project's code.")).toBeVisible();
-  await expect(win.getByText(/^route: \d+ blocks, cost \d+$/)).toBeVisible();
-});
-
-test('practice log shows an empty state, never invented counts', async ({ page }) => {
-  const win = page.getByRole('dialog', { name: 'DSA Lab' });
-  await win.getByRole('tab', { name: 'Practice log' }).click();
-  await expect(win.getByText('Nothing logged yet')).toBeVisible();
+test('falls back to the snapshot when the live Codeforces fetch fails', async ({ page }) => {
+  test.skip(!platforms.codeforces, 'No Codeforces snapshot');
+  const card = page.getByRole('dialog', { name: 'DSA' }).getByRole('region', { name: 'Codeforces' });
+  await expect(card).toBeVisible();
+  await expect(card.getByText('live', { exact: true })).toHaveCount(0);
 });

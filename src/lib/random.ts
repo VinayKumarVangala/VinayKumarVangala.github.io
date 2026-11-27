@@ -15,9 +15,3 @@ export const seededRandom = (seed: number) => () => {
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
-
-/** `size` distinct-ish integers in [min, max], reproducible from `seed`. */
-export const randomArray = (size: number, seed: number, min = 5, max = 100) => {
-  const random = seededRandom(seed);
-  return Array.from({ length: size }, () => Math.floor(min + random() * (max - min + 1)));
-};

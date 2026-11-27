@@ -79,10 +79,10 @@ export const allApps: AppDefinition[] = [
   },
   {
     id: 'dsa',
-    title: 'DSA Lab',
+    title: 'DSA',
     icon: Binary,
-    alias: ['algorithms', 'visualizers', 'data structures'],
-    description: 'Algorithm visualizers and systems demos',
+    alias: ['problem solving', 'leetcode', 'codeforces', 'codechef', 'algorithms'],
+    description: 'LeetCode, Codeforces and CodeChef scores',
     enabled: true,
     lazy: () => import('@/applications/dsa/DSAApp').then((m) => ({ default: m.DSAApp })),
   },

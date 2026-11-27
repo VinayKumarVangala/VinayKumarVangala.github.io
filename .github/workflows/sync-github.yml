@@ -2,7 +2,7 @@ name: Sync GitHub Project Data
 
 on:
   schedule:
-    - cron: '0 2 * * 1' # weekly, Mondays 02:00 UTC
+    - cron: '0 2 * * *' # daily, 02:00 UTC (07:30 IST)
   workflow_dispatch:
 
 permissions:
@@ -32,6 +32,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Sync problem-solving stats
+        run: npm run sync:dsa
+
       - name: Validate generated content
         run: npm run validate:content
 
@@ -43,6 +46,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(sync): refresh GitHub project data"
+            git commit -m "chore(sync): refresh GitHub and problem-solving data"
             git push
           fi

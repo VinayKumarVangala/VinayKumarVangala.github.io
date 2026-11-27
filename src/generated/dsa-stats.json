@@ -1,1 +1,46 @@
-{ "platforms": [], "status": "awaiting_sync", "last_synced": null }
+{
+  "platforms": {
+    "leetcode": {
+      "handle": "vinay_kumar_vangala",
+      "url": "https://leetcode.com/u/vinay_kumar_vangala/",
+      "solved": {
+        "total": 151,
+        "easy": 92,
+        "medium": 54,
+        "hard": 5
+      },
+      "available": {
+        "total": 4124,
+        "easy": 978,
+        "medium": 2152,
+        "hard": 994
+      },
+      "ranking": 1193383,
+      "contest": {
+        "rating": 1594,
+        "attended": 36,
+        "globalRanking": 224458,
+        "topPercentage": 25.43
+      }
+    },
+    "codeforces": {
+      "handle": "vinaykumarvangala",
+      "url": "https://codeforces.com/profile/vinaykumarvangala",
+      "rating": 1039,
+      "maxRating": 1065,
+      "rank": "newbie",
+      "maxRank": "newbie",
+      "solved": 25,
+      "contests": 14
+    },
+    "codechef": {
+      "handle": "vvinaykumar",
+      "url": "https://www.codechef.com/users/vvinaykumar",
+      "rating": 1193,
+      "highestRating": 1270,
+      "stars": 1,
+      "solved": 110
+    }
+  },
+  "last_synced": "2026-11-27T14:38:01.217Z"
+}
