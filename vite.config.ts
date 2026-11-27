@@ -34,6 +34,13 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: true,
     emptyOutDir: true,
+    rollupOptions: {
+      // The owner's content editor is a separate page at /admin/, so none of it loads with the site.
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        admin: path.resolve(__dirname, 'admin/index.html'),
+      },
+    },
   },
   server: {
     port: 5173,

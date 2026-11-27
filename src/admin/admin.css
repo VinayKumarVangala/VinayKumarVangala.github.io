@@ -1,0 +1,7 @@
+/* The site is a fixed desktop that never scrolls; the admin is an ordinary scrolling page. */
+html,
+body {
+  height: auto;
+  min-height: 100%;
+  overflow: auto;
+}
