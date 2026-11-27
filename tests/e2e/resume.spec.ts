@@ -24,7 +24,7 @@ test('download is a real link to the renamed PDF, and no file path is shown', as
 test('at a glance summarises real data and links into other apps', async ({ page }) => {
   const win = page.getByRole('dialog', { name: 'Resume' });
   const glance = win.getByRole('complementary', { name: 'At a glance' });
-  await expect(glance.getByText('15 certifications')).toBeVisible();
+  await expect(glance.getByText('18 certifications')).toBeVisible();
   await expect(glance.getByText('Programming Languages')).toBeVisible();
   await glance.getByRole('button', { name: 'Experience timeline' }).click();
   await expect(page.getByRole('dialog', { name: 'Experience' })).toBeVisible();

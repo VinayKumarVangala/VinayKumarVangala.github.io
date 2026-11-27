@@ -27,11 +27,12 @@ test('a skill opens the map with its projects highlighted', async ({ page }) => 
   await expect(win.getByText(/^Jeevan Setu: Node\.js, FastAPI, PostgreSQL/)).toBeVisible();
 });
 
-test('credentials list all fifteen and filter by issuer', async ({ page }) => {
+test('credentials list all eighteen as verification links and filter by issuer', async ({ page }) => {
   const win = page.getByRole('dialog', { name: 'Stack' });
   await win.getByRole('tab', { name: 'Credentials' }).click();
-  await expect(win.getByRole('listitem')).toHaveCount(15);
+  await expect(win.getByRole('listitem')).toHaveCount(18);
+  await expect(win.getByRole('link', { name: /AWS Cloud Quest: Cloud Practitioner/ })).toHaveAttribute('href', /credly\.com/);
   await win.getByLabel('Issuer').selectOption('Google Cloud');
-  await expect(win.getByRole('listitem')).toHaveCount(4);
-  await expect(win.getByRole('link', { name: 'Verify' })).toHaveCount(0);
+  await expect(win.getByRole('listitem')).toHaveCount(6);
+  await expect(win.getByRole('link')).toHaveCount(6);
 });

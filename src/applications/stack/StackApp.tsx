@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { BadgeCheck } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { SegmentedControl, Select } from '@/components/controls';
 import { CountUp } from '@/components/effects/CountUp';
 import { OrgLogo } from '@/components/shared/OrgLogo';
@@ -153,20 +153,36 @@ const CredentialsView = () => {
               {group} <span className="text-muted-text">· {items.length}</span>
             </h3>
             <ul aria-label={group} className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3">
-              {items.map((c) => (
-                <li key={c.id} className="flex gap-3 rounded-lg border border-border bg-surface p-3">
-                  <OrgLogo slug={c.issuerSlug} size={36} />
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium leading-snug text-primary-text">{c.title}</p>
-                    <p className="text-xs text-secondary-text">{c.issuer}</p>
-                    {c.url && (
-                      <a href={c.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 text-xs hover:underline">
-                        <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" /> Verify
+              {items.map((c) => {
+                const body = (
+                  <>
+                    <OrgLogo slug={c.issuerSlug} size={36} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium leading-snug text-primary-text">{c.title}</span>
+                      <span className="block text-xs text-secondary-text">{c.issuer}</span>
+                    </span>
+                    {c.url && <ExternalLink className="h-4 w-4 shrink-0 text-muted-text transition-colors group-hover:text-accent" aria-hidden="true" />}
+                  </>
+                );
+                return (
+                  <li key={c.id}>
+                    {c.url ? (
+                      <a
+                        href={c.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Open the verification page"
+                        className="group flex h-full gap-3 rounded-lg border border-border bg-surface p-3 transition-colors hover:border-accent/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                      >
+                        {body}
+                        <span className="sr-only">(opens the verification page in a new tab)</span>
                       </a>
+                    ) : (
+                      <div className="flex h-full gap-3 rounded-lg border border-border bg-surface p-3">{body}</div>
                     )}
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         );

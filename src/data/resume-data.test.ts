@@ -9,7 +9,7 @@ import { orgs } from './org-logos';
 
 describe('resume data counts', () => {
   it('has 7 projects', () => expect(projects).toHaveLength(7));
-  it('has 15 certifications', () => expect(certifications).toHaveLength(15));
+  it('has 18 certifications', () => expect(certifications).toHaveLength(18));
   it('has 5 work entries', () => expect(work).toHaveLength(5));
   it('has 3 education entries', () => expect(education).toHaveLength(3));
   it('has 3 community roles', () => expect(communityRoles).toHaveLength(3));
@@ -17,9 +17,13 @@ describe('resume data counts', () => {
 });
 
 describe('resume data integrity', () => {
-  it('splits certifications 4 / 4 / 4 / 3 across the groups', () => {
+  it('splits certifications 5 / 6 / 4 / 3 across the groups', () => {
     const counts = certificationGroups.map((g) => certifications.filter((c) => c.group === g).length);
-    expect(counts).toEqual([4, 4, 4, 3]);
+    expect(counts).toEqual([5, 6, 4, 3]);
+  });
+
+  it('links every certification to a public https verification page', () => {
+    for (const c of certifications) expect(c.url, c.id).toMatch(/^https:\/\//);
   });
 
   it('uses unique ids', () => {
