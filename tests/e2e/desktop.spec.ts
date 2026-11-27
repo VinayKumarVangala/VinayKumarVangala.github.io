@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const DOCK_APPS = ['About', 'Experience', 'Projects', 'Open Source', 'DSA Lab', 'Terminal', 'Resume', 'Contact', 'Settings'];
+const DOCK_APPS = ['About', 'Experience', 'Projects', 'Open Source', 'DSA Lab', 'Stack', 'Terminal', 'Resume', 'Contact', 'Settings'];
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
@@ -28,7 +28,7 @@ test('dock lists the enabled apps and no removed ones', async ({ page }) => {
   for (const title of DOCK_APPS) {
     await expect(dock.getByRole('button', { name: title, exact: true })).toBeVisible();
   }
-  for (const removed of ['Home', 'Stack', 'Blog', 'Knowledge Base', 'Engineering Lab']) {
+  for (const removed of ['Home', 'Blog', 'Knowledge Base', 'Engineering Lab']) {
     await expect(dock.getByRole('button', { name: removed, exact: true })).toHaveCount(0);
   }
 });

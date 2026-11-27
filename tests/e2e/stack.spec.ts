@@ -1,0 +1,37 @@
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.sessionStorage.setItem('vk-entrance-played', '1');
+    window.localStorage.setItem('vk-tour-dismissed', '1');
+  });
+  await page.goto('#/app/stack');
+});
+
+test('skills grid shows the nine resume categories without ratings', async ({ page }) => {
+  const win = page.getByRole('dialog', { name: 'Stack' });
+  for (const label of ['Programming Languages', 'Backend & APIs', 'AI/ML', 'Other Tools']) {
+    await expect(win.getByRole('heading', { name: label })).toBeVisible();
+  }
+  await expect(win.getByRole('heading', { level: 3 })).toHaveCount(9);
+  await expect(win.getByText('%')).toHaveCount(0);
+});
+
+test('a skill opens the map with its projects highlighted', async ({ page }) => {
+  const win = page.getByRole('dialog', { name: 'Stack' });
+  await win.getByRole('button', { name: /^Flask, used in 2 projects/ }).click();
+  const map = win.getByRole('group', { name: 'Technologies linked to the projects that use them' });
+  await expect(map).toBeVisible();
+  await expect(win.getByText('Flask: used in Facial Attendance System, setLedger')).toBeVisible();
+  await map.getByRole('button', { name: /^Jeevan Setu, \d+ technologies/ }).click();
+  await expect(win.getByText(/^Jeevan Setu: Node\.js, FastAPI, PostgreSQL/)).toBeVisible();
+});
+
+test('credentials list all fifteen and filter by issuer', async ({ page }) => {
+  const win = page.getByRole('dialog', { name: 'Stack' });
+  await win.getByRole('tab', { name: 'Credentials' }).click();
+  await expect(win.getByRole('listitem')).toHaveCount(15);
+  await win.getByLabel('Issuer').selectOption('Google Cloud');
+  await expect(win.getByRole('listitem')).toHaveCount(4);
+  await expect(win.getByRole('link', { name: 'Verify' })).toHaveCount(0);
+});

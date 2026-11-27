@@ -92,7 +92,8 @@ export const allApps: AppDefinition[] = [
     icon: Layers,
     alias: ['skills', 'technologies', 'certifications', 'credentials'],
     description: 'Skills map and credentials',
-    enabled: false,
+    enabled: true,
+    lazy: () => import('@/applications/stack/StackApp').then((m) => ({ default: m.StackApp })),
   },
   {
     id: 'blog',
