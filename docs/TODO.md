@@ -7,7 +7,7 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - [x] 3. Registry and dock (11 apps; DSA Lab, Stack and Blog disabled)
 - [x] 4. Data layer (typed resume data, count tests, `OrgLogo`, resume and logos moved under `public/`)
 - [x] 5. Landing screen (widget dragging and saved positions deferred to task 16, as PROMPTS.md lists it there)
-- [ ] 6. Experience
+- [x] 6. Experience (chart, compact strip, scroll-drawn timeline; spine uses a scroll listener instead of `motion` to avoid the dependency)
 - [ ] 7. Terminal
 - [ ] 8. Projects
 - [ ] 9. Open Source

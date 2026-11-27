@@ -319,6 +319,20 @@ samp,
   animation: rise-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+@keyframes current-ring {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-accent) 0%, transparent);
+  }
+}
+
+/* One soft pulse when the current role first renders. */
+.current-ring {
+  animation: current-ring 1.2s ease-out 400ms 2 both;
+}
+
 [data-entrance='play'] .wallpaper-layer {
   animation: fade-in 500ms ease-out both;
 }
