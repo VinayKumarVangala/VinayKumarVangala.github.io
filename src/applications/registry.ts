@@ -83,7 +83,8 @@ export const allApps: AppDefinition[] = [
     icon: Binary,
     alias: ['algorithms', 'visualizers', 'data structures'],
     description: 'Algorithm visualizers and systems demos',
-    enabled: false,
+    enabled: true,
+    lazy: () => import('@/applications/dsa/DSAApp').then((m) => ({ default: m.DSAApp })),
   },
   {
     id: 'stack',

@@ -1,25 +1,9 @@
 import { useMemo } from 'react';
 import { cn } from '@/lib/utils';
+import { hashString, seededRandom } from '@/lib/random';
 
 const WIDTH = 400;
 const HEIGHT = 200;
-
-const hashString = (value: string) => {
-  let hash = 2166136261;
-  for (let i = 0; i < value.length; i++) {
-    hash ^= value.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return hash >>> 0;
-};
-
-/** Small seeded PRNG (mulberry32) so a project's cover never changes between visits. */
-const seededRandom = (seed: number) => () => {
-  seed = (seed + 0x6d2b79f5) | 0;
-  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-};
 
 type Shape = { kind: 'rect' | 'circle' | 'ring' | 'line'; x: number; y: number; w: number; h: number; opacity: number };
 

@@ -20,9 +20,9 @@ describe('app registry', () => {
 
   it('keeps unbuilt screens off the dock', () => {
     const hidden = allApps.filter((a) => !a.enabled).map((a) => a.id);
-    expect(hidden).toEqual(['dsa', 'stack', 'blog']);
+    expect(hidden).toEqual(['stack', 'blog']);
     expect(apps.some((a) => hidden.includes(a.id))).toBe(false);
-    expect(appById.has('dsa')).toBe(false);
+    expect(appById.has('stack')).toBe(false);
   });
 
   it('has no removed apps', () => {
@@ -38,6 +38,6 @@ describe('app registry', () => {
   it('resolves aliases', () => {
     expect(findApp('cv')?.id).toBe('resume');
     expect(findApp('Open Source')?.id).toBe('open-source');
-    expect(findApp('dsa')).toBeUndefined();
+    expect(findApp('stack')).toBeUndefined();
   });
 });
