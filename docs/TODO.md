@@ -10,7 +10,7 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - [x] 6. Experience (chart, compact strip, scroll-drawn timeline; spine uses a scroll listener instead of `motion` to avoid the dependency)
 - [x] 7. Terminal
 - [x] 8. Projects (README tab appears once the sync writes sanitized `readmeHtml` per repo; task 9)
-- [x] 9. Open Source (sync rewritten; not yet run against the live API from this machine)
+- [x] 9. Open Source (sync verified against the live API on 27 Nov 2026, with a token)
 - [ ] 10. Contact, Resume, Settings
 - [ ] 11. DSA Lab
 - [ ] 12. Stack

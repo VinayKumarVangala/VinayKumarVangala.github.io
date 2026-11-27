@@ -1,5 +1,41 @@
 {
-  "languages": [],
-  "last_synced": "2026-11-27T11:07:59.386Z",
+  "languages": [
+    {
+      "name": "Python",
+      "bytes": 5531137,
+      "percent": 53.4
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 2263134,
+      "percent": 21.9
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 1350839,
+      "percent": 13.1
+    },
+    {
+      "name": "Jupyter Notebook",
+      "bytes": 413656,
+      "percent": 4
+    },
+    {
+      "name": "HTML",
+      "bytes": 285381,
+      "percent": 2.8
+    },
+    {
+      "name": "Dart",
+      "bytes": 197776,
+      "percent": 1.9
+    },
+    {
+      "name": "Other",
+      "bytes": 307747,
+      "percent": 3
+    }
+  ],
+  "last_synced": "2026-11-27T11:11:06.533Z",
   "status": "synced"
 }
