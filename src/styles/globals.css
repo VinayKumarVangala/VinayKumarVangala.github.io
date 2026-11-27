@@ -264,20 +264,7 @@ samp,
   }
 }
 
-/* Landing entrance and text effects. Each runs once; reduced motion disables them below. */
-@keyframes blur-reveal {
-  from {
-    opacity: 0;
-    filter: blur(10px);
-    translate: 0 6px;
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    translate: 0 0;
-  }
-}
-
+/* Landing entrance. Each runs once; reduced motion disables them below. */
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -307,14 +294,6 @@ samp,
   to {
     opacity: 1;
   }
-}
-
-.blur-reveal {
-  animation: blur-reveal 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.rotate-in {
-  animation: rise-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .rise-in {
@@ -553,7 +532,7 @@ samp,
 }
 
 /* Low animation keeps feedback (hover, focus) but drops entrances and window transitions. */
-[data-animation='low'] :is(.window-enter, .rise-in, .blur-reveal, .rotate-in, .current-ring),
+[data-animation='low'] :is(.window-enter, .rise-in, .current-ring),
 [data-animation='low'] .wallpaper-layer,
 [data-animation='low'] .top-panel,
 [data-animation='low'] .dock {

@@ -1,10 +1,8 @@
 import { useWindowStore } from '@/stores/windowStore';
 import { useEntrance } from '@/lib/useEntrance';
-import { useReducedMotion } from '@/lib/useReducedMotion';
 import { cn } from '@/lib/utils';
 import { IntroBlock } from './IntroBlock';
 import { NowWidget } from './NowWidget';
-import { ClockWidget } from './ClockWidget';
 import { ActivityWidget } from './ActivityWidget';
 import { CountsWidget } from './CountsWidget';
 import { NoteWidget } from './NoteWidget';
@@ -16,7 +14,6 @@ const WIDGET_START_MS = 650;
 /** The desktop itself: intro on the left, live widgets on the right. Stays mounted under windows. */
 export const Landing = () => {
   const entrance = useEntrance();
-  const reducedMotion = useReducedMotion();
   const windowsVisible = useWindowStore((s) => s.windows.some((w) => w.isOpen && !w.isMinimized));
 
   const widgetMotion = (i: number) =>
@@ -24,10 +21,9 @@ export const Landing = () => {
 
   const widgets = [
     <NowWidget key="now" {...widgetMotion(0)} />,
-    <ClockWidget key="clock" {...widgetMotion(1)} />,
-    <ActivityWidget key="activity" {...widgetMotion(2)} />,
-    <CountsWidget key="counts" {...widgetMotion(3)} />,
-    <NoteWidget key="note" {...widgetMotion(4)} />,
+    <ActivityWidget key="activity" {...widgetMotion(1)} />,
+    <CountsWidget key="counts" {...widgetMotion(2)} />,
+    <NoteWidget key="note" {...widgetMotion(3)} />,
   ];
 
   return (
@@ -41,7 +37,7 @@ export const Landing = () => {
 
       <div className="flex min-h-full flex-col gap-8 px-5 py-8 md:px-10 desk:flex-row desk:items-center desk:justify-between desk:gap-12 desk:py-0 desk:pl-[max(8vw,120px)] desk:pr-[5vw]">
         <div className="desk:max-w-[55%] desk:flex-[0_1_55%]">
-          <IntroBlock entrance={entrance} paused={windowsVisible} reducedMotion={reducedMotion} />
+          <IntroBlock entrance={entrance} />
         </div>
         <aside
           aria-label="Widgets"

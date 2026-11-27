@@ -1,6 +1,4 @@
 import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
-import { BlurText } from '@/components/effects/BlurText';
-import { RotatingText } from '@/components/effects/RotatingText';
 import { Button } from '@/components/shared/Button';
 import { Tooltip } from '@/components/shared/Tooltip';
 import { socialLinks } from '@/data/social-links';
@@ -16,14 +14,19 @@ export const greetingFor = (hour: number) => {
   return 'Good evening';
 };
 
-export interface IntroBlockProps {
-  entrance: boolean;
-  /** Stops the role line while a window covers the landing. */
-  paused: boolean;
-  reducedMotion: boolean;
-}
+/** The intro with the owner's full name in bold wherever it appears. */
+const IntroText = ({ text, name }: { text: string; name: string }) => (
+  <>
+    {text.split(name).map((part, index) => (
+      <span key={index}>
+        {index > 0 && <strong className="font-bold text-primary-text">{name}</strong>}
+        {part}
+      </span>
+    ))}
+  </>
+);
 
-export const IntroBlock = ({ entrance, paused, reducedMotion }: IntroBlockProps) => {
+export const IntroBlock = ({ entrance }: { entrance: boolean }) => {
   const rise = (delayMs: number) =>
     entrance ? { className: 'rise-in', style: { animationDelay: `${delayMs}ms` } } : { className: '', style: undefined };
 
@@ -35,16 +38,11 @@ export const IntroBlock = ({ entrance, paused, reducedMotion }: IntroBlockProps)
       <p className={cn('mt-2 font-mono text-[13px] text-secondary-text', rise(200).className)} style={rise(200).style}>
         {greetingFor(new Date().getHours())}
       </p>
-      <h1 className="mt-3 text-[length:var(--text-display)] font-bold leading-[var(--leading-display)] tracking-tight text-primary-text">
-        <BlurText text={landingCopy.name} animate={entrance} delay={250} />
-      </h1>
-      <p className={cn('mt-3 text-2xl font-medium text-secondary-text', rise(450).className)} style={rise(450).style}>
-        <RotatingText items={landingCopy.roles} paused={paused} reducedMotion={reducedMotion} className="text-primary-text" />
+      <h1 className="sr-only">{landingCopy.name}</h1>
+      <p className={cn('mt-5 max-w-[60ch] text-xl leading-relaxed text-secondary-text', rise(300).className)} style={rise(300).style}>
+        <IntroText text={landingCopy.intro} name={landingCopy.name} />
       </p>
-      <p className={cn('mt-5 max-w-[60ch] text-base leading-relaxed text-secondary-text', rise(520).className)} style={rise(520).style}>
-        {landingCopy.intro}
-      </p>
-      <div className={cn('mt-7 flex flex-wrap items-center gap-3', rise(600).className)} style={rise(600).style}>
+      <div className={cn('mt-7 flex flex-wrap items-center gap-3', rise(380).className)} style={rise(380).style}>
         <Button variant="primary" size="lg" onClick={() => openApp('projects')}>
           Explore my work
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -56,10 +54,7 @@ export const IntroBlock = ({ entrance, paused, reducedMotion }: IntroBlockProps)
           Resume
         </Button>
       </div>
-      <p className={cn('mt-3 hidden font-mono text-xs text-muted-text md:block', rise(650).className)} style={rise(650).style}>
-        Press <kbd className="rounded border border-border bg-surface-raised/70 px-1.5 py-0.5 text-secondary-text">Super</kbd> to search apps
-      </p>
-      <ul className={cn('mt-6 flex items-center gap-1', rise(700).className)} style={rise(700).style}>
+      <ul className={cn('mt-5 flex items-center gap-1', rise(440).className)} style={rise(440).style}>
         {socialLinks.map((link) => {
           const Icon = SOCIAL_ICONS[link.icon] ?? Mail;
           const external = !link.url.startsWith('mailto:');

@@ -68,7 +68,7 @@ export const LeaveNoteForm = ({ compact, className }: LeaveNoteFormProps) => {
           id={`${id}-message`}
           name="message"
           required
-          rows={compact ? 3 : 6}
+          rows={compact ? 2 : 6}
           maxLength={NOTE_LIMITS.message}
           value={message}
           onChange={(e) => {

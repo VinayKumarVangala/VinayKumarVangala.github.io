@@ -13,7 +13,6 @@ test('landing introduces the owner and links into the apps', async ({ page }) =>
   await expect(desktop.getByText("Welcome to VK's Workspace")).toBeVisible();
   await expect(desktop.getByText(/^Good (morning|afternoon|evening)$/)).toBeVisible();
   await expect(desktop.getByRole('heading', { level: 1 })).toHaveAccessibleName('Vinay Kumar Vangala');
-  await expect(desktop.getByText("Hi, I'm Vinay.", { exact: false })).toBeVisible();
   await expect(page.getByText('Available')).toHaveCount(0);
 
   await desktop.getByRole('button', { name: 'Explore my work' }).click();
@@ -21,25 +20,29 @@ test('landing introduces the owner and links into the apps', async ({ page }) =>
   await expect(page).toHaveURL(/#\/app\/projects$/);
 });
 
-test('widgets show the current role, Hyderabad time and real counts', async ({ page }) => {
+test('widgets show the current role and real counts, and no clock', async ({ page }) => {
   await skipIntro(page);
   await page.goto('/');
   const now = page.getByRole('region', { name: 'Now' });
   await expect(now.getByText('Technical Engineer')).toBeVisible();
   await expect(now.getByText('since Sep 2026')).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Local time' }).getByText('Hyderabad, IST', { exact: false })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Local time' })).toHaveCount(0);
   const glance = page.getByRole('region', { name: 'At a glance' });
   // Screen-reader text carries the final value while the visible number counts up.
   for (const value of ['7', '18', '5']) await expect(glance.locator('.sr-only').filter({ hasText: new RegExp(`^${value}$`) })).toHaveCount(1);
 });
 
-test('the clock opens a calendar popover', async ({ page }) => {
+test('the hero addresses the visitor: greeting, then the intro with only the name in bold', async ({ page }) => {
   await skipIntro(page);
   await page.goto('/');
-  await page.getByRole('region', { name: 'Local time' }).getByRole('button').click();
-  await expect(page.getByRole('dialog', { name: /^Calendar/ })).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog', { name: /^Calendar/ })).toHaveCount(0);
+  const desktop = page.getByRole('main', { name: 'Desktop' });
+  await expect(desktop.getByText("Welcome to VK's Workspace")).toBeVisible();
+  await expect(desktop.getByText(/^Good (morning|afternoon|evening)$/)).toBeVisible();
+  const intro = desktop.getByText("Hi, I'm Vinay Kumar Vangala. I build backend services", { exact: false });
+  await expect(intro).toBeVisible();
+  await expect(intro.locator('strong')).toHaveText(['Vinay Kumar Vangala']);
+  await expect(desktop.getByText('to search apps')).toHaveCount(0);
+  await expect(desktop.getByRole('heading', { level: 1 })).toHaveClass(/sr-only/);
 });
 
 test('entrance plays once per session and a key press skips it', async ({ page }) => {

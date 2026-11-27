@@ -12,7 +12,6 @@ const ICONS: SocialLink['icon'][] = ['github', 'linkedin', 'mail'];
 const tidySite = (site: SiteCopy): SiteCopy => ({
   ...site,
   focusAreas: site.focusAreas.map((s) => s.trim()).filter(Boolean),
-  landing: { ...site.landing, roles: site.landing.roles.map((s) => s.trim()).filter(Boolean) },
   socialLinks: site.socialLinks.map((l) => ({ ...l, label: l.label.trim(), url: l.url.trim() })),
 });
 
@@ -74,8 +73,7 @@ export const SiteEditor = ({ client }: { client: GitHubClient }) => {
           <TextField label="Email" type="email" value={site.email} onChange={(v) => set('email', v)} required />
           <TextField label="Location" value={site.location} onChange={(v) => set('location', v)} required />
         </div>
-        <TextArea label="Landing intro" value={site.landing.intro} onChange={(v) => set('landing', { ...site.landing, intro: v })} required rows={3} />
-        <LinesField label="Landing role lines" value={site.landing.roles} onChange={(v) => set('landing', { ...site.landing, roles: v })} help="One per line; the landing rotates through them" required />
+        <TextArea label="Landing intro" value={site.landing.intro} onChange={(v) => set('landing', { intro: v })} required rows={3} help="Your full name is shown in bold wherever it appears" />
         <TextArea label="Objective" value={site.objective} onChange={(v) => set('objective', v)} required help="Shown in About and the terminal" />
         <TextArea label="Bio" value={site.bio} onChange={(v) => set('bio', v)} rows={5} />
         <LinesField label="Focus areas" value={site.focusAreas} onChange={(v) => set('focusAreas', v)} help="One per line; shown as About's interest list" />

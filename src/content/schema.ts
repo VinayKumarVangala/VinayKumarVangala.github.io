@@ -96,7 +96,7 @@ export interface SiteCopy {
   focusAreas: string[];
   objective: string;
   bio: string;
-  landing: { roles: string[]; intro: string };
+  landing: { intro: string };
   contact: { supportLine: string };
 }
 
@@ -280,7 +280,6 @@ export const validateSite = (site: SiteCopy): string[] => {
   const errors: string[] = [];
   for (const key of ['name', 'email', 'location', 'objective'] as const) if (!site[key]?.trim()) errors.push(`${key} is required`);
   if (!site.landing?.intro?.trim()) errors.push('Landing intro is required');
-  if (!site.landing?.roles?.length) errors.push('At least one landing role line is required');
   for (const link of site.socialLinks ?? []) if (!URL_PATTERN.test(link.url)) errors.push(`${link.label} link must start with https:// or mailto:`);
   if (/\+?\d[\d\s-]{8,}\d/.test(JSON.stringify(site))) errors.push('Looks like a phone number; the site never shows one');
   return errors;
