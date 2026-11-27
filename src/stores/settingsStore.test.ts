@@ -34,3 +34,15 @@ describe('Settings Store', () => {
     expect(removeItemSpy).toHaveBeenCalledWith('vk-settings');
   });
 });
+
+describe('Settings Store validation', () => {
+  it('clamps numbers and ignores unknown or mistyped values', () => {
+    useSettingsStore.getState().updateSettings({ dockSize: 500, scrimStrength: 0 });
+    const s = useSettingsStore.getState().settings;
+    expect(s.dockSize).toBe(64);
+    expect(s.scrimStrength).toBe(0.5);
+    useSettingsStore.getState().updateSettings({ terminalCursor: 'blink' as never, dockAutoHide: 'yes' as never });
+    expect(useSettingsStore.getState().settings.terminalCursor).toBe('block');
+    expect(useSettingsStore.getState().settings.dockAutoHide).toBe(false);
+  });
+});

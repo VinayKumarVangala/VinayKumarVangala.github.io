@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import githubProfile from '@/generated/github-profile.json';
 import { TextType } from '@/components/effects/TextType';
 import { useThemeStore } from '@/stores/themeStore';
+import { useSettingsStore, type TerminalCursor } from '@/stores/settingsStore';
 import { useWindowStore } from '@/stores/windowStore';
 import { openApp, windowIdFor } from '@/lib/openApp';
 import { useNow } from '@/lib/useNow';
@@ -11,6 +12,12 @@ import { complete, execute, promptText } from './shell/shell';
 import { HOME, createFileSystem, displayPath } from './shell/vfs';
 import { text, type OutputLine, type Tone } from './shell/types';
 import { useHistory } from './useHistory';
+
+const CURSOR_CLASS: Record<TerminalCursor, string> = {
+  block: 'terminal-cursor terminal-cursor--block bg-[var(--terminal-fg)] text-[var(--terminal-bg)]',
+  bar: 'terminal-cursor terminal-cursor--bar shadow-[inset_2px_0_0_var(--terminal-fg)]',
+  underline: 'terminal-cursor terminal-cursor--underline shadow-[inset_0_-2px_0_var(--terminal-fg)]',
+};
 
 const MOTD = "Welcome to VK's Workspace. Type help to look around, or neofetch for a summary.";
 const MAX_ENTRIES = 500;
@@ -59,6 +66,8 @@ export const TerminalApp = () => {
   const reducedMotion = useReducedMotion();
   const themeId = useThemeStore((s) => s.themeId);
   const setTheme = useThemeStore((s) => s.setTheme);
+  const fontSize = useSettingsStore((s) => s.settings.terminalFontSize);
+  const cursorStyle = useSettingsStore((s) => s.settings.terminalCursor);
   useNow(30_000);
 
   const append = useCallback((lines: OutputLine[]) => {
@@ -182,7 +191,7 @@ export const TerminalApp = () => {
   const cursorChar = input[caret] ?? ' ';
 
   return (
-    <div className="flex h-full flex-col font-mono text-[14px] leading-[1.5] text-[var(--terminal-fg)]">
+    <div className="flex h-full flex-col font-mono leading-[1.5] text-[var(--terminal-fg)]" style={{ fontSize }}>
       <div className="flex h-8 shrink-0 items-end gap-1 border-b border-[var(--terminal-border)] bg-[var(--terminal-tab)] px-2">
         <span className="flex h-7 items-center rounded-t-md border border-b-0 border-[var(--terminal-border)] bg-[var(--terminal-bg)] px-3 text-xs text-[var(--terminal-fg)]">
           vinay@workspace: {displayPath(cwd)}
@@ -227,7 +236,7 @@ export const TerminalApp = () => {
             </span>{' '}
             <span aria-hidden="true">
               {input.slice(0, caret)}
-              <span className={cn('terminal-cursor bg-[var(--terminal-fg)] text-[var(--terminal-bg)]', reducedMotion && 'animate-none')}>
+              <span className={cn(CURSOR_CLASS[cursorStyle], reducedMotion && 'animate-none')}>
                 {cursorChar}
               </span>
               {input.slice(caret + 1)}

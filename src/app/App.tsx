@@ -29,12 +29,15 @@ export const App = () => {
     (s) => s.windows.find((w) => w.windowId === s.focusedWindowId && w.isOpen && !w.isMinimized)?.title,
   );
 
-  const reducedMotion = useSettingsStore((s) => s.settings.reducedMotion);
-  const dockVisible = useSettingsStore((s) => s.settings.dockVisible);
+  const settings = useSettingsStore((s) => s.settings);
 
   useEffect(() => {
-    document.documentElement.dataset.reducedMotion = String(reducedMotion);
-  }, [reducedMotion]);
+    const root = document.documentElement;
+    root.dataset.reducedMotion = String(settings.reducedMotion);
+    root.dataset.animation = settings.animationIntensity;
+    root.style.setProperty('--scrim-strength', String(settings.scrimStrength));
+    root.style.setProperty('--wallpaper-blur', `${settings.wallpaperBlur}px`);
+  }, [settings.reducedMotion, settings.animationIntensity, settings.scrimStrength, settings.wallpaperBlur]);
 
   useEffect(() => {
     const openFromHash = () => {
@@ -60,7 +63,17 @@ export const App = () => {
     <div className="relative h-full w-full overflow-hidden">
       <DesktopShell currentAppTitle={focusedTitle} />
       <WindowManager />
-      {dockVisible && <Dock items={dockItems} theme={isDarkTheme ? 'dark' : 'light'} accentColor="var(--color-accent)" />}
+      {settings.dockVisible && (
+        <Dock
+          items={dockItems}
+          theme={isDarkTheme ? 'dark' : 'light'}
+          accentColor="var(--color-accent)"
+          baseItemSize={settings.dockSize}
+          magnification={Math.max(settings.dockSize, settings.dockMagnification)}
+          panelHeight={settings.dockSize + 18}
+          autoHide={settings.dockAutoHide}
+        />
+      )}
       <Launcher onAppOpen={launch} />
       <TourLauncher />
     </div>

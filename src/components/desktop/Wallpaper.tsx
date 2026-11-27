@@ -8,6 +8,7 @@ export const Wallpaper = () => (
       decoding="async"
       fetchPriority="high"
       className="h-full w-full object-cover"
+      style={{ filter: 'blur(var(--wallpaper-blur, 0px))', transform: 'scale(1.04)' }}
     />
     <div className="wallpaper-scrim absolute inset-0" />
   </div>

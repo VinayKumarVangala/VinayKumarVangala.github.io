@@ -9,7 +9,7 @@ const APPS: Array<{ id: string; title: string; unique: string }> = [
   { id: 'terminal', title: 'Terminal', unique: 'vinay@workspace: ~' },
   { id: 'resume', title: 'Resume', unique: 'Download PDF' },
   { id: 'contact', title: 'Contact', unique: 'Get in touch' },
-  { id: 'settings', title: 'Settings', unique: 'Reset to defaults' },
+  { id: 'settings', title: 'Settings', unique: 'Reset workspace' },
 ];
 
 for (const app of APPS) {
