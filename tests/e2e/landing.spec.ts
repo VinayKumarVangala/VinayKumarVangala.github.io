@@ -24,7 +24,7 @@ test('widgets show the current role and real counts, and no clock', async ({ pag
   await skipIntro(page);
   await page.goto('/');
   const now = page.getByRole('region', { name: 'Now' });
-  await expect(now.getByText('Technical Engineer')).toBeVisible();
+  await expect(now.getByText('Software Infrastructure Engineer')).toBeVisible();
   await expect(now.getByText('since Sep 2026')).toBeVisible();
   await expect(page.getByRole('region', { name: 'Local time' })).toHaveCount(0);
   const glance = page.getByRole('region', { name: 'At a glance' });
@@ -84,4 +84,14 @@ test('the landing carries the leave-a-note form with its honeypot hidden', async
   await expect(form.getByLabel('Message')).toHaveAttribute('required', '');
   await expect(form.locator('input[name="botcheck"]')).toBeHidden();
   await expect(form.locator('input[name="botcheck"]')).toHaveAttribute('tabindex', '-1');
+});
+
+test('the Now widget shows the employer logo at full tile size', async ({ page }) => {
+  await skipIntro(page);
+  await page.goto('/');
+  const logo = page.getByRole('region', { name: 'Now' }).getByRole('img', { name: 'Hyderabad City Police, IT Cell' });
+  await expect(logo).toBeVisible();
+  await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const box = await logo.boundingBox();
+  expect(box!.width).toBeGreaterThan(30);
 });

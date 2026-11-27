@@ -20,7 +20,8 @@ export const OrgLogo = ({ slug, name, size = 40, className }: OrgLogoProps) => {
 
   if (url && !failed) {
     return (
-      <span className={cn(tile, 'p-[6%]', className)} style={{ width: size, height: size, background: 'var(--logo-tile)' }}>
+      // Padding in pixels: a percentage would resolve against the parent's width, not the tile's.
+      <span className={cn(tile, className)} style={{ width: size, height: size, padding: Math.round(size * 0.08), background: 'var(--logo-tile)' }}>
         <img
           src={url}
           alt={label}
