@@ -48,7 +48,7 @@ src/
   hooks/
   stores/                   # window store, dock store, theme store, settings store
   data/                     # profile.ts, experience.ts, skills.ts, social-links.ts,
-                            # featured-projects.ts, themes.ts
+                            # projects.ts, work.ts, education.ts, themes.ts
   generated/                # github-profile.json, repositories.json, project-details.json
   services/                 # github-api client (build-time only)
   utils/
@@ -58,7 +58,6 @@ content/
   knowledge/                # Markdown articles
 scripts/
   sync-github.ts
-  generate-project-data.ts
   validate-content.ts
 public/
   assets/
@@ -96,7 +95,7 @@ Keyboard shortcuts: Alt+Tab (cycle apps), Escape (close topmost modal/popover), 
 3. Identify names, descriptions, URLs, languages, stars, topics, last-updated, default branch.
 4. Retrieve README content (supporting README.md/.MD/README/README.markdown/README.rst/README.txt).
 5. Extract project metadata; inspect targeted files (package manifests, Dockerfiles, workflows, license).
-6. Suggest categories; allow manual overrides in `src/data/featured-projects.ts`.
+6. Match repositories to `src/data/projects.ts` by name; no category guessing.
 7. Validate and normalize; produce static JSON in `src/generated/`.
 8. Preserve owner-authored overrides; never overwrite curated descriptions without review.
 

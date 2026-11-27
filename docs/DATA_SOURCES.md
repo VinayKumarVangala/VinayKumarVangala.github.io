@@ -99,7 +99,7 @@ No misleading proficiency scores are assigned.
 
 ## 6. Projects (from docx)
 
-Each project: name, description, tech stack. GitHub discovery (build-time) may augment with repo metadata; curated overrides preserved in `src/data/featured-projects.ts`.
+Each project: name, description, tech stack. Projects come from `src/data/projects.ts`; the build-time sync (`scripts/sync-github.ts`) adds repository links, stars and README HTML when a repository name matches a project.
 
 | # | Project | Description | Tech Stack | Suggested Category |
 |---|---|---|---|---|

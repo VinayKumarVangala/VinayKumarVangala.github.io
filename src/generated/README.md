@@ -1,15 +1,17 @@
-# Generated Content
+# Generated content
 
-This directory contains build-time generated data from the GitHub public API.
-Files here are produced by `npm run sync:github` and should NOT be edited manually.
+Written by `npm run sync:github` (`scripts/sync-github.ts`) from the public GitHub API. Do not edit by hand.
+The weekly `Sync GitHub Project Data` workflow refreshes and commits these files; the deploy workflow refreshes them before each build.
 
-| File | Description |
+| File | Contents |
 |---|---|
-| `github-profile.json` | Public GitHub user profile metadata |
-| `repositories.json` | Discovered public repositories (forks excluded by default) |
-| `project-details.json` | README-extracted project metadata |
+| `github-profile.json` | Profile header: name, bio, follower and repository counts, avatar path |
+| `repositories.json` | Owned repositories, forks excluded |
+| `project-details.json` | Sanitized README HTML per repository |
+| `contributions.json` | Contribution calendar, one year (needs `GITHUB_TOKEN`) |
+| `commit-rhythm.json` | Commits per month, last 12 months (needs `GITHUB_TOKEN`) |
+| `external-contributions.json` | PRs and issues in repositories the owner does not own |
+| `languages.json` | Language share across owned repositories |
+| `org-logo-files.json`, `project-cover-files.json` | Media manifests from `scripts/generate-media-manifest.ts` |
 
-## Verification
-
-Generated content is distinguishable from manually curated content in `src/data/`.
-Owner-authored overrides in `src/data/featured-projects.ts` are preserved during sync.
+Every file starts with `status: "awaiting_sync"`; the UI hides any section whose data is empty.

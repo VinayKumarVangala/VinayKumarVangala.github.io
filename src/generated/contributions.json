@@ -1,1 +1,6 @@
-{ "weeks": [], "status": "awaiting_sync" }
+{
+  "total": 0,
+  "weeks": [],
+  "status": "awaiting_sync",
+  "last_synced": null
+}

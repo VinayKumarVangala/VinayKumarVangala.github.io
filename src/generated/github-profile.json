@@ -1,16 +1,11 @@
 {
   "login": "VinayKumarVangala",
-  "name": "Vinay Kumar Vangala",
-  "bio": "Building systems, exploring infrastructure, and contributing to open technology.",
-  "location": "Hyderabad, Telangana, India",
-  "public_repos": 0,
+  "name": null,
+  "bio": null,
   "followers": 0,
-  "following": 0,
-  "created_at": null,
-  "updated_at": null,
+  "public_repos": 0,
   "html_url": "https://github.com/VinayKumarVangala",
-  "avatar_url": null,
-  "source": "generated",
-  "last_synced": null,
-  "status": "awaiting_sync"
+  "avatar": null,
+  "status": "awaiting_sync",
+  "last_synced": null
 }

@@ -1,7 +1,5 @@
 {
   "projects": {},
-  "source": "generated",
-  "last_synced": null,
   "status": "awaiting_sync",
-  "note": "Run `npm run sync:github` to extract README-derived project details."
+  "last_synced": null
 }

@@ -47,10 +47,11 @@ jobs:
       - name: Validate content
         run: npm run validate:content
 
-      - name: Build
+      - name: Build (refreshes GitHub data first; a failed sync keeps the committed data)
         run: npm run build
         env:
           VITE_BASE_PATH: /
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3.0.1

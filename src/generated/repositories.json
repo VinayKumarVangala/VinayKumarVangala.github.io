@@ -1,8 +1,5 @@
 {
-  "total_count": 0,
   "repositories": [],
-  "source": "generated",
-  "last_synced": null,
   "status": "awaiting_sync",
-  "note": "Run `npm run sync:github` to discover public repositories from GitHub."
+  "last_synced": null
 }

@@ -58,8 +58,11 @@ async function main() {
   // Verify known valid types are referenced somewhere
   const foundTypes = validTypes.filter((t) => allContent.includes(t));
   check(foundTypes.length >= 3, `Experience types present (${foundTypes.join(', ')})`);
-  // No placeholder dates
-  check(!allContent.includes('TBD') && !allContent.includes('TODO'), 'No placeholder dates');
+  // No placeholder dates. `TODO(owner):` comments are allowed: AGENTS.md uses them to mark facts the owner must supply.
+  check(!allContent.includes('TBD'), 'No TBD placeholders');
+  const datedFiles = ['work.ts', 'education.ts'].map((f) => readFileSync(join(ROOT, 'src', 'data', f), 'utf-8')).join('\n');
+  const dates = Array.from(datedFiles.matchAll(/\b(?:start|end): '([^']*)'/g), (m) => m[1]);
+  check(dates.length > 0 && dates.every((d) => /^\d{4}-(0[1-9]|1[0-2])$/.test(d)), `Dates in work.ts and education.ts are YYYY-MM (${dates.length} checked)`);
 
   // 3. Resume link
   process.stdout.write('\n3. Resume link...\n');

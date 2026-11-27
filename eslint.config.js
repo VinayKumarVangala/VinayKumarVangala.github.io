@@ -23,9 +23,4 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     },
   },
-  {
-    // Untyped GitHub payloads; typed properly when these files are rebuilt (Open Source task).
-    files: ['scripts/sync-github.ts', 'scripts/generate-project-data.ts'],
-    rules: { '@typescript-eslint/no-explicit-any': 'off' },
-  },
 );

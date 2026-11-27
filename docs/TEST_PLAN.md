@@ -34,7 +34,7 @@
 | README parsing | README content extracted; filename variations supported (README.md/.MD/README/README.markdown/README.rst/README.txt). |
 | Missing README | Repository without README handled gracefully (no crash, clear message). |
 | Fork filtering | Forks excluded unless configured as meaningful original work. |
-| Featured projects | Featured list appears with correct order; overrides from `featured-projects.ts` preserved. |
+| Projects | The seven resume projects appear; repo links only when the sync matched a repository. |
 | Search | Project search filters results correctly. |
 | Category filters | Category filters apply and are keyboard accessible. |
 | Project detail links | GitHub and README buttons open correct URLs. |

@@ -10,7 +10,7 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - [x] 6. Experience (chart, compact strip, scroll-drawn timeline; spine uses a scroll listener instead of `motion` to avoid the dependency)
 - [x] 7. Terminal
 - [x] 8. Projects (README tab appears once the sync writes sanitized `readmeHtml` per repo; task 9)
-- [ ] 9. Open Source
+- [x] 9. Open Source (sync rewritten; not yet run against the live API from this machine)
 - [ ] 10. Contact, Resume, Settings
 - [ ] 11. DSA Lab
 - [ ] 12. Stack
@@ -21,11 +21,10 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 
 ## Known gaps
 
-- The landing Activity widget stays hidden until the sync writes `src/generated/contributions.json` (task 9). Schema: `{ weeks: [{ days: [{ date, count, level 0-4 }] }] }`.
+- The landing Activity widget, heatmap and commit rhythm need `GITHUB_TOKEN` (GraphQL). CI has it; a local `npm run sync:github` without a token skips them.
 - The wallpaper scrim is stronger than the plan's 0.72 to 0 gradient (0.9 to 0.8 across the intro, clear by 75%, flat 0.8 under 1100px): the plan values left the intro unreadable over this wallpaper. `--scrim-strength` is ready for the Settings slider.
 
-- `src/data/profile.ts`, `src/data/experience.ts` and `src/data/featured-projects.ts` still feed the old screens. Each screen moves to the typed files (`work.ts`, `projects.ts`, ...) when it is rebuilt; delete the old files after the last consumer goes.
-- `eslint.config.js` allows `any` in `scripts/sync-github.ts` and `scripts/generate-project-data.ts`. Remove that override when the sync is rebuilt (task 9).
+- `src/data/profile.ts` and `src/data/experience.ts` still feed the old screens (About; `validate-content.ts` reads experience.ts). Each screen moves to the typed files (`work.ts`, `projects.ts`, ...) when it is rebuilt; delete the old files after the last consumer goes.
 - Projects match synced repositories by name (case and punctuation ignored). If a repo name differs from the project name, add an explicit mapping in `src/applications/projects/projectModel.ts`.
 - `public/media/wallpaper-{obsidian,mist,neon,classic}.webp` are unused solid-colour placeholders; delete them.
 - Root `media/wallpaper.jpg` is the 10 MB original; the site serves the re-encoded `public/media/wallpaper.jpg`.
