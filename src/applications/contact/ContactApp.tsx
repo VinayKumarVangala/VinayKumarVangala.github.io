@@ -3,10 +3,10 @@ import { Check, Copy, ExternalLink, Github, Linkedin, Mail, Send, UserPlus } fro
 import { SpotlightCard } from '@/components/effects/SpotlightCard';
 import { DecryptedText } from '@/components/effects/DecryptedText';
 import { Magnet } from '@/components/effects/Magnet';
-import { SegmentedControl } from '@/components/controls';
 import { Button } from '@/components/shared/Button';
 import { Tooltip } from '@/components/shared/Tooltip';
-import { buildMailto, buildVCard, contact, type ContactSubject } from '@/data/contact';
+import { LeaveNoteForm } from '@/components/shared/LeaveNoteForm';
+import { buildVCard, contact } from '@/data/contact';
 import { useElementWidth } from '@/lib/useElementWidth';
 import { cn } from '@/lib/utils';
 
@@ -102,41 +102,17 @@ const ChannelTile = ({ channel, compact }: { channel: Channel; compact: boolean 
   );
 };
 
-const Composer = () => {
-  const [subject, setSubject] = useState<ContactSubject>('Opportunity');
-  const [message, setMessage] = useState('');
-  return (
-    <section aria-labelledby="composer-title" className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-5">
-      <h2 id="composer-title" className="meta-label">
-        Write a note
+const NoteSection = () => (
+  <section aria-labelledby="note-title" className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-5">
+    <div>
+      <h2 id="note-title" className="text-base font-semibold text-primary-text">
+        Leave a note
       </h2>
-      <SegmentedControl
-        label="Subject"
-        size="sm"
-        value={subject}
-        onChange={setSubject}
-        segments={contact.subjects.map((s) => ({ value: s, label: s }))}
-      />
-      <label className="flex flex-col gap-1.5">
-        <span className="sr-only">Message</span>
-        <textarea
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          rows={5}
-          placeholder="Hi Vinay,"
-          className="resize-y rounded-md border border-border bg-background-elevated p-3 text-sm text-primary-text placeholder:text-muted-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-        />
-      </label>
-      <a
-        href={buildMailto(subject, message)}
-        className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-accent-contrast transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        <Mail className="h-4 w-4" aria-hidden="true" /> Open in my email app
-      </a>
-      <p className="text-xs text-muted-text">This opens your own mail app with the note filled in. Nothing is sent from this page.</p>
-    </section>
-  );
-};
+      <p className="mt-1 text-sm text-secondary-text">It comes straight to me. Add your email or LinkedIn in the message if you'd like a reply.</p>
+    </div>
+    <LeaveNoteForm />
+  </section>
+);
 
 const downloadVCard = () => {
   const url = URL.createObjectURL(new Blob([buildVCard()], { type: 'text/vcard;charset=utf-8' }));
@@ -171,7 +147,7 @@ export const ContactApp = () => {
           </Button>
         </div>
       </div>
-      <Composer />
+      <NoteSection />
     </div>
   );
 };

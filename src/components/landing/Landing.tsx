@@ -7,6 +7,7 @@ import { NowWidget } from './NowWidget';
 import { ClockWidget } from './ClockWidget';
 import { ActivityWidget } from './ActivityWidget';
 import { CountsWidget } from './CountsWidget';
+import { NoteWidget } from './NoteWidget';
 import { DesktopIcons } from './DesktopIcons';
 
 const WIDGET_STAGGER_MS = 40;
@@ -26,6 +27,7 @@ export const Landing = () => {
     <ClockWidget key="clock" {...widgetMotion(1)} />,
     <ActivityWidget key="activity" {...widgetMotion(2)} />,
     <CountsWidget key="counts" {...widgetMotion(3)} />,
+    <NoteWidget key="note" {...widgetMotion(4)} />,
   ];
 
   return (
@@ -46,7 +48,8 @@ export const Landing = () => {
           className={cn(
             '-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 md:-mx-10 md:px-10',
             '[&>*]:w-[280px] [&>*]:shrink-0 [&>*]:snap-start',
-            'desk:mx-0 desk:w-[min(35%,380px)] desk:flex-col desk:overflow-visible desk:px-0 desk:pb-0 desk:[&>*]:w-auto',
+            // The column scrolls on its own when the viewport is too short for every widget.
+            'desk:-mx-2 desk:max-h-[calc(100vh-152px)] desk:w-[min(35%,396px)] desk:flex-col desk:overflow-y-auto desk:overflow-x-hidden desk:px-2 desk:py-2 desk:[&>*]:w-auto',
           )}
         >
           {widgets.map((widget) => (

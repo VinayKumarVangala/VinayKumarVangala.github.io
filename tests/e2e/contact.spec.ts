@@ -21,14 +21,35 @@ test('three channels with the full email on one line, and no phone number', asyn
   await expect(win.getByText('No contact form', { exact: false })).toHaveCount(0);
 });
 
-test('composer builds a mailto link from the preset and message', async ({ page }) => {
-  const win = page.getByRole('dialog', { name: 'Contact' });
-  await win.getByRole('radio', { name: 'Collaboration' }).click();
-  await win.getByRole('textbox').fill('Let us build something');
-  const href = await win.getByRole('link', { name: 'Open in my email app' }).getAttribute('href');
-  expect(href).toContain('mailto:vinaykumarvangala05@gmail.com?');
-  expect(href).toContain('subject=Collaboration%3A');
-  expect(href).toContain('body=Let%20us%20build%20something');
+test('leave a note posts JSON to the note endpoint, shows Sending..., then confirms and clears', async ({ page }) => {
+  let body: unknown;
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('https://portfolio-discord.10avinaykumar.workers.dev/', async (route) => {
+    body = route.request().postDataJSON();
+    expect(route.request().headers()['content-type']).toBe('application/json');
+    await held;
+    await route.fulfill({ status: 200, body: 'ok' });
+  });
+  const form = page.getByRole('dialog', { name: 'Contact' }).getByRole('form', { name: 'Leave a note' });
+  await form.getByLabel('Name').fill('Asha');
+  await form.getByLabel('Message').fill('Liked the terminal.');
+  await form.getByRole('button', { name: 'Send note' }).click();
+  await expect(form.getByRole('button', { name: 'Sending...' })).toBeDisabled();
+  release();
+  await expect(form.getByText('Thanks, your note was sent.')).toBeVisible();
+  expect(body).toEqual({ name: 'Asha', message: 'Liked the terminal.', botcheck: '' });
+  await expect(form.getByLabel('Message')).toHaveValue('');
+  await expect(form.getByLabel('Name')).toHaveValue('');
+});
+
+test('a failed note shows an inline error and keeps the text', async ({ page }) => {
+  await page.route('https://portfolio-discord.10avinaykumar.workers.dev/', (route) => route.fulfill({ status: 500 }));
+  const form = page.getByRole('dialog', { name: 'Contact' }).getByRole('form', { name: 'Leave a note' });
+  await form.getByLabel('Message').fill('Hello');
+  await form.getByRole('button', { name: 'Send note' }).click();
+  await expect(form.getByRole('alert')).toContainText("The note didn't send");
+  await expect(form.getByLabel('Message')).toHaveValue('Hello');
 });
 
 test('the contact card downloads as a .vcf without a phone number', async ({ page }) => {

@@ -7,10 +7,7 @@ export const contact = {
   linkedin: link('linkedin'),
   github: link('github'),
   supportLine: site.contact.supportLine,
-  subjects: ['Opportunity', 'Collaboration', 'Question'] as const,
 };
-
-export type ContactSubject = (typeof contact.subjects)[number];
 
 /** vCard 3.0 for the visitor's address book. No phone number, by design. */
 export const buildVCard = () =>
@@ -26,8 +23,3 @@ export const buildVCard = () =>
     'ADR;TYPE=WORK:;;;Hyderabad;Telangana;;India',
     'END:VCARD',
   ].join('\r\n');
-
-export const buildMailto = (subject: ContactSubject, message: string) => {
-  const params = new URLSearchParams({ subject: `${subject}: hello from your portfolio`, body: message });
-  return `mailto:${contact.email}?${params.toString().replace(/\+/g, '%20')}`;
-};

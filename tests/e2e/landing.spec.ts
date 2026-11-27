@@ -73,3 +73,12 @@ test('desktop icons open apps with a single click', async ({ page, isMobile }) =
   await page.getByRole('navigation', { name: 'Desktop shortcuts' }).getByRole('button', { name: 'Terminal' }).click();
   await expect(page.getByRole('dialog', { name: 'Terminal' })).toBeVisible();
 });
+
+test('the landing carries the leave-a-note form with its honeypot hidden', async ({ page }) => {
+  await skipIntro(page);
+  await page.goto('/');
+  const form = page.getByRole('region', { name: 'Leave a note' }).getByRole('form', { name: 'Leave a note' });
+  await expect(form.getByLabel('Message')).toHaveAttribute('required', '');
+  await expect(form.locator('input[name="botcheck"]')).toBeHidden();
+  await expect(form.locator('input[name="botcheck"]')).toHaveAttribute('tabindex', '-1');
+});
