@@ -8,14 +8,16 @@ import { useWindowStore } from '@/stores/windowStore';
 import { useThemeStore } from '@/stores/themeStore';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { apps } from '@/applications/registry';
-import { AppIcon } from '@/lib/icons';
 import { openApp } from '@/lib/openApp';
+import { useGlobalShortcuts } from '@/lib/useGlobalShortcuts';
 
 const APP_HASH = /^#\/app\/([^/?#]+)$/;
 
 const launch = (appId: string) => {
   if (openApp(appId)) window.history.replaceState(null, '', `#/app/${appId}`);
 };
+
+const openTerminal = () => launch('terminal');
 
 export const App = () => {
   const isDarkTheme = useThemeStore((s) => s.getTheme().isDark);
@@ -40,22 +42,13 @@ export const App = () => {
     };
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 't') {
-        e.preventDefault();
-        launch('terminal');
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('hashchange', openFromHash);
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('hashchange', openFromHash);
   }, []);
 
+  useGlobalShortcuts(openTerminal);
+
   const dockItems = apps.map((app) => ({
-    icon: <AppIcon icon={app.icon} className="h-5 w-5" />,
+    icon: <app.icon className="h-5 w-5" strokeWidth={1.75} />,
     label: app.title,
     active: runningAppIds.includes(app.id),
     onClick: () => launch(app.id),

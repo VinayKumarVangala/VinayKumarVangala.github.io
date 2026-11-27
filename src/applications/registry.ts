@@ -1,118 +1,151 @@
-export const apps = [
-  {
-    id: 'home',
-    title: 'Home',
-    icon: 'home',
-    alias: ['home', 'overview', 'dashboard'],
-    description: 'Dashboard of real numbers',
-    category: 'Core',
-    lazy: () => import('@/applications/home/HomeApp').then((m) => ({ default: m.HomeApp })),
-    singleton: true,
-  },
+import type { ComponentType } from 'react';
+import {
+  Binary,
+  FileText,
+  FolderKanban,
+  GitPullRequest,
+  Layers,
+  Mail,
+  Milestone,
+  PenLine,
+  Settings,
+  SquareTerminal,
+  User,
+  type LucideIcon,
+} from 'lucide-react';
+
+export type AppId =
+  | 'about'
+  | 'experience'
+  | 'projects'
+  | 'open-source'
+  | 'dsa'
+  | 'stack'
+  | 'blog'
+  | 'terminal'
+  | 'resume'
+  | 'contact'
+  | 'settings';
+
+export interface AppDefinition {
+  id: AppId;
+  title: string;
+  icon: LucideIcon;
+  /** Extra words the launcher and terminal `open` accept. */
+  alias: string[];
+  /** One line shown in the launcher. */
+  description: string;
+  /** Apps without a finished screen stay off the dock, launcher and routes. */
+  enabled: boolean;
+  lazy?: () => Promise<{ default: ComponentType }>;
+}
+
+export const allApps: AppDefinition[] = [
   {
     id: 'about',
     title: 'About',
-    icon: 'about',
-    alias: ['about', 'me', 'profile'],
-    description: 'Profile sheet and education',
-    category: 'Core',
+    icon: User,
+    alias: ['me', 'profile', 'education'],
+    description: 'Who I am, education and focus areas',
+    enabled: true,
     lazy: () => import('@/applications/about/AboutApp').then((m) => ({ default: m.AboutApp })),
-    singleton: true,
   },
   {
     id: 'experience',
     title: 'Experience',
-    icon: 'experience',
-    alias: ['experience', 'work', 'timeline'],
-    description: 'Timeline with org logos',
-    category: 'Core',
-    lazy: () =>
-      import('@/applications/experience/ExperienceApp').then((m) => ({ default: m.ExperienceApp })),
-    singleton: true,
+    icon: Milestone,
+    alias: ['work', 'timeline', 'career'],
+    description: 'Work, training and community roles over time',
+    enabled: true,
+    lazy: () => import('@/applications/experience/ExperienceApp').then((m) => ({ default: m.ExperienceApp })),
   },
   {
     id: 'projects',
     title: 'Projects',
-    icon: 'projects',
-    alias: ['projects', 'github', 'repository'],
-    description: 'Gallery and split detail pane',
-    category: 'Core',
+    icon: FolderKanban,
+    alias: ['work', 'portfolio', 'case studies'],
+    description: 'Things I have built',
+    enabled: true,
     lazy: () =>
       import('@/applications/projects/ProjectLaboratoryApp').then((m) => ({ default: m.ProjectLaboratoryApp })),
-    singleton: true,
-  },
-  {
-    id: 'dsa',
-    title: 'DSA Lab',
-    icon: 'dsa',
-    alias: ['dsa', 'algorithms', 'visualizers'],
-    description: 'Algorithm visualizers and practice log',
-    category: 'Core',
-    lazy: () => import('@/applications/dsa/DSAApp').then((m) => ({ default: m.DSAApp })),
-    singleton: true,
-  },
-  {
-    id: 'stack',
-    title: 'Stack',
-    icon: 'stack',
-    alias: ['stack', 'skills', 'certifications'],
-    description: 'Skills map and credentials',
-    category: 'Core',
-    lazy: () => import('@/applications/stack/StackApp').then((m) => ({ default: m.StackApp })),
-    singleton: true,
   },
   {
     id: 'open-source',
     title: 'Open Source',
-    icon: 'open-source',
-    alias: ['open source', 'oss', 'github'],
-    description: 'GitHub activity dashboard',
-    category: 'Exploration',
-    lazy: () =>
-      import('@/applications/open-source/OpenSourceApp').then((m) => ({ default: m.OpenSourceApp })),
-    singleton: true,
+    icon: GitPullRequest,
+    alias: ['oss', 'github', 'contributions', 'community'],
+    description: 'Contributions, community and GitHub activity',
+    enabled: true,
+    lazy: () => import('@/applications/open-source/OpenSourceApp').then((m) => ({ default: m.OpenSourceApp })),
+  },
+  {
+    id: 'dsa',
+    title: 'DSA Lab',
+    icon: Binary,
+    alias: ['algorithms', 'visualizers', 'data structures'],
+    description: 'Algorithm visualizers and systems demos',
+    enabled: false,
+  },
+  {
+    id: 'stack',
+    title: 'Stack',
+    icon: Layers,
+    alias: ['skills', 'technologies', 'certifications', 'credentials'],
+    description: 'Skills map and credentials',
+    enabled: false,
+  },
+  {
+    id: 'blog',
+    title: 'Blog',
+    icon: PenLine,
+    alias: ['articles', 'posts', 'writing'],
+    description: 'Articles I publish',
+    enabled: false,
   },
   {
     id: 'terminal',
     title: 'Terminal',
-    icon: 'terminal',
-    alias: ['terminal', 'console', 'shell'],
-    description: 'Virtual filesystem and commands',
-    category: 'System',
+    icon: SquareTerminal,
+    alias: ['console', 'shell', 'bash'],
+    description: 'A shell over my portfolio',
+    enabled: true,
     lazy: () => import('@/applications/terminal/TerminalApp').then((m) => ({ default: m.TerminalApp })),
-    singleton: true,
   },
   {
     id: 'resume',
     title: 'Resume',
-    icon: 'resume',
-    alias: ['resume', 'cv', 'pdf'],
-    description: 'PDF viewer and summary',
-    category: 'Core',
+    icon: FileText,
+    alias: ['cv', 'pdf'],
+    description: 'Read or download my resume',
+    enabled: true,
     lazy: () => import('@/applications/resume/ResumeApp').then((m) => ({ default: m.ResumeApp })),
-    singleton: true,
   },
   {
     id: 'contact',
     title: 'Contact',
-    icon: 'contact',
-    alias: ['contact', 'email', 'mail'],
-    description: 'Two-pane mail-style',
-    category: 'Core',
+    icon: Mail,
+    alias: ['email', 'mail', 'hire'],
+    description: 'Ways to reach me',
+    enabled: true,
     lazy: () => import('@/applications/contact/ContactApp').then((m) => ({ default: m.ContactApp })),
-    singleton: true,
   },
   {
     id: 'settings',
     title: 'Settings',
-    icon: 'settings',
-    alias: ['settings', 'preferences', 'config'],
-    description: 'Workspace preferences and themes',
-    category: 'System',
+    icon: Settings,
+    alias: ['preferences', 'theme', 'config'],
+    description: 'Theme and workspace preferences',
+    enabled: true,
     lazy: () => import('@/applications/settings/SettingsApp').then((m) => ({ default: m.SettingsApp })),
-    singleton: true,
   },
-] as const;
+];
 
-export const appById = new Map(apps.map((a) => [a.id, a]));
-export type AppId = (typeof apps)[number]['id'];
+/** Enabled apps in dock order. */
+export const apps = allApps.filter((app) => app.enabled && app.lazy);
+
+export const appById = new Map<string, AppDefinition>(apps.map((app) => [app.id, app]));
+
+export const findApp = (query: string): AppDefinition | undefined => {
+  const q = query.trim().toLowerCase();
+  return apps.find((app) => app.id === q || app.title.toLowerCase() === q || app.alias.includes(q));
+};

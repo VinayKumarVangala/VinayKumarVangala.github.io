@@ -1,70 +1,71 @@
 import { test, expect } from '@playwright/test';
 
-test('Desktop loads and shows identity', async ({ page }) => {
+const DOCK_APPS = ['About', 'Experience', 'Projects', 'Open Source', 'Terminal', 'Resume', 'Contact', 'Settings'];
+
+test.beforeEach(async ({ page }) => {
   await page.goto('/');
+});
+
+test('desktop shows the owner name over the wallpaper', async ({ page }) => {
   await expect(page.locator('h1')).toContainText('Vinay Kumar Vangala');
-  await expect(
-    page.locator('text=Backend Engineering · Systems')
-  ).toBeVisible();
-  await expect(page.locator('text=Building systems')).toBeVisible();
+  await expect(page.locator('img[src$="media/wallpaper.jpg"]')).toHaveCount(1);
 });
 
-test('Top panel has launcher, clock, theme, GitHub, settings', async ({
-  page,
-}) => {
-  await page.goto('/');
-  await expect(
-    page.locator('[aria-label="Open application launcher"]')
-  ).toBeVisible();
-  await expect(page.locator('[aria-label="GitHub profile"]')).toBeVisible();
-  await expect(page.locator('[title="Settings"]').first()).toBeVisible();
-  // Clock shows local date/time
-  await expect(page.locator('text=/\\d{1,2}:\\d{2}/')).toBeVisible();
+test('defaults to the Obsidian theme', async ({ page }) => {
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'obsidian');
 });
 
-test('Dock has app icons', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('button[aria-label="Home"]')).toBeVisible();
-  await expect(page.locator('button[aria-label="About"]')).toBeVisible();
-  await expect(page.locator('button[aria-label="Settings"]').last()).toBeVisible();
+test('top panel has launcher, clock, show desktop, theme, GitHub and settings', async ({ page }) => {
+  await expect(page.getByLabel('Open application launcher')).toBeVisible();
+  await expect(page.getByLabel('Show desktop (Super+D)')).toBeVisible();
+  await expect(page.getByLabel('GitHub profile')).toBeVisible();
+  await expect(page.getByLabel('Open settings')).toBeVisible();
+  await expect(page.locator('header time')).toHaveText(/\d{1,2}:\d{2}/);
 });
 
-test('Launcher opens via click and search works', async ({ page }) => {
-  await page.goto('/');
-  await page
-    .locator('[aria-label="Open application launcher"]')
-    .click();
-  await expect(
-    page.locator('input[placeholder="Search applications..."]')
-  ).toBeVisible();
-  await page
-    .locator('input[placeholder="Search applications..."]')
-    .fill('projects');
-  // Launcher result for Projects
-  await expect(page.locator('div.font-medium:has-text("Projects")')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(
-    page.locator('input[placeholder="Search applications..."]')
-  ).not.toBeVisible();
+test('dock lists the enabled apps and no removed ones', async ({ page }) => {
+  const dock = page.getByRole('toolbar', { name: 'Dock' });
+  for (const title of DOCK_APPS) {
+    await expect(dock.getByRole('button', { name: title, exact: true })).toBeVisible();
+  }
+  for (const removed of ['Home', 'DSA Lab', 'Stack', 'Blog', 'Knowledge Base', 'Engineering Lab']) {
+    await expect(dock.getByRole('button', { name: removed, exact: true })).toHaveCount(0);
+  }
 });
 
-test('Theme switch toggles without error', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('[aria-label="Switch theme"]').click();
-  await expect(page.locator('[aria-label="Switch theme"]')).toBeVisible();
+test('launcher opens, filters by alias, and opens the app on Enter', async ({ page }) => {
+  await page.getByLabel('Open application launcher').click();
+  const search = page.getByPlaceholder('Search applications...');
+  await expect(search).toBeVisible();
+  await search.fill('cv');
+  await expect(page.getByRole('option', { name: /Resume/ })).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(search).toHaveCount(0);
+  await expect(page.getByRole('dialog', { name: 'Resume' })).toBeVisible();
 });
 
-test('All dock buttons are visible', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('button[aria-label="Home"]')).toBeVisible();
-  await expect(page.locator('button[aria-label="About"]')).toBeVisible();
-  await expect(page.locator('button[aria-label="Experience"]')).toBeVisible();
-  await expect(page.locator('button[aria-label="Projects"]')).toBeVisible();
-  await expect(page.locator('button[aria-label="DSA Lab"]')).toBeVisible();
-  await expect(page.locator('button[aria-label="Stack"]')).toBeVisible();
-  await expect(page.locator('button[aria-label="Open Source"]')).toBeVisible();
-  await expect(page.locator('button[aria-label="Terminal"]')).toBeVisible();
-  await expect(page.locator('button[aria-label="Resume"]')).toBeVisible();
-  await expect(page.locator('button[aria-label="Contact"]')).toBeVisible();
-  await expect(page.locator('button[aria-label="Settings"]').last()).toBeVisible();
+test('theme switch changes data-theme and the panel icon label', async ({ page }) => {
+  await page.getByLabel(/^Theme: Obsidian/).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'mist');
+  await expect(page.getByLabel(/^Theme: Mist/)).toBeVisible();
+});
+
+test('show desktop minimizes open windows', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Desktop-only control layout');
+  await page.goto('#/app/about');
+  await expect(page.getByRole('dialog', { name: 'About' })).toBeVisible();
+  await page.getByLabel('Show desktop (Super+D)').click();
+  await expect(page.getByRole('dialog', { name: 'About' })).toBeHidden();
+});
+
+test('windows open inside the workspace, clear of the top panel', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Mobile windows fill the workspace');
+  await page.goto('#/app/about');
+  const box = await page.getByRole('dialog', { name: 'About' }).boundingBox();
+  const viewport = page.viewportSize()!;
+  expect(box).not.toBeNull();
+  expect(box!.y).toBeGreaterThanOrEqual(48 + 16);
+  expect(box!.x).toBeGreaterThanOrEqual(16);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width - 16);
+  expect(box!.width).toBeLessThan(viewport.width * 0.8);
 });

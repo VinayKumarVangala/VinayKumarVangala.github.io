@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { LayoutGrid, Moon, Sun, Github, Settings } from 'lucide-react';
+import { LayoutGrid, Moon, Sun, Github, Settings, PanelBottomClose } from 'lucide-react';
 import { useThemeStore } from '@/stores/themeStore';
 import { useLauncherStore } from '@/stores/launcherStore';
 import { openApp } from '@/lib/openApp';
+import { showDesktop } from '@/lib/useGlobalShortcuts';
 
 export interface TopPanelProps {
   currentAppTitle?: string;
@@ -57,6 +58,15 @@ export const TopPanel = ({ currentAppTitle }: TopPanelProps) => {
         {time}
       </time>
       <div className="flex items-center gap-1">
+        <button
+          type="button"
+          onClick={showDesktop}
+          aria-label="Show desktop (Super+D)"
+          title="Show desktop (Super+D)"
+          className={panelButton}
+        >
+          <PanelBottomClose className="h-4 w-4" />
+        </button>
         <button
           type="button"
           onClick={() => setTheme(nextTheme)}

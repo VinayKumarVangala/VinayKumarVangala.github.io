@@ -1,4 +1,4 @@
-import { appById, type AppId } from '@/applications/registry';
+import { appById } from '@/applications/registry';
 import { useWindowStore } from '@/stores/windowStore';
 import { currentViewport, defaultWindowRect, isMobileViewport } from '@/lib/windowGeometry';
 
@@ -6,7 +6,7 @@ export const windowIdFor = (appId: string) => `win-${appId}`;
 
 /** Opens an app window, or brings it forward if it is already open. Returns false for unknown apps. */
 export const openApp = (appId: string): boolean => {
-  const app = appById.get(appId as AppId);
+  const app = appById.get(appId);
   if (!app) return false;
 
   const store = useWindowStore.getState();

@@ -1,111 +1,130 @@
+import { useEffect, useRef } from 'react';
+import { Search } from 'lucide-react';
 import { useLauncherStore } from '@/stores/launcherStore';
 import { apps } from '@/applications/registry';
-import { AppIcon } from '@/lib/icons';
-import { Search, ArrowUp, ArrowDown } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 export interface LauncherProps {
   onAppOpen: (appId: string) => void;
 }
 
+const matches = (query: string) => {
+  const q = query.trim().toLowerCase();
+  if (!q) return apps;
+  return apps.filter(
+    (app) =>
+      app.title.toLowerCase().includes(q) ||
+      app.description.toLowerCase().includes(q) ||
+      app.alias.some((a) => a.includes(q)),
+  );
+};
+
 export const Launcher = ({ onAppOpen }: LauncherProps) => {
-  const { open, query, highlightedIndex, setOpen, setQuery, setHighlighted } =
-    useLauncherStore();
+  const open = useLauncherStore((s) => s.open);
+  const query = useLauncherStore((s) => s.query);
+  const highlightedIndex = useLauncherStore((s) => s.highlightedIndex);
+  const { setOpen, setQuery, setHighlighted } = useLauncherStore.getState();
+  const listRef = useRef<HTMLUListElement>(null);
+
+  const results = matches(query);
+
+  useEffect(() => {
+    listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+  }, [highlightedIndex]);
 
   if (!open) return null;
 
-  const results = apps.filter((app) => {
-    const q = query.toLowerCase();
-    return (
-      app.title.toLowerCase().includes(q) ||
-      app.description.toLowerCase().includes(q) ||
-      app.alias.some((a) => a.toLowerCase().includes(q))
-    );
-  });
-
-  const handleSelect = (appId: string) => {
-    onAppOpen(appId);
+  const select = (appId: string) => {
     setOpen(false);
+    onAppOpen(appId);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') {
+      e.preventDefault();
       setOpen(false);
-      return;
-    }
-    if (e.key === 'Enter') {
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
       const selected = results[highlightedIndex];
-      if (selected) handleSelect(selected.id);
-      setOpen(false);
-      return;
-    }
-    if (e.key === 'ArrowDown') {
+      if (selected) select(selected.id);
+    } else if (e.key === 'ArrowDown' && results.length) {
       e.preventDefault();
       setHighlighted((highlightedIndex + 1) % results.length);
-      return;
-    }
-    if (e.key === 'ArrowUp') {
+    } else if (e.key === 'ArrowUp' && results.length) {
       e.preventDefault();
       setHighlighted((highlightedIndex - 1 + results.length) % results.length);
-      return;
     }
   };
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-      onKeyDown={handleKeyDown}
-      onClick={(e) => {
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-background/40 px-4 pt-[14vh] backdrop-blur-[2px]"
+      onMouseDown={(e) => {
         if (e.target === e.currentTarget) setOpen(false);
       }}
     >
-      <div className="w-full max-w-md bg-surface-panel/96 backdrop-blur-sm border border-border rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.7)] flex flex-col">
-        <div className="p-4 border-b border-border flex items-center gap-2">
-          <Search className="w-5 h-5 text-accent" />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Application launcher"
+        onKeyDown={onKeyDown}
+        className="flex w-full max-w-lg flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-window)]"
+      >
+        <div className="flex items-center gap-3 border-b border-border px-4">
+          <Search className="h-4 w-4 shrink-0 text-muted-text" aria-hidden="true" />
           <input
-            className="flex-1 bg-transparent text-primary-text outline-none"
+            className="h-12 flex-1 bg-transparent text-[15px] text-primary-text outline-none placeholder:text-muted-text"
             placeholder="Search applications..."
+            aria-label="Search applications"
+            aria-controls="launcher-results"
+            aria-activedescendant={results[highlightedIndex] ? `launcher-${results[highlightedIndex].id}` : undefined}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoFocus
           />
         </div>
-        <div className="max-h-96 overflow-y-auto bg-surface-panel/50">
+        <ul ref={listRef} id="launcher-results" role="listbox" className="max-h-[360px] overflow-y-auto p-1.5">
           {results.length === 0 ? (
-            <div className="p-6 text-center text-muted-text">
-              No results found for "{query}"
-            </div>
+            <li className="px-3 py-6 text-center text-sm text-muted-text">No app matches "{query}"</li>
           ) : (
             results.map((app, i) => {
-              const isHighlighted = i === highlightedIndex;
+              const highlighted = i === highlightedIndex;
               return (
-                <button
+                <li
                   key={app.id}
-                  onClick={() => handleSelect(app.id)}
-                  className={`flex items-center gap-3 px-4 py-3 text-sm transition-colors ${
-                    isHighlighted
-                      ? 'bg-accent text-[#101312]'
-                      : 'hover:bg-surface-raised'
-                  }`}
+                  id={`launcher-${app.id}`}
+                  role="option"
+                  aria-selected={highlighted}
+                  onMouseMove={() => !highlighted && setHighlighted(i)}
+                  onClick={() => select(app.id)}
+                  className={cn(
+                    'flex cursor-pointer items-center gap-3 rounded-md px-3 py-2',
+                    highlighted ? 'bg-surface-raised' : 'hover:bg-surface-raised/60',
+                  )}
                 >
-                  <span className="w-6 text-center">
-                    <AppIcon icon={app.icon} className="w-5 h-5" />
+                  <span
+                    className={cn(
+                      'flex h-8 w-8 shrink-0 items-center justify-center rounded-md border',
+                      highlighted ? 'border-accent/50 text-accent' : 'border-border text-secondary-text',
+                    )}
+                  >
+                    <app.icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <div className="flex-1">
-                    <div className="font-medium">{app.title}</div>
-                    <div className="text-[11px] text-muted-text">{app.description}</div>
-                  </div>
-                </button>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-medium text-primary-text">{app.title}</span>
+                    <span className="block truncate text-[13px] text-muted-text">{app.description}</span>
+                  </span>
+                </li>
               );
             })
           )}
-        </div>
-        <div className="p-3 border-t border-border bg-surface-panel/50 text-[11px] text-muted-text flex justify-between">
+        </ul>
+        <div className="flex justify-between border-t border-border px-4 py-2 font-mono text-[11px] text-muted-text">
           <span>
-            <ArrowUp className="w-3 h-3 mr-1 inline" /> /
-            <ArrowDown className="w-3 h-3 mr-1 inline" /> navigate
+            <kbd>Up</kbd> <kbd>Down</kbd> to move, <kbd>Enter</kbd> to open
           </span>
           <span>
-            Enter to open
+            <kbd>Esc</kbd> to close
           </span>
         </div>
       </div>

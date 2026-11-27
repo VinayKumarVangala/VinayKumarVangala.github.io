@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, type ComponentType, type LazyExoticComponent } from 'react';
 import { Copy, Minus, Square, X } from 'lucide-react';
 import { useWindowStore } from '@/stores/windowStore';
-import { appById, type AppId } from '@/applications/registry';
+import { appById } from '@/applications/registry';
 import { MIN_WINDOW, clampRect, currentViewport, getWorkspace, isMobileViewport, type Rect } from '@/lib/windowGeometry';
 import { cn } from '@/lib/utils';
 
@@ -12,9 +12,9 @@ const lazyComponents = new Map<string, LazyExoticComponent<ComponentType>>();
 const componentFor = (appId: string) => {
   const cached = lazyComponents.get(appId);
   if (cached) return cached;
-  const app = appById.get(appId as AppId);
-  if (!app) return null;
-  const component = lazy(app.lazy as () => Promise<{ default: ComponentType }>);
+  const app = appById.get(appId);
+  if (!app?.lazy) return null;
+  const component = lazy(app.lazy);
   lazyComponents.set(appId, component);
   return component;
 };
