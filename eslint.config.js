@@ -24,8 +24,8 @@ export default tseslint.config(
     },
   },
   {
-    // Untyped GitHub payloads; typed properly when these files are rebuilt (Projects and Open Source tasks).
-    files: ['scripts/sync-github.ts', 'scripts/generate-project-data.ts', 'src/applications/projects/**'],
+    // Untyped GitHub payloads; typed properly when these files are rebuilt (Open Source task).
+    files: ['scripts/sync-github.ts', 'scripts/generate-project-data.ts'],
     rules: { '@typescript-eslint/no-explicit-any': 'off' },
   },
 );

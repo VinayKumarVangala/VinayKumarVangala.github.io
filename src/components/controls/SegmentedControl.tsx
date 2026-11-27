@@ -44,7 +44,7 @@ export const SegmentedControl = <T extends string>({ label, value, segments, onC
             onClick={() => onChange(segment.value)}
             onKeyDown={(e) => onKeyDown(e, index)}
             className={cn(
-              'rounded font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent',
+              'whitespace-nowrap rounded font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent',
               size === 'sm' ? 'h-7 px-2.5 text-xs' : 'h-8 px-3 text-[13px]',
               selected ? 'bg-surface-raised text-primary-text shadow-sm' : 'text-muted-text hover:text-primary-text',
             )}

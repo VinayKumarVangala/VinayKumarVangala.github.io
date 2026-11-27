@@ -9,7 +9,7 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - [x] 5. Landing screen (widget dragging and saved positions deferred to task 16, as PROMPTS.md lists it there)
 - [x] 6. Experience (chart, compact strip, scroll-drawn timeline; spine uses a scroll listener instead of `motion` to avoid the dependency)
 - [x] 7. Terminal
-- [ ] 8. Projects
+- [x] 8. Projects (README tab appears once the sync writes sanitized `readmeHtml` per repo; task 9)
 - [ ] 9. Open Source
 - [ ] 10. Contact, Resume, Settings
 - [ ] 11. DSA Lab
@@ -25,6 +25,7 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - The wallpaper scrim is stronger than the plan's 0.72 to 0 gradient (0.9 to 0.8 across the intro, clear by 75%, flat 0.8 under 1100px): the plan values left the intro unreadable over this wallpaper. `--scrim-strength` is ready for the Settings slider.
 
 - `src/data/profile.ts`, `src/data/experience.ts` and `src/data/featured-projects.ts` still feed the old screens. Each screen moves to the typed files (`work.ts`, `projects.ts`, ...) when it is rebuilt; delete the old files after the last consumer goes.
-- `eslint.config.js` allows `any` in `scripts/sync-github.ts`, `scripts/generate-project-data.ts` and `src/applications/projects/**`. Remove that override when Projects and Open Source are rebuilt.
+- `eslint.config.js` allows `any` in `scripts/sync-github.ts` and `scripts/generate-project-data.ts`. Remove that override when the sync is rebuilt (task 9).
+- Projects match synced repositories by name (case and punctuation ignored). If a repo name differs from the project name, add an explicit mapping in `src/applications/projects/projectModel.ts`.
 - `public/media/wallpaper-{obsidian,mist,neon,classic}.webp` are unused solid-colour placeholders; delete them.
 - Root `media/wallpaper.jpg` is the 10 MB original; the site serves the re-encoded `public/media/wallpaper.jpg`.

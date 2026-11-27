@@ -319,6 +319,32 @@ samp,
   animation: rise-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--color-accent) 10%, transparent),
+    transparent 70%
+  );
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+[data-reduced-motion='true'] .spotlight-card::before {
+  display: none;
+}
+
 @keyframes current-ring {
   from {
     box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent);

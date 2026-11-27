@@ -66,8 +66,7 @@ export const allApps: AppDefinition[] = [
     alias: ['work', 'portfolio', 'case studies'],
     description: 'Things I have built',
     enabled: true,
-    lazy: () =>
-      import('@/applications/projects/ProjectLaboratoryApp').then((m) => ({ default: m.ProjectLaboratoryApp })),
+    lazy: () => import('@/applications/projects/ProjectsApp').then((m) => ({ default: m.ProjectsApp })),
   },
   {
     id: 'open-source',
