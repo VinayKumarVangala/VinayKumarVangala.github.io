@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { Award, Brain, Cloud, Code2, ExternalLink, ShieldCheck } from 'lucide-react';
 import { SegmentedControl, Select } from '@/components/controls';
 import { CountUp } from '@/components/effects/CountUp';
 import { OrgLogo } from '@/components/shared/OrgLogo';
 import { TechIcon } from '@/components/shared/TechIcon';
 import { certificationGroups, certifications } from '@/data/certifications';
+import type { Certification } from '@/content/schema';
 import { techIcon } from '@/lib/techIcons';
 import { useElementWidth } from '@/lib/useElementWidth';
 import { useReducedMotion } from '@/lib/useReducedMotion';
@@ -129,60 +130,136 @@ const SkillsView = () => {
   );
 };
 
+const GROUP_ICONS: Record<string, React.ElementType> = {
+  'Cloud & DevOps': Cloud,
+  'Artificial Intelligence & Machine Learning': Brain,
+  Cybersecurity: ShieldCheck,
+  'Programming & Development': Code2,
+};
+
+interface IssuerCount {
+  slug: string;
+  name: string;
+  count: number;
+}
+
+const issuerCounts: IssuerCount[] = Array.from(
+  certifications
+    .reduce((map, c) => map.set(c.issuerSlug, { slug: c.issuerSlug, name: c.issuer, count: (map.get(c.issuerSlug)?.count ?? 0) + 1 }), new Map<string, IssuerCount>())
+    .values(),
+).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+const CredentialCard = ({ credential: c }: { credential: Certification }) => {
+  const body = (
+    <>
+      <OrgLogo slug={c.issuerSlug} name={c.issuer} size={48} className="rounded-lg" />
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="text-[14px] font-medium leading-snug text-primary-text">{c.title}</span>
+        <span className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-muted-text">{c.issuer}</span>
+        {c.url && (
+          <span className="mt-auto inline-flex items-center gap-1 pt-2.5 text-[12px] font-medium text-accent">
+            Verify credential
+            <ExternalLink className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </span>
+        )}
+      </span>
+    </>
+  );
+  const card = 'flex h-full gap-3.5 rounded-lg border border-border bg-surface p-3.5';
+  return (
+    <li>
+      {c.url ? (
+        <a
+          href={c.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open the verification page"
+          className={cn(
+            card,
+            'group transition-[border-color,box-shadow,transform] hover:-translate-y-px hover:border-accent/60 hover:shadow-[var(--shadow-window)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent motion-reduce:hover:translate-y-0',
+          )}
+        >
+          {body}
+          <span className="sr-only">(opens the verification page in a new tab)</span>
+        </a>
+      ) : (
+        <div className={card}>{body}</div>
+      )}
+    </li>
+  );
+};
+
 const CredentialsView = () => {
   const reducedMotion = useReducedMotion();
   const [issuer, setIssuer] = useState('all');
-  const issuers = Array.from(new Set(certifications.map((c) => c.issuer))).sort();
-  const visible = certifications.filter((c) => issuer === 'all' || c.issuer === issuer);
+  const visible = certifications.filter((c) => issuer === 'all' || c.issuerSlug === issuer);
+  const issuerName = issuerCounts.find((i) => i.slug === issuer)?.name;
+  const chip = 'inline-flex h-10 items-center rounded-md border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
 
   return (
-    <div className="flex flex-col gap-5 p-4 md:p-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <p className="flex items-baseline gap-2">
-          <CountUp to={visible.length} instant={reducedMotion} className="font-mono text-3xl tabular-nums text-primary-text" />
-          <span className="meta-label">{issuer === 'all' ? 'certifications' : `from ${issuer}`}</span>
-        </p>
-        <Select label="Issuer" value={issuer} onChange={setIssuer} options={[{ value: 'all', label: 'All issuers' }, ...issuers.map((i) => ({ value: i, label: i }))]} className="w-56" />
-      </div>
+    <div className="flex flex-col gap-6 p-4 md:p-6">
+      <header className="flex flex-col gap-4 rounded-lg border border-border bg-background-elevated p-4 md:p-5">
+        <div>
+          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <CountUp to={visible.length} instant={reducedMotion} className="font-mono text-[40px] font-semibold leading-none tabular-nums text-accent" />
+            <span className="text-base font-medium text-primary-text">{issuer === 'all' ? 'verified credentials' : `from ${issuerName}`}</span>
+          </p>
+          <p className="mt-2 font-mono text-[12px] text-muted-text">
+            {issuerCounts.length} issuers · {certificationGroups.length} areas · {certifications.filter((c) => c.url).length} with a public verification link
+          </p>
+        </div>
+        <div role="group" aria-label="Filter by issuer" className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            aria-pressed={issuer === 'all'}
+            onClick={() => setIssuer('all')}
+            className={cn(
+              chip,
+              'px-3 text-[13px] font-medium',
+              issuer === 'all' ? 'border-accent bg-accent/15 text-primary-text' : 'border-border text-secondary-text hover:border-muted-text hover:text-primary-text',
+            )}
+          >
+            All
+          </button>
+          {issuerCounts.map((i) => (
+            <button
+              key={i.slug}
+              type="button"
+              aria-pressed={issuer === i.slug}
+              aria-label={`${i.name}, ${i.count} credential${i.count === 1 ? '' : 's'}`}
+              title={i.name}
+              onClick={() => setIssuer(issuer === i.slug ? 'all' : i.slug)}
+              className={cn(chip, 'gap-2 py-1 pl-1 pr-2.5', issuer === i.slug ? 'border-accent bg-accent/15' : 'border-border hover:border-muted-text')}
+            >
+              <OrgLogo slug={i.slug} name={i.name} size={30} className="border-0" />
+              <span className="font-mono text-[12px] tabular-nums text-secondary-text">{i.count}</span>
+            </button>
+          ))}
+        </div>
+      </header>
+
       {certificationGroups.map((group) => {
         const items = visible.filter((c) => c.group === group);
         if (!items.length) return null;
+        const Icon = GROUP_ICONS[group] ?? Award;
         return (
           <section key={group} aria-labelledby={`shelf-${group}`}>
-            <h3 id={`shelf-${group}`} className="meta-label mb-2 border-b border-border pb-1">
-              {group} <span className="text-muted-text">· {items.length}</span>
-            </h3>
-            <ul aria-label={group} className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3">
-              {items.map((c) => {
-                const body = (
-                  <>
-                    <OrgLogo slug={c.issuerSlug} size={36} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-medium leading-snug text-primary-text">{c.title}</span>
-                      <span className="block text-xs text-secondary-text">{c.issuer}</span>
-                    </span>
-                    {c.url && <ExternalLink className="h-4 w-4 shrink-0 text-muted-text transition-colors group-hover:text-accent" aria-hidden="true" />}
-                  </>
-                );
-                return (
-                  <li key={c.id}>
-                    {c.url ? (
-                      <a
-                        href={c.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="Open the verification page"
-                        className="group flex h-full gap-3 rounded-lg border border-border bg-surface p-3 transition-colors hover:border-accent/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-                      >
-                        {body}
-                        <span className="sr-only">(opens the verification page in a new tab)</span>
-                      </a>
-                    ) : (
-                      <div className="flex h-full gap-3 rounded-lg border border-border bg-surface p-3">{body}</div>
-                    )}
-                  </li>
-                );
-              })}
+            <div className="mb-3 flex items-center gap-3">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-surface-raised text-accent">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <h3 id={`shelf-${group}`} className="text-[15px] font-semibold text-primary-text">
+                {group}
+              </h3>
+              <span className="font-mono text-[12px] text-muted-text">{items.length}</span>
+              <span aria-hidden="true" className="ml-1 h-1 flex-1 overflow-hidden rounded-full bg-surface-raised">
+                <span className="block h-full rounded-full bg-accent/70" style={{ width: `${(items.length / visible.length) * 100}%` }} />
+              </span>
+            </div>
+            <ul aria-label={group} className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3">
+              {items.map((c) => (
+                <CredentialCard key={c.id} credential={c} />
+              ))}
             </ul>
           </section>
         );
@@ -214,6 +291,9 @@ export const StackApp = () => {
             )}
           >
             {label}
+            {id === 'credentials' && (
+              <span className="ml-1.5 rounded bg-accent/15 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-accent">{certifications.length}</span>
+            )}
           </button>
         ))}
       </div>

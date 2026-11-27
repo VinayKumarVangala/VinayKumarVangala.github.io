@@ -27,12 +27,17 @@ test('a skill opens the map with its projects highlighted', async ({ page }) => 
   await expect(win.getByText(/^Jeevan Setu: Node\.js, FastAPI, PostgreSQL/)).toBeVisible();
 });
 
-test('credentials list all eighteen as verification links and filter by issuer', async ({ page }) => {
+test('credentials: eighteen verification links, SQL under Cloud & DevOps, issuer logo filter', async ({ page }) => {
   const win = page.getByRole('dialog', { name: 'Stack' });
-  await win.getByRole('tab', { name: 'Credentials' }).click();
+  await win.getByRole('tab', { name: /Credentials/ }).click();
   await expect(win.getByRole('listitem')).toHaveCount(18);
   await expect(win.getByRole('link', { name: /AWS Cloud Quest: Cloud Practitioner/ })).toHaveAttribute('href', /credly\.com/);
-  await win.getByLabel('Issuer').selectOption('Google Cloud');
+  await expect(win.getByRole('list', { name: 'Cloud & DevOps' })).toContainText('Understanding Basics of SQL');
+  await expect(win.getByRole('heading', { name: 'Cybersecurity', exact: true })).toBeVisible();
+  await expect(win.getByText('Databases & Cybersecurity')).toHaveCount(0);
+  await win.getByRole('button', { name: 'Google Cloud, 6 credentials' }).click();
   await expect(win.getByRole('listitem')).toHaveCount(6);
   await expect(win.getByRole('link')).toHaveCount(6);
+  await win.getByRole('button', { name: 'All', exact: true }).click();
+  await expect(win.getByRole('listitem')).toHaveCount(18);
 });

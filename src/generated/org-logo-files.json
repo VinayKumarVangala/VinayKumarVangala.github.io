@@ -1,13 +1,23 @@
 {
+  "aws": "aws.png",
   "c3": "c3.jpg",
+  "coursera": "coursera.png",
+  "geeksforgeeks": "geeksforgeeks.png",
   "gie": "gie.jpg",
+  "google": "google.png",
+  "google-cloud": "google-cloud.png",
   "hcp-it-cell": "hcp-it-cell.jpg",
+  "ibm": "ibm.png",
+  "letsupgrade": "letsupgrade.png",
   "medapati": "medapati.png",
+  "oracle": "oracle.png",
   "sarc": "sarc.jpg",
   "sdc": "sdc.jpg",
   "snist": "snist.jpg",
   "st-patricks": "st-patricks.jpg",
   "sv-global": "sv-global.png",
   "swecha": "swecha.jpg",
+  "tryhackme": "tryhackme.png",
+  "udemy": "udemy.png",
   "viswam-ai": "viswam-ai.png"
 }

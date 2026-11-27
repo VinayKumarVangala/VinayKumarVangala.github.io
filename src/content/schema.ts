@@ -61,7 +61,7 @@ export interface ProjectEntry {
 export const CERTIFICATION_GROUPS = [
   'Cloud & DevOps',
   'Artificial Intelligence & Machine Learning',
-  'Databases & Cybersecurity',
+  'Cybersecurity',
   'Programming & Development',
 ] as const;
 

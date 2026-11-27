@@ -68,7 +68,7 @@
     "title": "Foundations of Cybersecurity",
     "issuer": "Google",
     "issuerSlug": "google",
-    "group": "Databases & Cybersecurity",
+    "group": "Cybersecurity",
     "url": "https://www.coursera.org/account/accomplishments/verify/MSJ49W4CH8NH"
   },
   {
@@ -76,7 +76,7 @@
     "title": "Advent of Cyber",
     "issuer": "TryHackMe",
     "issuerSlug": "tryhackme",
-    "group": "Databases & Cybersecurity",
+    "group": "Cybersecurity",
     "url": "https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-CEMRT78UOH.pdf"
   },
   {
@@ -84,7 +84,7 @@
     "title": "Pre Security",
     "issuer": "TryHackMe",
     "issuerSlug": "tryhackme",
-    "group": "Databases & Cybersecurity",
+    "group": "Cybersecurity",
     "url": "https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-MYVBL5SN86.pdf"
   },
   {
@@ -92,7 +92,7 @@
     "title": "Understanding Basics of SQL",
     "issuer": "Coursera",
     "issuerSlug": "coursera",
-    "group": "Databases & Cybersecurity",
+    "group": "Cloud & DevOps",
     "url": "https://www.coursera.org/account/accomplishments/verify/8JTPB8ELTCRS"
   },
   {
