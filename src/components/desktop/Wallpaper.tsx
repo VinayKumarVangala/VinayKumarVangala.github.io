@@ -1,7 +1,9 @@
+import { wallpaperUrl } from '@/lib/assets';
+
 export const Wallpaper = () => (
   <div aria-hidden="true" className="fixed inset-0 z-0 bg-background">
     <img
-      src={`${import.meta.env.BASE_URL}media/wallpaper.jpg`}
+      src={wallpaperUrl}
       alt=""
       decoding="async"
       fetchPriority="high"

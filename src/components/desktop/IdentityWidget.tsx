@@ -20,14 +20,6 @@ export const IdentityWidget = ({ hidden }: IdentityWidgetProps) => {
   return (
     <div className="z-10 relative flex flex-col items-center gap-4 p-8 md:p-12 max-w-2xl mx-auto">
       <div className="flex items-center gap-3">
-        <div className="w-14 h-14 rounded-2xl border border-border bg-surface-raised p-2 shadow-lg">
-          <img
-            src={profile.avatar}
-            alt=""
-            className="w-full h-full rounded-xl object-cover border border-border"
-            loading="lazy"
-          />
-        </div>
         <div>
           <h1 className="text-2xl md:text-3xl font-bold text-primary-text tracking-tight">
             {profile.name}

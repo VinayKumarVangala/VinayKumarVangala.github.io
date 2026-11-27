@@ -7,7 +7,8 @@ export const profile: Profile = {
   headline: 'Backend Engineering · Systems · Cloud · DevOps · AI/ML · Open Source',
   introduction:
     'Building systems, exploring infrastructure, and contributing to open technology.',
-  avatar: '/media/C3.jpg',
+  // TODO(owner): profile photo at public/media/profile.jpg; About shows a monogram until then.
+  avatar: undefined,
   socialLinks: [
     {
       label: 'GitHub',
@@ -45,21 +46,21 @@ export const leadershipAndCommunity = [
     role: 'Vice President',
     organization: 'Cloud Community Club (C³)',
     type: 'Leadership' as const,
-    logo: '/media/C3.jpg',
+    logo: 'media/orgs/c3.jpg',
     verification: 'Verified' as const,
   },
   {
     role: 'Technical Team Member',
     organization: 'Student Developers Community (SDC)',
     type: 'Community' as const,
-    logo: '/media/SDC.jpg',
+    logo: 'media/orgs/sdc.jpg',
     verification: 'Verified' as const,
   },
   {
     role: 'Public Relations Head',
     organization: 'Student Alumni Relations Cell (SARC)',
     type: 'Leadership' as const,
-    logo: '/media/SARC.jpg',
+    logo: 'media/orgs/sarc.jpg',
     verification: 'Verified' as const,
   },
 ];

@@ -63,8 +63,8 @@ async function main() {
 
   // 3. Resume link
   process.stdout.write('\n3. Resume link...\n');
-  const mediaResume = join(ROOT, 'media', 'VANGALA VINAY KUMAR.pdf');
-  check(existsSync(mediaResume), 'Resume PDF exists at media/VANGALA VINAY KUMAR.pdf');
+  const resumePdf = join(ROOT, 'public', 'resume', 'Vinay-Kumar-Vangala-Resume.pdf');
+  check(existsSync(resumePdf), 'Resume PDF exists at public/resume/Vinay-Kumar-Vangala-Resume.pdf');
 
   // 4. External URLs
   process.stdout.write('\n4. External URLs...\n');

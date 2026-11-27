@@ -1,13 +1,12 @@
 import { FileText, Download, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/shared/Button';
+import { RESUME_FILENAME, resumeUrl } from '@/lib/assets';
 
 export const ResumeApp = () => {
-  const resumeUrl = '/media/VANGALA VINAY KUMAR.pdf';
-
   const downloadResume = () => {
     const link = document.createElement('a');
     link.href = resumeUrl;
-    link.download = 'Vangala_Vinay_Kumar_Resume.pdf';
+    link.download = RESUME_FILENAME;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -33,9 +32,6 @@ export const ResumeApp = () => {
             <ExternalLink className="w-4 h-4 mr-2" /> Open in new tab
           </Button>
         </div>
-        <p className="mt-6 text-[12px] text-muted-text">
-          Stored at <code className="bg-surface border border-border px-1.5 rounded">/media/VANGALA VINAY KUMAR.pdf</code>
-        </p>
       </div>
     </div>
   );

@@ -1,0 +1,25 @@
+# OWNER_TODO.md
+
+Facts and files only the owner can supply. The site shows nothing (or a placeholder) until each is filled in. Each item names the file that holds the `TODO(owner):` marker.
+
+## Files to drop in (no code change needed)
+
+- [ ] Profile photo: `public/media/profile.jpg`. About and the landing show a monogram until it exists.
+- [ ] Organisation logos in `public/media/orgs/<slug>.{svg,webp,png,jpg}`. Present: `c3`, `sdc`, `sarc`. Missing: `hcp-it-cell`, `medapati`, `swecha`, `viswam-ai`, `sv-global`, `snist`, `gie`, `st-patricks`, `aws`, `oracle`, `google-cloud`, `google`, `tryhackme`, `ibm`, `geeksforgeeks`, `coursera`, `udemy`, `letsupgrade`. Run `npm run dev` or `npm run build` after adding files.
+- [ ] Project screenshots (optional): `public/media/projects/<project-id>.webp` replaces the generated cover.
+
+## Facts
+
+- [ ] Education start years for the B.Tech, Diploma and ICSE (`src/data/education.ts`). The Experience chart shows completion milestones until then.
+- [ ] Start and end months for the C³, SDC and SARC roles (`src/data/community.ts`).
+- [ ] Hugging Face Space URLs for Corpus Collection Engine and Gatekeeper (`src/data/projects.ts`, `demoUrl`).
+- [ ] Certification verification URLs (`src/data/certifications.ts`, `url`). "Verify" links appear only for entries that have one.
+- [ ] Confirm the engagement type labels in `src/data/work.ts`: VISWAM.ai as Employment, SV Global Services as Training, Swecha Telangana as Community.
+- [ ] LeetCode, GeeksforGeeks or Codeforces handle for the DSA Lab practice log (optional).
+
+## Copy
+
+- [ ] Pick the landing intro (option A or B in `docs/COPY_PROPOSALS.md`). Option B is live meanwhile.
+- [ ] A short first-person bio paragraph for About.
+- [ ] One supporting line for Contact (placeholder: "I read every message.").
+- [ ] Confirm or remove the "Engineering philosophy" and "Current learning" text in About; the plan removes them unless you wrote them.

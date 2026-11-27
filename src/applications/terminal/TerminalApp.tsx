@@ -10,7 +10,7 @@ const commands: Record<string, string | CommandHandler> = {
   experience: 'Hyderabad City Police IT Cell, Medapati Technologies, Swecha Telangana, VISWAM.ai, SV Global Services',
   projects: 'Facial Attendance, Remote Desktop Controller, Corpus Collection Engine, Jeevan Setu, setLedger, Scout.io, Gatekeeper',
   github: 'https://github.com/VinayKumarVangala',
-  resume: 'Download: /media/VANGALA VINAY KUMAR.pdf',
+  resume: 'Open the Resume app to read or download it.',
   contact: 'vinaykumarvangala05@gmail.com',
   date: (): string => new Date().toLocaleString(),
   neofetch: (): string => `           ./-.           vinaykumarvangala
