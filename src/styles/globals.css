@@ -100,6 +100,8 @@
   --text-muted: var(--color-muted-text);
 
   --wallpaper-scrim: rgb(var(--scrim-rgb) / 0.72);
+  /* Real organisation logos sit on white so dark or white artwork stays visible in every theme. */
+  --logo-tile: #ffffff;
 
   --font-sans: 'Inter Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;

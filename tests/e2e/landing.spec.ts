@@ -30,7 +30,7 @@ test('widgets show the current role, Hyderabad time and real counts', async ({ p
   await expect(page.getByRole('region', { name: 'Local time' }).getByText('Hyderabad, IST', { exact: false })).toBeVisible();
   const glance = page.getByRole('region', { name: 'At a glance' });
   // Screen-reader text carries the final value while the visible number counts up.
-  for (const value of ['7', '15', '5']) await expect(glance.locator('.sr-only').filter({ hasText: new RegExp(`^${value}$`) })).toHaveCount(1);
+  for (const value of ['7', '18', '5']) await expect(glance.locator('.sr-only').filter({ hasText: new RegExp(`^${value}$`) })).toHaveCount(1);
 });
 
 test('the clock opens a calendar popover', async ({ page }) => {

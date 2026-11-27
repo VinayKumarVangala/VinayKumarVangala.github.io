@@ -20,7 +20,7 @@ export const OrgLogo = ({ slug, name, size = 40, className }: OrgLogoProps) => {
 
   if (url && !failed) {
     return (
-      <span className={cn(tile, className)} style={{ width: size, height: size }}>
+      <span className={cn(tile, 'p-[6%]', className)} style={{ width: size, height: size, background: 'var(--logo-tile)' }}>
         <img
           src={url}
           alt={label}
