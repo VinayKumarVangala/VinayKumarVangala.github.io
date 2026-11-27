@@ -3,6 +3,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { DesktopShell } from '@/components/desktop/DesktopShell';
 import Dock from '@/components/dock/Dock';
 import { Launcher } from '@/components/launcher/Launcher';
+import { TourLauncher } from '@/components/landing/Tour';
 import { WindowManager } from '@/components/windows/WindowManager';
 import { useWindowStore } from '@/stores/windowStore';
 import { useThemeStore } from '@/stores/themeStore';
@@ -14,7 +15,7 @@ import { useGlobalShortcuts } from '@/lib/useGlobalShortcuts';
 const APP_HASH = /^#\/app\/([^/?#]+)$/;
 
 const launch = (appId: string) => {
-  if (openApp(appId)) window.history.replaceState(null, '', `#/app/${appId}`);
+  openApp(appId);
 };
 
 const openTerminal = () => launch('terminal');
@@ -61,6 +62,7 @@ export const App = () => {
       <WindowManager />
       {dockVisible && <Dock items={dockItems} theme={isDarkTheme ? 'dark' : 'light'} accentColor="var(--color-accent)" />}
       <Launcher onAppOpen={launch} />
+      <TourLauncher />
     </div>
   );
 };

@@ -1,22 +1,13 @@
-import { useEffect, useState } from 'react';
 import { LayoutGrid, Moon, Sun, Github, Settings, PanelBottomClose } from 'lucide-react';
 import { useThemeStore } from '@/stores/themeStore';
 import { useLauncherStore } from '@/stores/launcherStore';
 import { openApp } from '@/lib/openApp';
+import { useNow } from '@/lib/useNow';
 import { showDesktop } from '@/lib/useGlobalShortcuts';
 
 export interface TopPanelProps {
   currentAppTitle?: string;
 }
-
-const useNow = (intervalMs: number) => {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), intervalMs);
-    return () => window.clearInterval(id);
-  }, [intervalMs]);
-  return now;
-};
 
 const panelButton =
   'flex h-8 w-8 items-center justify-center rounded text-secondary-text transition-colors hover:bg-surface-raised hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
@@ -33,7 +24,7 @@ export const TopPanel = ({ currentAppTitle }: TopPanelProps) => {
   const themeLabel = `Theme: ${theme.label}. Switch to ${nextTheme === 'mist' ? 'Mist' : 'Obsidian'}`;
 
   return (
-    <header className="fixed left-0 right-0 top-0 z-50 flex h-12 items-center justify-between border-b border-border bg-background/85 px-3 backdrop-blur-md">
+    <header className="top-panel fixed left-0 right-0 top-0 z-50 flex h-12 items-center justify-between border-b border-border bg-background/85 px-3 backdrop-blur-md">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
@@ -73,6 +64,7 @@ export const TopPanel = ({ currentAppTitle }: TopPanelProps) => {
           aria-label={themeLabel}
           title={themeLabel}
           data-theme-state={theme.id}
+          data-tour="theme"
           className={panelButton}
         >
           {theme.isDark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}

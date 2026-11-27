@@ -35,10 +35,6 @@ export const profile: Profile = {
     'Distributed systems',
     'Cybersecurity',
   ],
-  availability: {
-    enabled: true,
-    status: 'online', /* mock online status as configured by owner */
-  },
 };
 
 export const leadershipAndCommunity = [

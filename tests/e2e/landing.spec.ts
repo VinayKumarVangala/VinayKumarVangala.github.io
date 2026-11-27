@@ -1,0 +1,76 @@
+import { test, expect } from '@playwright/test';
+
+const skipIntro = async (page: import('@playwright/test').Page) => {
+  await page.addInitScript(() => {
+    window.sessionStorage.setItem('vk-entrance-played', '1');
+  });
+};
+
+test('landing introduces the owner and links into the apps', async ({ page }) => {
+  await skipIntro(page);
+  await page.goto('/');
+  const desktop = page.getByRole('main', { name: 'Desktop' });
+  await expect(desktop.getByText("Welcome to VK's Workspace")).toBeVisible();
+  await expect(desktop.getByText(/^Good (morning|afternoon|evening)$/)).toBeVisible();
+  await expect(desktop.getByRole('heading', { level: 1 })).toHaveText('Vinay Kumar Vangala');
+  await expect(desktop.getByText("Hi, I'm Vinay.", { exact: false })).toBeVisible();
+  await expect(page.getByText('Available')).toHaveCount(0);
+
+  await desktop.getByRole('button', { name: 'Explore my work' }).click();
+  await expect(page.getByRole('dialog', { name: 'Projects' })).toBeVisible();
+  await expect(page).toHaveURL(/#\/app\/projects$/);
+});
+
+test('widgets show the current role, Hyderabad time and real counts', async ({ page }) => {
+  await skipIntro(page);
+  await page.goto('/');
+  const now = page.getByRole('region', { name: 'Now' });
+  await expect(now.getByText('Technical Engineer')).toBeVisible();
+  await expect(now.getByText('since Sep 2026')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Local time' }).getByText('Hyderabad, IST', { exact: false })).toBeVisible();
+  const glance = page.getByRole('region', { name: 'At a glance' });
+  await expect(glance.getByLabel('7', { exact: true })).toBeVisible();
+  await expect(glance.getByLabel('15', { exact: true })).toBeVisible();
+  await expect(glance.getByLabel('5', { exact: true })).toBeVisible();
+});
+
+test('the clock opens a calendar popover', async ({ page }) => {
+  await skipIntro(page);
+  await page.goto('/');
+  await page.getByRole('region', { name: 'Local time' }).getByRole('button').click();
+  await expect(page.getByRole('dialog', { name: /^Calendar/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: /^Calendar/ })).toHaveCount(0);
+});
+
+test('entrance plays once per session and a key press skips it', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-entrance', 'play');
+  await page.keyboard.press('Shift');
+  await expect(page.locator('html')).not.toHaveAttribute('data-entrance', 'play');
+  await page.reload();
+  await expect(page.locator('html')).not.toHaveAttribute('data-entrance', 'play');
+});
+
+test('tour walks five coach marks and never returns once finished', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The tour is offered on wide screens');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await skipIntro(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Take the 30-second tour' }).click();
+  for (let step = 1; step <= 5; step++) {
+    await expect(page.getByText(`Step ${step} of 5`)).toBeVisible();
+    await page.getByRole('button', { name: step === 5 ? 'Done' : 'Next' }).click();
+  }
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Take the 30-second tour' })).toHaveCount(0);
+});
+
+test('desktop icons open apps with a single click', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Desktop icons appear on wide screens');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await skipIntro(page);
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Desktop shortcuts' }).getByRole('button', { name: 'Terminal' }).click();
+  await expect(page.getByRole('dialog', { name: 'Terminal' })).toBeVisible();
+});

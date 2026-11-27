@@ -4,7 +4,10 @@ import { currentViewport, defaultWindowRect, isMobileViewport } from '@/lib/wind
 
 export const windowIdFor = (appId: string) => `win-${appId}`;
 
-/** Opens an app window, or brings it forward if it is already open. Returns false for unknown apps. */
+/**
+ * Opens an app window, or brings it forward if it is already open, and records it in the
+ * #/app/<id> hash. Returns false for unknown or disabled apps.
+ */
 export const openApp = (appId: string): boolean => {
   const app = appById.get(appId);
   if (!app) return false;
@@ -12,6 +15,7 @@ export const openApp = (appId: string): boolean => {
   const store = useWindowStore.getState();
   const windowId = windowIdFor(appId);
   const existing = store.getWindow(windowId);
+  if (typeof window !== 'undefined') window.history.replaceState(null, '', `#/app/${appId}`);
   if (existing?.isOpen && !existing.isMinimized) {
     store.focusWindow(windowId);
     return true;

@@ -8,6 +8,9 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      screens: {
+        desk: '1100px',
+      },
       colors: {
         background: token('--color-background'),
         'background-elevated': token('--color-background-elevated'),

@@ -147,7 +147,7 @@ export const Window = ({ windowId }: WindowProps) => {
         <h2 className={cn('truncate text-[13px] font-semibold', isActive ? 'text-primary-text' : 'text-muted-text')}>
           {win.title}
         </h2>
-        <div className="flex items-center gap-0.5">
+        <div className="flex items-center gap-0.5" data-tour="window-controls">
           <TitleButton label="Minimize" onClick={() => actions.minimizeWindow(windowId)}>
             <Minus className="h-4 w-4" />
           </TitleButton>

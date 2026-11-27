@@ -6,7 +6,7 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - [x] 2. Foundations: type, skins, controls
 - [x] 3. Registry and dock (11 apps; DSA Lab, Stack and Blog disabled)
 - [x] 4. Data layer (typed resume data, count tests, `OrgLogo`, resume and logos moved under `public/`)
-- [ ] 5. Landing screen
+- [x] 5. Landing screen (widget dragging and saved positions deferred to task 16, as PROMPTS.md lists it there)
 - [ ] 6. Experience
 - [ ] 7. Terminal
 - [ ] 8. Projects
@@ -20,6 +20,9 @@ Task sequence from `docs/PROMPTS.md`. Tick only when verified with screenshots a
 - [ ] 16. Extras
 
 ## Known gaps
+
+- The landing Activity widget stays hidden until the sync writes `src/generated/contributions.json` (task 9). Schema: `{ weeks: [{ days: [{ date, count, level 0-4 }] }] }`.
+- The wallpaper scrim is stronger than the plan's 0.72 to 0 gradient (0.9 to 0.8 across the intro, clear by 75%, flat 0.8 under 1100px): the plan values left the intro unreadable over this wallpaper. `--scrim-strength` is ready for the Settings slider.
 
 - `src/data/profile.ts`, `src/data/experience.ts` and `src/data/featured-projects.ts` still feed the old screens. Each screen moves to the typed files (`work.ts`, `projects.ts`, ...) when it is rebuilt; delete the old files after the last consumer goes.
 - `eslint.config.js` allows `any` in `scripts/sync-github.ts`, `scripts/generate-project-data.ts` and `src/applications/projects/**`. Remove that override when Projects and Open Source are rebuilt.

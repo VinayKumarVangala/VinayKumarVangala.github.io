@@ -23,10 +23,6 @@ export interface Profile {
   avatar?: string;
   socialLinks: SocialLink[];
   techInterests: string[];
-  availability: {
-    enabled: boolean; /* owner-configured; mock online status allowed */
-    status: 'online' | 'away' | 'offline';
-  };
 }
 
 export interface SocialLink {
