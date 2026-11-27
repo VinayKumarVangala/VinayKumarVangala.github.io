@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { orgLogoUrl, orgs, type OrgSlug } from '@/data/org-logos';
+import { orgInfo, orgLogoUrl, type OrgSlug } from '@/data/org-logos';
 import { cn } from '@/lib/utils';
 
 export interface OrgLogoProps {
@@ -12,7 +12,7 @@ export interface OrgLogoProps {
 
 /** Organisation logo, or a bordered monogram tile when no file exists in public/media/orgs/. */
 export const OrgLogo = ({ slug, name, size = 40, className }: OrgLogoProps) => {
-  const org = orgs[slug];
+  const org = orgInfo(slug);
   const url = orgLogoUrl(slug);
   const [failed, setFailed] = useState(false);
   const label = name ?? org.name;

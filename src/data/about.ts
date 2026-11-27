@@ -1,12 +1,10 @@
-import { profile } from './profile';
+import { site } from './profile';
 
-/** The owner's own words from the resume objective. Shown verbatim; do not edit for style. */
-export const objective =
-  'Motivated student with a strong interest in applying my technical skills to real-world challenges. I enjoy learning by doing and am excited to be part of a team where I can contribute meaningfully, continue growing, and gain hands-on experience by working on practical solutions and innovative projects.';
+/** The owner's own words. Shown verbatim. */
+export const objective = site.objective;
 
-// TODO(owner): a short first-person bio paragraph. About shows nothing in its place until it exists.
-export const bio: string | null = null;
+export const bio: string | null = site.bio.trim() || null;
 
-export const focusAreas = profile.techInterests;
+export const focusAreas = site.focusAreas;
 
-export const location = 'Hyderabad, Telangana';
+export const location = site.location;

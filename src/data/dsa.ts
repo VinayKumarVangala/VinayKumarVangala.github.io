@@ -1,14 +1,7 @@
-/** Public problem-solving profiles shown in the DSA app. Stats are fetched at build time and daily in CI. */
-export interface PracticeProfiles {
-  leetcode?: string;
-  codeforces?: string;
-  codechef?: string;
-}
+import dsaJson from '../content/dsa.json';
+import type { DsaProfiles } from '../content/schema';
 
-export const practiceProfiles: PracticeProfiles = {
-  leetcode: 'vinay_kumar_vangala',
-  codeforces: 'vinaykumarvangala',
-  codechef: 'vvinaykumar',
-};
+export type PracticeProfiles = DsaProfiles;
 
-// MentorPick (@25315a6632-vinay_kumar) renders its profile in the browser and has no public data endpoint, so it is not shown.
+/** Edited in /admin (src/content/dsa.json). Stats are fetched at build time and daily in CI. */
+export const practiceProfiles = dsaJson as DsaProfiles;

@@ -7,19 +7,9 @@ import { communityRoles } from './community';
 import { skillGroups } from './skills';
 import { orgs } from './org-logos';
 
-describe('resume data counts', () => {
-  it('has 7 projects', () => expect(projects).toHaveLength(7));
-  it('has 18 certifications', () => expect(certifications).toHaveLength(18));
-  it('has 5 work entries', () => expect(work).toHaveLength(5));
-  it('has 3 education entries', () => expect(education).toHaveLength(3));
-  it('has 3 community roles', () => expect(communityRoles).toHaveLength(3));
-  it('has 9 skill groups', () => expect(skillGroups).toHaveLength(9));
-});
-
 describe('resume data integrity', () => {
-  it('splits certifications 5 / 6 / 4 / 3 across the groups', () => {
-    const counts = certificationGroups.map((g) => certifications.filter((c) => c.group === g).length);
-    expect(counts).toEqual([5, 6, 4, 3]);
+  it('puts every certification in one of the known groups', () => {
+    for (const c of certifications) expect(certificationGroups).toContain(c.group);
   });
 
   it('links every certification to a public https verification page', () => {

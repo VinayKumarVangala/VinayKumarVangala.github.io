@@ -1,0 +1,45 @@
+{
+  "name": "Vinay Kumar Vangala",
+  "email": "vinaykumarvangala05@gmail.com",
+  "location": "Hyderabad, Telangana",
+  "socialLinks": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/VinayKumarVangala",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/vinay-kumar-vangala",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:vinaykumarvangala05@gmail.com",
+      "icon": "mail"
+    }
+  ],
+  "focusAreas": [
+    "Linux & open-source ecosystems",
+    "Backend engineering",
+    "Cloud & infrastructure",
+    "DevOps & automation",
+    "AI/ML engineering",
+    "Distributed systems",
+    "Cybersecurity"
+  ],
+  "objective": "Motivated student with a strong interest in applying my technical skills to real-world challenges. I enjoy learning by doing and am excited to be part of a team where I can contribute meaningfully, continue growing, and gain hands-on experience by working on practical solutions and innovative projects.",
+  "bio": "",
+  "landing": {
+    "roles": [
+      "Technical Engineer",
+      "AI/ML student",
+      "Backend and infrastructure",
+      "Open-source contributor"
+    ],
+    "intro": "Hi, I'm Vinay. I build backend services, cloud infrastructure and AI tools, and I'm studying AI/ML at SNIST while working as a Technical Engineer with the Hyderabad City Police IT Cell. Take a look around."
+  },
+  "contact": {
+    "supportLine": "I read every message."
+  }
+}

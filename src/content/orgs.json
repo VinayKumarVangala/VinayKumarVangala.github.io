@@ -1,0 +1,107 @@
+[
+  {
+    "slug": "hcp-it-cell",
+    "name": "Hyderabad City Police, IT Cell",
+    "monogram": "HP"
+  },
+  {
+    "slug": "medapati",
+    "name": "Medapati Technologies Pvt. Ltd.",
+    "monogram": "MT"
+  },
+  {
+    "slug": "swecha",
+    "name": "Swecha Telangana",
+    "monogram": "SW"
+  },
+  {
+    "slug": "viswam-ai",
+    "name": "VISWAM.ai",
+    "monogram": "VA"
+  },
+  {
+    "slug": "sv-global",
+    "name": "SV Global Services Pvt. Ltd.",
+    "monogram": "SV"
+  },
+  {
+    "slug": "c3",
+    "name": "Cloud Community Club (C³)",
+    "monogram": "C3"
+  },
+  {
+    "slug": "sdc",
+    "name": "Student Developers Community (SDC)",
+    "monogram": "SD"
+  },
+  {
+    "slug": "sarc",
+    "name": "Student Alumni Relations Cell (SARC)",
+    "monogram": "SA"
+  },
+  {
+    "slug": "snist",
+    "name": "Sreenidhi Institute of Science and Technology",
+    "monogram": "SN"
+  },
+  {
+    "slug": "gie",
+    "name": "Government Institute of Electronics",
+    "monogram": "GI"
+  },
+  {
+    "slug": "st-patricks",
+    "name": "St. Patrick's High School",
+    "monogram": "SP"
+  },
+  {
+    "slug": "aws",
+    "name": "Amazon Web Services",
+    "monogram": "AW"
+  },
+  {
+    "slug": "oracle",
+    "name": "Oracle",
+    "monogram": "OR"
+  },
+  {
+    "slug": "google-cloud",
+    "name": "Google Cloud",
+    "monogram": "GC"
+  },
+  {
+    "slug": "google",
+    "name": "Google",
+    "monogram": "GO"
+  },
+  {
+    "slug": "tryhackme",
+    "name": "TryHackMe",
+    "monogram": "TH"
+  },
+  {
+    "slug": "ibm",
+    "name": "Cognitive Class (IBM)",
+    "monogram": "IB"
+  },
+  {
+    "slug": "geeksforgeeks",
+    "name": "GeeksforGeeks",
+    "monogram": "GG"
+  },
+  {
+    "slug": "coursera",
+    "name": "Coursera",
+    "monogram": "CO"
+  },
+  {
+    "slug": "udemy",
+    "name": "Udemy",
+    "monogram": "UD"
+  },
+  {
+    "slug": "letsupgrade",
+    "name": "LetsUpgrade",
+    "monogram": "LU"
+  }
+]

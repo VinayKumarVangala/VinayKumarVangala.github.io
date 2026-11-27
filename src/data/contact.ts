@@ -1,4 +1,4 @@
-import { profile } from './profile';
+import { profile, site } from './profile';
 
 const link = (icon: string) => profile.socialLinks.find((l) => l.icon === icon)?.url ?? '';
 
@@ -6,8 +6,7 @@ export const contact = {
   email: profile.email,
   linkedin: link('linkedin'),
   github: link('github'),
-  // TODO(owner): write one supporting line in your own voice; see docs/COPY_PROPOSALS.md.
-  supportLine: 'I read every message.',
+  supportLine: site.contact.supportLine,
   subjects: ['Opportunity', 'Collaboration', 'Question'] as const,
 };
 

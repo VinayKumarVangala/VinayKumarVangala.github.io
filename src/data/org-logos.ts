@@ -1,27 +1,8 @@
-import logoFiles from '@/generated/org-logo-files.json';
+import orgsJson from '../content/orgs.json';
+import logoFiles from '../generated/org-logo-files.json';
+import type { Org } from '../content/schema';
 
-export type OrgSlug =
-  | 'hcp-it-cell'
-  | 'medapati'
-  | 'swecha'
-  | 'viswam-ai'
-  | 'sv-global'
-  | 'c3'
-  | 'sdc'
-  | 'sarc'
-  | 'snist'
-  | 'gie'
-  | 'st-patricks'
-  | 'aws'
-  | 'oracle'
-  | 'google-cloud'
-  | 'google'
-  | 'tryhackme'
-  | 'ibm'
-  | 'geeksforgeeks'
-  | 'coursera'
-  | 'udemy'
-  | 'letsupgrade';
+export type OrgSlug = string;
 
 export interface OrgInfo {
   name: string;
@@ -29,29 +10,8 @@ export interface OrgInfo {
   monogram: string;
 }
 
-export const orgs: Record<OrgSlug, OrgInfo> = {
-  'hcp-it-cell': { name: 'Hyderabad City Police, IT Cell', monogram: 'HP' },
-  medapati: { name: 'Medapati Technologies Pvt. Ltd.', monogram: 'MT' },
-  swecha: { name: 'Swecha Telangana', monogram: 'SW' },
-  'viswam-ai': { name: 'VISWAM.ai', monogram: 'VA' },
-  'sv-global': { name: 'SV Global Services Pvt. Ltd.', monogram: 'SV' },
-  c3: { name: 'Cloud Community Club (C³)', monogram: 'C3' },
-  sdc: { name: 'Student Developers Community (SDC)', monogram: 'SD' },
-  sarc: { name: 'Student Alumni Relations Cell (SARC)', monogram: 'SA' },
-  snist: { name: 'Sreenidhi Institute of Science and Technology', monogram: 'SN' },
-  gie: { name: 'Government Institute of Electronics', monogram: 'GI' },
-  'st-patricks': { name: "St. Patrick's High School", monogram: 'SP' },
-  aws: { name: 'Amazon Web Services', monogram: 'AW' },
-  oracle: { name: 'Oracle', monogram: 'OR' },
-  'google-cloud': { name: 'Google Cloud', monogram: 'GC' },
-  google: { name: 'Google', monogram: 'GO' },
-  tryhackme: { name: 'TryHackMe', monogram: 'TH' },
-  ibm: { name: 'Cognitive Class (IBM)', monogram: 'IB' },
-  geeksforgeeks: { name: 'GeeksforGeeks', monogram: 'GG' },
-  coursera: { name: 'Coursera', monogram: 'CO' },
-  udemy: { name: 'Udemy', monogram: 'UD' },
-  letsupgrade: { name: 'LetsUpgrade', monogram: 'LU' },
-};
+/** Edited in /admin (src/content/orgs.json); logos live in public/media/orgs/<slug>.<ext>. */
+export const orgs: Record<OrgSlug, OrgInfo> = Object.fromEntries((orgsJson as Org[]).map(({ slug, name, monogram }) => [slug, { name, monogram }]));
 
 const availableFiles = logoFiles as Partial<Record<string, string>>;
 
@@ -60,3 +20,7 @@ export const orgLogoUrl = (slug: OrgSlug): string | undefined => {
   const file = availableFiles[slug];
   return file ? `${import.meta.env.BASE_URL}media/orgs/${file}` : undefined;
 };
+
+const UNKNOWN_ORG: OrgInfo = { name: 'Organisation', monogram: '··' };
+
+export const orgInfo = (slug: OrgSlug): OrgInfo => orgs[slug] ?? UNKNOWN_ORG;
