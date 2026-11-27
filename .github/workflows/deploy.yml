@@ -15,10 +15,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Build and publish run as separate jobs, as in GitHub's Pages template. Publishing in the
+  # same job right after the upload intermittently failed with "No artifacts named github-pages".
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -58,6 +57,13 @@ jobs:
         with:
           path: dist
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4.0.4
