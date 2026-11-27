@@ -13,7 +13,8 @@ test('download is a real link to the renamed PDF, and no file path is shown', as
   const download = win.getByRole('link', { name: 'Download' }).first();
   await expect(download).toHaveAttribute('download', 'Vinay-Kumar-Vangala-Resume.pdf');
   const href = await download.getAttribute('href');
-  expect(href).toMatch(/resume\/Vinay-Kumar-Vangala-Resume\.pdf$/);
+  // The ?v= content hash makes a replaced resume bypass browser caches.
+  expect(href).toMatch(/resume\/Vinay-Kumar-Vangala-Resume\.pdf\?v=[0-9a-f]{10}$/);
   const response = await request.get(href!);
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('pdf');
@@ -33,6 +34,6 @@ test('at a glance summarises real data and links into other apps', async ({ page
 test('without a PDF viewer the first-page preview is shown instead of a blank frame', async ({ page }) => {
   const viewer = await page.evaluate(() => navigator.pdfViewerEnabled);
   const win = page.getByRole('dialog', { name: 'Resume' });
-  if (viewer) await expect(win.locator('iframe[title^="Resume"]')).toHaveCount(1);
+  if (viewer) await expect(win.locator('iframe[title^="Resume"]')).toHaveAttribute('src', /Resume\.pdf\?v=[0-9a-f]{10}#zoom=/);
   else await expect(win.getByRole('img', { name: 'First page of the resume' })).toBeVisible();
 });

@@ -7,13 +7,12 @@ import { education } from '@/data/education';
 import { skillGroups } from '@/data/skills';
 import { certifications } from '@/data/certifications';
 import { appById } from '@/applications/registry';
-import { RESUME_FILENAME, resumeUrl } from '@/lib/assets';
+import { RESUME_FILENAME, resumePreviewUrl, resumeUrl } from '@/lib/assets';
 import { formatMonth, parseYearMonth } from '@/lib/dates';
 import { openApp } from '@/lib/openApp';
 import { useElementWidth } from '@/lib/useElementWidth';
 
 const ZOOM_STEPS = [50, 75, 100, 125, 150, 200];
-const PREVIEW_URL = `${import.meta.env.BASE_URL}resume/resume-preview.webp`;
 const degree = education.find((e) => e.status === 'in-progress');
 const JUMP_LINKS = [
   { appId: 'experience', label: 'Experience timeline' },
@@ -29,7 +28,7 @@ const Preview = ({ actions }: { actions?: React.ReactNode }) => (
   <div className="bg-[var(--app-bg)] p-4">
     <a href={resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="Open the resume PDF" className="block">
       <img
-        src={PREVIEW_URL}
+        src={resumePreviewUrl}
         alt="First page of the resume"
         width={1191}
         height={1684}
