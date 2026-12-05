@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
-import { Activity, Brain, Cloud, MapPin, Network, Server, ShieldCheck, Terminal } from 'lucide-react';
+import { Activity, Brain, Cloud, GraduationCap, MapPin, Network, Server, ShieldCheck, Terminal } from 'lucide-react';
 import photo from '@/generated/profile-photo.json';
 import { bio, focusAreas, location, objective } from '@/data/about';
 import { education } from '@/data/education';
 import { profile } from '@/data/profile';
+import { currentRole } from '@/data/work';
 import { OrgLogo } from '@/components/shared/OrgLogo';
 import { SocialIcon } from '@/components/shared/SocialIcon';
 import { Tooltip } from '@/components/shared/Tooltip';
@@ -22,52 +23,62 @@ const FOCUS_ICONS: Record<string, React.ElementType> = {
   Cybersecurity: ShieldCheck,
 };
 
-
 const photoFile = (photo as { file: string | null }).file;
 const photoUrl = photoFile ? `${import.meta.env.BASE_URL}media/${photoFile}` : null;
 const degree = education.find((e) => e.status === 'in-progress');
 const milestones = [...education].sort((a, b) => a.end.localeCompare(b.end));
 
-const ProfileCard = () => (
-  <SpotlightCard className="flex flex-col items-center gap-4 rounded-lg border border-border bg-surface p-6 text-center">
-    <span className="relative z-[2] flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-accent/50 bg-surface-raised">
-      {photoUrl ? (
-        <img src={photoUrl} alt={profile.name} width={112} height={112} className="h-full w-full object-cover" />
-      ) : (
-        <span aria-hidden="true" className="font-mono text-3xl font-medium text-secondary-text">
-          VK
-        </span>
-      )}
-    </span>
-    <div className="relative z-[2]">
-      <h2 className="text-xl font-semibold text-primary-text">{profile.name}</h2>
-      <p className="mt-1 flex items-center justify-center gap-1 text-sm text-secondary-text">
-        <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> {location}
-      </p>
-      {degree && (
-        <p className="mt-2 text-sm text-secondary-text">
-          B.Tech, AI and Machine Learning
-          <span className="block font-mono text-xs text-muted-text">SNIST, expected {formatMonth(degree.end)}</span>
-        </p>
-      )}
+/** The identity card. In the wide layout it fills the fixed left column, socials pinned to the bottom. */
+const ProfileCard = ({ fill }: { fill: boolean }) => (
+  <SpotlightCard className={cn('flex flex-col items-center rounded-lg border border-border bg-surface px-5 py-6 text-center', fill && 'h-full min-h-[420px]')}>
+    <div className={cn('relative z-[2] flex flex-col items-center gap-4', fill && 'my-auto')}>
+      <span className="flex h-36 w-36 items-center justify-center overflow-hidden rounded-full border-2 border-accent/50 bg-surface-raised shadow-sm">
+        {photoUrl ? (
+          <img src={photoUrl} alt={profile.name} width={144} height={144} className="h-full w-full object-cover" />
+        ) : (
+          <span aria-hidden="true" className="font-mono text-3xl font-medium text-secondary-text">
+            VK
+          </span>
+        )}
+      </span>
+      <div>
+        <h2 className="text-xl font-semibold text-primary-text">{profile.name}</h2>
+        <p className="mt-1 text-sm text-primary-text">{currentRole.role}</p>
+        <p className="text-sm text-secondary-text">{currentRole.organization}</p>
+      </div>
+      <dl className="flex w-full flex-col gap-2 border-t border-border pt-4 text-left text-sm">
+        <div className="flex items-start gap-2.5">
+          <dt className="sr-only">Location</dt>
+          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-muted-text" aria-hidden="true" />
+          <dd className="text-secondary-text">{location}</dd>
+        </div>
+        {degree && (
+          <div className="flex items-start gap-2.5">
+            <dt className="sr-only">Studying</dt>
+            <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-muted-text" aria-hidden="true" />
+            <dd className="text-secondary-text">
+              B.Tech, AI and Machine Learning
+              <span className="block font-mono text-xs text-muted-text">SNIST, expected {formatMonth(degree.end)}</span>
+            </dd>
+          </div>
+        )}
+      </dl>
     </div>
-    <ul className="relative z-[2] flex gap-1">
-      {profile.socialLinks.map((link) => {
-        return (
-          <li key={link.label}>
-            <Tooltip text={link.label} side="top">
-              <a
-                href={link.url}
-                aria-label={link.label}
-                {...(link.url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-                className="flex h-9 w-9 items-center justify-center rounded-md text-secondary-text transition-colors hover:bg-surface-raised hover:text-primary-text"
-              >
-                <SocialIcon icon={link.icon} className="h-4 w-4" />
-              </a>
-            </Tooltip>
-          </li>
-        );
-      })}
+    <ul className={cn('relative z-[2] flex w-full justify-center gap-1 border-t border-border pt-4', fill ? 'mt-6' : 'mt-4')}>
+      {profile.socialLinks.map((link) => (
+        <li key={link.label}>
+          <Tooltip text={link.label} side="top">
+            <a
+              href={link.url}
+              aria-label={link.label}
+              {...(link.url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+              className="flex h-9 w-9 items-center justify-center rounded-md text-secondary-text transition-colors hover:bg-surface-raised hover:text-primary-text"
+            >
+              <SocialIcon icon={link.icon} className="h-4 w-4" />
+            </a>
+          </Tooltip>
+        </li>
+      ))}
     </ul>
   </SpotlightCard>
 );
@@ -143,12 +154,13 @@ export const AboutApp = () => {
   const rootRef = useRef<HTMLDivElement>(null);
   const wide = useElementWidth(rootRef) >= 760;
 
+  // Wide: the card stays put in the left column while the right column scrolls on its own.
   return (
-    <div ref={rootRef} className={cn('p-5 md:p-6', wide && 'grid grid-cols-[320px_minmax(0,1fr)] items-start gap-8')}>
-      <div className={cn(wide && 'sticky top-0')}>
-        <ProfileCard />
+    <div ref={rootRef} className={cn(wide ? 'grid h-full grid-cols-[320px_minmax(0,1fr)]' : 'p-5')}>
+      <div className={cn(wide && 'min-h-0 overflow-y-auto border-r border-border p-5')}>
+        <ProfileCard fill={wide} />
       </div>
-      <div className={cn('flex flex-col gap-8', !wide && 'mt-6')}>
+      <div className={cn('flex flex-col gap-8', wide ? 'min-w-0 overflow-y-auto p-6' : 'mt-6')}>
         <figure className="border-l-2 border-accent pl-5">
           <blockquote className="text-lg leading-relaxed text-primary-text">{objective}</blockquote>
           <figcaption className="meta-label mt-3">Objective</figcaption>
