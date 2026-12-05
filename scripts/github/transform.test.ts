@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { toCalendar, toExternalContributions, toLanguageShare, toMonthlyCommits, toRepositories, type RawRepo } from './transform';
+import { toCachedSource, toCalendar, toLanguageShare, toRepoContributions, toRepositories, type RawRepo, type RawRepoActivity } from './transform';
 import { renderReadme } from './readme';
 
 const repo = (overrides: Partial<RawRepo>): RawRepo => ({
@@ -39,48 +39,114 @@ describe('sync transforms', () => {
     expect(weeks[0].days.map((d) => d.level)).toEqual([4, 0]);
   });
 
-  it('keeps external PRs and issues only, marks merged PRs, drops duplicates', () => {
-    const item = (repoPath: string, extra: object = {}) => ({
-      html_url: `https://github.com/${repoPath}/pull/1`,
-      title: 'Fix',
-      state: 'closed' as const,
-      created_at: '2026-02-01T00:00:00Z',
-      repository_url: `https://api.github.com/repos/${repoPath}`,
-      ...extra,
-    });
-    const result = toExternalContributions(
-      [
-        item('org/project', { pull_request: { merged_at: '2026-02-02T00:00:00Z' } }),
-        item('org/project', { pull_request: { merged_at: '2026-02-02T00:00:00Z' } }),
-        item('me/own', { pull_request: { merged_at: null } }),
-        { ...item('org/other'), html_url: 'https://github.com/org/other/issues/3', state: 'open' as const },
-      ],
-      'me',
-    );
-    expect(result).toHaveLength(2);
-    expect(result.find((c) => c.repo === 'org/project')).toMatchObject({ kind: 'pr', state: 'merged' });
-    expect(result.find((c) => c.repo === 'org/other')).toMatchObject({ kind: 'issue', state: 'open' });
-  });
-
   it('computes language shares and groups the long tail', () => {
     const shares = toLanguageShare([{ Python: 600, TypeScript: 300 }, { Python: 100, Shell: 10 }], 2);
     expect(shares.map((s) => s.name)).toEqual(['Python', 'TypeScript', 'Other']);
     expect(shares[0].percent).toBeCloseTo(69.3, 1);
     expect(toLanguageShare([])).toEqual([]);
   });
+});
 
-  it('buckets commits into the last twelve months', () => {
-    const months = toMonthlyCommits(
+const commit = (oid: string, date: string, title = `change ${oid}`) => ({ oid, committedDate: date, messageHeadline: title });
+
+const activity = (nameWithOwner: string, overrides: Partial<RawRepoActivity> = {}): RawRepoActivity => ({
+  nameWithOwner,
+  url: `https://github.com/${nameWithOwner}`,
+  isPrivate: false,
+  description: 'A repo',
+  primaryLanguage: { name: 'Python' },
+  defaultBranchRef: { name: 'main', target: null },
+  refs: { nodes: [] },
+  authored: { nodes: [] },
+  reviewed: { nodes: [] },
+  issues: { nodes: [] },
+  ...overrides,
+});
+
+const pr = (title: string, state: 'OPEN' | 'CLOSED' | 'MERGED', reviewedAt?: string) => ({
+  title,
+  url: `https://github.com/x/${title}`,
+  state,
+  createdAt: '2026-03-01T00:00:00Z',
+  ...(reviewedAt ? { reviews: { nodes: [{ submittedAt: reviewedAt }] } } : {}),
+});
+
+describe('repository contributions', () => {
+  it('counts commits across branches once and lists the branches, default first', () => {
+    const [repo] = toRepoContributions(
       [
-        { occurredAt: '2026-11-03T00:00:00Z', commitCount: 4 },
-        { occurredAt: '2026-11-20T00:00:00Z', commitCount: 1 },
-        { occurredAt: '2025-01-01T00:00:00Z', commitCount: 9 },
+        activity('team/app', {
+          refs: {
+            nodes: [
+              { name: 'feature', target: { history: { nodes: [commit('a', '2026-01-01T00:00:00Z'), commit('b', '2026-01-05T00:00:00Z')] } } },
+              { name: 'main', target: { history: { nodes: [commit('a', '2026-01-01T00:00:00Z')] } } },
+              { name: 'untouched', target: { history: { nodes: [] } } },
+            ],
+          },
+        }),
       ],
-      new Date('2026-11-27T00:00:00Z'),
+      'me',
     );
-    expect(months).toHaveLength(12);
-    expect(months[0].month).toBe('2025-12');
-    expect(months[11]).toEqual({ month: '2026-11', commits: 5 });
+    expect(repo.commits).toBe(2);
+    expect(repo.branches).toEqual(['main', 'feature']);
+    expect(repo.firstActive).toBe('2026-01-01T00:00:00Z');
+    expect(repo.lastActive).toBe('2026-01-05T00:00:00Z');
+    expect(repo.recent[0]).toMatchObject({ kind: 'commit', title: 'change b', url: 'https://github.com/team/app/commit/b' });
+  });
+
+  it('leaves out branches that only carry commits already credited to another branch', () => {
+    const shared = [commit('a', '2026-01-01T00:00:00Z'), commit('b', '2026-01-02T00:00:00Z')];
+    const raw = activity('team/app', {
+      defaultBranchRef: { name: 'main', target: { history: { nodes: shared } } },
+      refs: {
+        nodes: [
+          { name: 'chore/cut-from-main', target: { history: { nodes: shared } } },
+          { name: 'feature', target: { history: { nodes: [...shared, commit('c', '2026-01-03T00:00:00Z')] } } },
+        ],
+      },
+    });
+    const [repo] = toRepoContributions([raw], 'me');
+    expect(repo.branches).toEqual(['main', 'feature']);
+    expect(repo.commits).toBe(3);
+    const cached = toCachedSource(raw);
+    expect(cached.refs.nodes.map((r) => r.name)).toEqual(['feature']);
+    expect(cached.refs.nodes[0].target?.history?.nodes.map((c) => c.oid)).toEqual(['c']);
+    expect(toRepoContributions([cached], 'me')[0]).toMatchObject({ commits: 3, branches: ['main', 'feature'] });
+  });
+
+  it('separates authored and reviewed pull requests and drops repositories without activity', () => {
+    const result = toRepoContributions(
+      [
+        activity('team/app', {
+          authored: { nodes: [pr('mine-merged', 'MERGED'), pr('mine-open', 'OPEN'), {}] },
+          reviewed: { nodes: [pr('theirs', 'MERGED', '2026-03-09T00:00:00Z')] },
+          issues: { nodes: [{ title: 'bug', url: 'https://github.com/team/app/issues/1', state: 'OPEN', createdAt: '2026-02-01T00:00:00Z' }] },
+        }),
+        activity('team/idle'),
+        activity('me/own', { authored: { nodes: [pr('self', 'MERGED')] } }),
+      ],
+      'me',
+    );
+    expect(result.map((r) => r.repo)).toEqual(['team/app']);
+    expect(result[0].pullRequests).toEqual({ merged: 1, open: 1, closed: 0 });
+    expect(result[0].reviews).toBe(1);
+    expect(result[0].issues).toBe(1);
+    expect(result[0].recent.map((i) => i.kind)).toEqual(['review', 'pr', 'pr', 'issue']);
+  });
+
+  it('hides links and commit messages for private repositories and merges them into a public mirror', () => {
+    const shared = { nodes: [{ name: 'main', target: { history: { nodes: [commit('a', '2026-04-01T00:00:00Z', 'feat: shared')] } } }] };
+    const privateCopy = activity('org/Studentkare', { isPrivate: true, refs: shared, authored: { nodes: [pr('monitoring', 'MERGED')] } });
+    const result = toRepoContributions([privateCopy, activity('fork/Studentkare', { refs: shared })], 'me');
+    expect(result).toHaveLength(1);
+    expect(result[0]).toMatchObject({ repo: 'fork/Studentkare', isPrivate: false, commits: 1, pullRequests: { merged: 1, open: 0, closed: 0 } });
+    expect(result[0].recent.find((i) => i.kind === 'pr')?.url).toBeNull();
+
+    const [alone] = toRepoContributions([privateCopy], 'me');
+    expect(alone.url).toBeNull();
+    expect(alone.commits).toBe(1);
+    expect(alone.recent.some((i) => i.kind === 'commit')).toBe(false);
+    expect(toCachedSource(privateCopy).defaultBranchRef?.target?.history?.nodes[0].messageHeadline).toBe('');
   });
 });
 

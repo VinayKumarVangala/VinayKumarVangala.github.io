@@ -1,12 +1,30 @@
 {
   "repositories": [
     {
+      "id": "HCP-Seized-Vehicle-Auction",
+      "repoUrl": "https://github.com/VinayKumarVangala/HCP-Seized-Vehicle-Auction",
+      "description": null,
+      "stars": 0,
+      "language": "TypeScript",
+      "updatedAt": "2026-12-05T09:56:52Z",
+      "archived": false
+    },
+    {
+      "id": "QuickMaps",
+      "repoUrl": "https://github.com/VinayKumarVangala/QuickMaps",
+      "description": null,
+      "stars": 0,
+      "language": null,
+      "updatedAt": "2026-11-29T15:50:15Z",
+      "archived": false
+    },
+    {
       "id": "VinayKumarVangala.github.io",
       "repoUrl": "https://github.com/VinayKumarVangala/VinayKumarVangala.github.io",
       "description": "My Portfolio ",
       "stars": 0,
       "language": "HTML",
-      "updatedAt": "2026-11-26T10:38:17Z",
+      "updatedAt": "2026-11-27T18:27:17Z",
       "archived": false
     },
     {
@@ -16,15 +34,6 @@
       "stars": 0,
       "language": null,
       "updatedAt": "2026-11-23T01:28:31Z",
-      "archived": false
-    },
-    {
-      "id": "HCP-Seized-Vehicle-Auction",
-      "repoUrl": "https://github.com/VinayKumarVangala/HCP-Seized-Vehicle-Auction",
-      "description": null,
-      "stars": 0,
-      "language": "TypeScript",
-      "updatedAt": "2026-11-06T09:44:42Z",
       "archived": false
     },
     {
@@ -253,6 +262,6 @@
       "archived": false
     }
   ],
-  "last_synced": "2026-11-27T11:11:06.533Z",
+  "last_synced": "2026-12-05T14:39:11.263Z",
   "status": "synced"
 }

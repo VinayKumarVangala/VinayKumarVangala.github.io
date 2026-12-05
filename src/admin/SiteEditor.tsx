@@ -12,6 +12,7 @@ const ICONS: SocialLink['icon'][] = ['github', 'linkedin', 'x', 'medium', 'mail'
 const tidySite = (site: SiteCopy): SiteCopy => ({
   ...site,
   focusAreas: site.focusAreas.map((s) => s.trim()).filter(Boolean),
+  contributionRepos: (site.contributionRepos ?? []).map((s) => s.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '')).filter(Boolean),
   socialLinks: site.socialLinks.map((l) => ({ ...l, label: l.label.trim(), url: l.url.trim() })),
 });
 
@@ -77,6 +78,12 @@ export const SiteEditor = ({ client }: { client: GitHubClient }) => {
         <TextArea label="Objective" value={site.objective} onChange={(v) => set('objective', v)} required help="Shown in About and the terminal" />
         <TextArea label="Bio" value={site.bio} onChange={(v) => set('bio', v)} rows={5} />
         <LinesField label="Focus areas" value={site.focusAreas} onChange={(v) => set('focusAreas', v)} help="One per line; shown as About's interest list" />
+        <LinesField
+          label="Contribution repositories"
+          value={site.contributionRepos ?? []}
+          onChange={(v) => set('contributionRepos', v)}
+          help="owner/name, one per line. For repositories where your commits sit on branches or the repo is private; the next sync picks them up"
+        />
         <TextField label="Contact support line" value={site.contact.supportLine} onChange={(v) => set('contact', { supportLine: v })} />
 
         <fieldset className="flex flex-col gap-3">

@@ -68,45 +68,6 @@ export const toCalendar = (calendar: RawCalendar) => ({
   })),
 });
 
-export interface RawSearchItem {
-  html_url: string;
-  title: string;
-  state: 'open' | 'closed';
-  created_at: string;
-  repository_url: string;
-  pull_request?: { merged_at: string | null };
-}
-
-export interface ExternalContribution {
-  repo: string;
-  title: string;
-  url: string;
-  kind: 'pr' | 'issue';
-  state: 'merged' | 'open' | 'closed';
-  date: string;
-}
-
-/** PRs and issues authored in repositories the user does not own, newest first. */
-export const toExternalContributions = (items: RawSearchItem[], login: string): ExternalContribution[] => {
-  const seen = new Set<string>();
-  return items
-    .map((item): ExternalContribution => {
-      const repo = item.repository_url.replace(/^https:\/\/api\.github\.com\/repos\//, '');
-      const merged = Boolean(item.pull_request?.merged_at);
-      return {
-        repo,
-        title: item.title,
-        url: item.html_url,
-        kind: item.pull_request ? 'pr' : 'issue',
-        state: merged ? 'merged' : item.state,
-        date: item.created_at,
-      };
-    })
-    .filter((c) => c.repo.split('/')[0].toLowerCase() !== login.toLowerCase())
-    .filter((c) => (seen.has(c.url) ? false : (seen.add(c.url), true)))
-    .sort((a, b) => b.date.localeCompare(a.date));
-};
-
 export interface LanguageShare {
   name: string;
   bytes: number;
@@ -126,20 +87,220 @@ export const toLanguageShare = (perRepo: Array<Record<string, number>>, limit = 
   return rows.map((row) => ({ ...row, percent: Math.round((row.bytes / sum) * 1000) / 10 }));
 };
 
-export interface MonthlyCommits {
-  month: string;
-  commits: number;
+interface RawCommit {
+  oid: string;
+  committedDate: string;
+  messageHeadline: string;
 }
 
-const monthKey = (date: Date) => `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}`;
+interface RawBranch {
+  name: string;
+  target: { history?: { nodes: RawCommit[] } } | null;
+}
 
-/** Commits per month for the twelve months ending with `now`'s month, oldest first. */
-export const toMonthlyCommits = (nodes: Array<{ occurredAt: string; commitCount: number }>, now: Date): MonthlyCommits[] => {
-  const months = Array.from({ length: 12 }, (_, i) => monthKey(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 11 + i, 1))));
-  const counts = new Map(months.map((m) => [m, 0]));
-  for (const node of nodes) {
-    const key = monthKey(new Date(node.occurredAt));
-    if (counts.has(key)) counts.set(key, (counts.get(key) ?? 0) + node.commitCount);
+interface RawPullRequest {
+  title: string;
+  url: string;
+  state: 'OPEN' | 'CLOSED' | 'MERGED';
+  createdAt: string;
+  reviews?: { nodes: Array<{ submittedAt: string | null }> };
+}
+
+/** One repository's activity as returned by REPO_ACTIVITY_QUERY in sync-github.ts. */
+export interface RawRepoActivity {
+  nameWithOwner: string;
+  url: string;
+  isPrivate: boolean;
+  description: string | null;
+  primaryLanguage: { name: string } | null;
+  defaultBranchRef: RawBranch | null;
+  /** The most recently updated branches; the user's commits on each. */
+  refs: { nodes: RawBranch[] };
+  /** Search results; a non-PR result arrives as an empty object. */
+  authored: { nodes: Array<RawPullRequest | Record<string, never>> };
+  reviewed: { nodes: Array<RawPullRequest | Record<string, never>> };
+  issues: { nodes: Array<{ title: string; url: string; state: 'OPEN' | 'CLOSED'; createdAt: string }> };
+}
+
+export type ActivityKind = 'commit' | 'pr' | 'review' | 'issue';
+
+export interface ActivityItem {
+  kind: ActivityKind;
+  title: string;
+  /** Null when the repository is private: the link would 404 for visitors. */
+  url: string | null;
+  state: 'merged' | 'open' | 'closed' | null;
+  date: string;
+}
+
+export interface RepoContribution {
+  repo: string;
+  url: string | null;
+  isPrivate: boolean;
+  description: string | null;
+  language: string | null;
+  commits: number;
+  /** Branches that hold commits of the user's not already on an earlier branch, default branch first. */
+  branches: string[];
+  pullRequests: { merged: number; open: number; closed: number };
+  reviews: number;
+  issues: number;
+  firstActive: string;
+  lastActive: string;
+  recent: ActivityItem[];
+}
+
+const RECENT_LIMIT = 5;
+
+const lower = (state: string) => state.toLowerCase() as 'merged' | 'open' | 'closed';
+
+const isPullRequest = (node: RawPullRequest | Record<string, never>): node is RawPullRequest => 'url' in node;
+
+/**
+ * Branches in the order that credits each commit once: the default branch first, then the branch
+ * adding the most new commits. A branch cut from main carries main's commits and adds nothing, so it
+ * is left out. Returns the kept branches and every commit, keyed by SHA.
+ */
+const creditBranches = (raw: RawRepoActivity) => {
+  const candidates = [...(raw.defaultBranchRef ? [raw.defaultBranchRef] : []), ...raw.refs.nodes]
+    .map((ref) => ({ name: ref.name, commits: ref.target?.history?.nodes ?? [] }))
+    .filter((ref) => ref.commits.length);
+  const defaultName = raw.defaultBranchRef?.name;
+  const commits = new Map<string, RawCommit>();
+  const kept: Array<{ name: string; commits: RawCommit[] }> = [];
+  const remaining = [...candidates];
+  while (remaining.length) {
+    const fresh = (ref: (typeof remaining)[number]) => ref.commits.filter((c) => !commits.has(c.oid));
+    const pick = remaining.find((ref) => ref.name === defaultName) ?? [...remaining].sort((a, b) => fresh(b).length - fresh(a).length)[0];
+    remaining.splice(remaining.indexOf(pick), 1);
+    const added = fresh(pick);
+    if (!added.length || kept.some((k) => k.name === pick.name)) continue;
+    for (const c of added) commits.set(c.oid, c);
+    kept.push({ name: pick.name, commits: added });
   }
-  return months.map((month) => ({ month, commits: counts.get(month) ?? 0 }));
+  return { kept, commits };
+};
+
+interface Working {
+  entry: RepoContribution;
+  shas: Set<string>;
+  items: ActivityItem[];
+  dates: string[];
+}
+
+const toWorking = (raw: RawRepoActivity): Working => {
+  const link = (url: string) => (raw.isPrivate ? null : url);
+  const { kept, commits } = creditBranches(raw);
+  const authored = raw.authored.nodes.filter(isPullRequest);
+  const reviewed = raw.reviewed.nodes.filter(isPullRequest);
+  // Commit messages from a private repository are not published; its commits still count.
+  const commitItems = raw.isPrivate
+    ? []
+    : Array.from(commits.values(), (c) => ({ kind: 'commit' as const, title: c.messageHeadline, url: `${raw.url}/commit/${c.oid}`, state: null, date: c.committedDate }));
+  const items: ActivityItem[] = [
+    ...commitItems,
+    ...authored.map((pr) => ({ kind: 'pr' as const, title: pr.title, url: link(pr.url), state: lower(pr.state), date: pr.createdAt })),
+    ...reviewed.map((pr) => ({
+      kind: 'review' as const,
+      title: pr.title,
+      url: link(pr.url),
+      state: lower(pr.state),
+      date: (pr.reviews?.nodes ?? []).map((r) => r.submittedAt ?? pr.createdAt).sort().at(-1) ?? pr.createdAt,
+    })),
+    ...raw.issues.nodes.map((issue) => ({ kind: 'issue' as const, title: issue.title, url: link(issue.url), state: lower(issue.state), date: issue.createdAt })),
+  ];
+  const count = (state: RawPullRequest['state']) => authored.filter((pr) => pr.state === state).length;
+  return {
+    shas: new Set(commits.keys()),
+    items,
+    dates: [...Array.from(commits.values(), (c) => c.committedDate), ...items.map((i) => i.date)],
+    entry: {
+      repo: raw.nameWithOwner,
+      url: link(raw.url),
+      isPrivate: raw.isPrivate,
+      description: raw.description?.trim() || null,
+      language: raw.primaryLanguage?.name ?? null,
+      commits: commits.size,
+      branches: kept.map((k) => k.name),
+      pullRequests: { merged: count('MERGED'), open: count('OPEN'), closed: count('CLOSED') },
+      reviews: reviewed.length,
+      issues: raw.issues.nodes.length,
+      firstActive: '',
+      lastActive: '',
+      recent: [],
+    },
+  };
+};
+
+/** Folds a private copy of a repository into its public mirror, so the same work is not listed twice. */
+const absorb = (target: Working, other: Working) => {
+  const newBranches = other.entry.branches.filter((b) => !target.entry.branches.includes(b));
+  const addsCommits = Array.from(other.shas).some((sha) => !target.shas.has(sha));
+  for (const sha of other.shas) target.shas.add(sha);
+  target.dates.push(...other.dates);
+  const prs = target.entry.pullRequests;
+  const otherPrs = other.entry.pullRequests;
+  target.entry.pullRequests = { merged: prs.merged + otherPrs.merged, open: prs.open + otherPrs.open, closed: prs.closed + otherPrs.closed };
+  target.entry.reviews += other.entry.reviews;
+  target.entry.issues += other.entry.issues;
+  if (addsCommits) target.entry.branches.push(...newBranches);
+  target.items.push(...other.items.filter((i) => i.kind !== 'commit'));
+};
+
+const repoName = (nameWithOwner: string) => nameWithOwner.split('/')[1].toLowerCase();
+
+/**
+ * Per-repository summary of the user's work in repositories they do not own: commits on any branch,
+ * pull requests opened, pull requests reviewed and issues. Repositories with no activity are dropped,
+ * and a repository that shares commits with a same-named one (a mirror) is merged into it, public first.
+ */
+export const toRepoContributions = (raws: RawRepoActivity[], login: string): RepoContribution[] => {
+  const merged: Working[] = [];
+  const ordered = raws
+    .filter((raw) => raw.nameWithOwner.split('/')[0].toLowerCase() !== login.toLowerCase())
+    .sort((a, b) => Number(a.isPrivate) - Number(b.isPrivate));
+  for (const raw of ordered) {
+    const working = toWorking(raw);
+    if (!working.dates.length) continue;
+    const mirror = merged.find(
+      (m) => repoName(m.entry.repo) === repoName(raw.nameWithOwner) && Array.from(working.shas).some((sha) => m.shas.has(sha)),
+    );
+    if (mirror) absorb(mirror, working);
+    else merged.push(working);
+  }
+  return merged
+    .map(({ entry, shas, items, dates: unsorted }) => {
+      const dates = [...unsorted].sort();
+      return {
+        ...entry,
+        commits: shas.size,
+        firstActive: dates[0],
+        lastActive: dates[dates.length - 1],
+        recent: items.sort((a, b) => b.date.localeCompare(a.date)).slice(0, RECENT_LIMIT),
+      };
+    })
+    .sort((a, b) => b.lastActive.localeCompare(a.lastActive));
+};
+
+/**
+ * The form kept in contribution-sources.json for the next sync: only the branches that credit a
+ * commit, and no commit messages or description from private repositories, because the file is
+ * committed to a public repository.
+ */
+export const toCachedSource = (raw: RawRepoActivity): RawRepoActivity => {
+  const { kept } = creditBranches(raw);
+  const branch = (b: { name: string; commits: RawCommit[] }): RawBranch => ({
+    name: b.name,
+    target: { history: { nodes: b.commits.map((c) => (raw.isPrivate ? { ...c, messageHeadline: '' } : c)) } },
+  });
+  const defaultName = raw.defaultBranchRef?.name;
+  const keptDefault = kept.find((b) => b.name === defaultName);
+  return {
+    ...raw,
+    description: raw.isPrivate ? null : raw.description,
+    defaultBranchRef: defaultName ? (keptDefault ? branch(keptDefault) : { name: defaultName, target: null }) : null,
+    refs: { nodes: kept.filter((b) => b.name !== defaultName).map(branch) },
+    authored: { nodes: raw.authored.nodes.filter(isPullRequest) },
+    reviewed: { nodes: raw.reviewed.nodes.filter(isPullRequest) },
+  };
 };

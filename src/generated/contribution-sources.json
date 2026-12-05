@@ -1,0 +1,999 @@
+{
+  "sources": [
+    {
+      "nameWithOwner": "AXISS-Groups/Studentkare",
+      "url": "https://github.com/AXISS-Groups/Studentkare",
+      "isPrivate": true,
+      "description": "Student Health Center AI",
+      "primaryLanguage": {
+        "name": "HTML"
+      },
+      "defaultBranchRef": {
+        "name": "main",
+        "target": {
+          "history": {
+            "nodes": [
+              {
+                "oid": "f78254568d9a06505d242108807519fd6e14977e",
+                "committedDate": "2026-10-01T18:02:11Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "64a14e9ee057f76c0b41e9851020a762c799705c",
+                "committedDate": "2026-10-01T17:33:23Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "3751ce59f2108a21ae6762b32ef490afe841dabb",
+                "committedDate": "2026-10-01T17:30:58Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "8635ac0706fcb6a3187922224fd4d8de3d438ed2",
+                "committedDate": "2026-09-26T17:52:15Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "a03b9ab365fde80726ca0f0b42d9cfad3fe75873",
+                "committedDate": "2026-09-26T16:42:46Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "c1008b97fac77cbf55ab758d47b3549d0ba3f7e6",
+                "committedDate": "2026-09-26T16:17:44Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "4df83bcea2fa1f244b545ac8294c64afd3665607",
+                "committedDate": "2026-09-26T15:34:32Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "bca9b5a4cf7eeb47128e0a048c3e2fc137637593",
+                "committedDate": "2026-09-26T14:42:29Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "2258dc792b63a6f64bb644377a597dfaa36b841e",
+                "committedDate": "2026-09-26T14:30:56Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "f284c7bfa015fde51d4c15d82707ee88f40d4fca",
+                "committedDate": "2026-09-26T14:14:46Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "b0f9d69497449bf2cbec545bd404eb7d5fb0c044",
+                "committedDate": "2026-09-26T14:07:55Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "dde2adfa5169a8dba3fa36f98a99d9d1e4482e03",
+                "committedDate": "2026-09-26T13:58:08Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "d3d2452c02c3f9df2eb94e4eb3570dfa13894071",
+                "committedDate": "2026-09-26T13:50:07Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "720e700548298802a2a1819e5c6c1183f66dd28c",
+                "committedDate": "2026-09-26T13:43:17Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "6de00350f23ee2381b128036b02593809fe46df8",
+                "committedDate": "2026-09-26T13:29:49Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "0ee612dab2c4c141bcbb4dd2a59521bd48087a75",
+                "committedDate": "2026-09-26T13:12:28Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "b86e96252761612df8654d6037e5c2fe2b4bf2fd",
+                "committedDate": "2026-09-26T12:54:49Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "24d9c6b2237ed5ab67030fb946feeb0c82f0b4e9",
+                "committedDate": "2026-09-26T12:48:00Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "1ef691e9696bd33fdf38699e7d16923e920b9a8c",
+                "committedDate": "2026-09-26T12:42:16Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "93694857026454a3b40907f3689d6e830af8b9e4",
+                "committedDate": "2026-09-26T12:19:22Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "12ad14ca3734aa2ff37e3c9a95aaaa3182e52771",
+                "committedDate": "2026-09-26T05:56:07Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "2643229c59ed1884cc51d168ab239a6b0d5af3c7",
+                "committedDate": "2026-09-26T05:48:46Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "c5f6bfa3611b405587c9dd62986b39711cf3206c",
+                "committedDate": "2026-09-25T19:33:53Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "c3938a43bb896b76c9939a5568a1b50d9411703c",
+                "committedDate": "2026-09-25T19:33:34Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "e113588fc792983159cce0d942a2224ac05c4057",
+                "committedDate": "2026-09-25T19:33:18Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "b0f2b32de0a670d3fdbb086a5e151686b548bfba",
+                "committedDate": "2026-09-25T19:32:15Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "5d7a554d946626d0d7ae52c7157097010a2c7507",
+                "committedDate": "2026-09-25T19:31:55Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "81716c40212b3d2b8d5c81cad4f09d8fa04cd22d",
+                "committedDate": "2026-09-25T19:30:52Z",
+                "messageHeadline": ""
+              },
+              {
+                "oid": "e2b336c069cd727cfde89603e4dc0cda9122d757",
+                "committedDate": "2026-09-25T19:27:49Z",
+                "messageHeadline": ""
+              }
+            ]
+          }
+        }
+      },
+      "refs": {
+        "nodes": []
+      },
+      "issues": {
+        "nodes": []
+      },
+      "authored": {
+        "nodes": [
+          {
+            "title": "Feature/CIR-30 test: achieve 100% Vitest coverage on healthExperience.ts",
+            "url": "https://github.com/AXISS-Groups/Studentkare/pull/118",
+            "state": "MERGED",
+            "createdAt": "2026-10-01T18:09:46Z"
+          },
+          {
+            "title": "Feature/ CIR-49 APM Monitoring and Observability",
+            "url": "https://github.com/AXISS-Groups/Studentkare/pull/107",
+            "state": "MERGED",
+            "createdAt": "2026-09-25T19:56:28Z"
+          }
+        ]
+      },
+      "reviewed": {
+        "nodes": []
+      }
+    },
+    {
+      "nameWithOwner": "karthikeyankoduri/Panjagutta-Police-Station-AI-Duty-Management-Application",
+      "url": "https://github.com/karthikeyankoduri/Panjagutta-Police-Station-AI-Duty-Management-Application",
+      "isPrivate": false,
+      "description": null,
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "defaultBranchRef": {
+        "name": "main",
+        "target": null
+      },
+      "refs": {
+        "nodes": [
+          {
+            "name": "audit-fixes",
+            "target": {
+              "history": {
+                "nodes": [
+                  {
+                    "oid": "44235cf8975664616deab7e3407d05536b4b94cd",
+                    "committedDate": "2026-12-04T09:44:26Z",
+                    "messageHeadline": "docs: correct README facts, record parity deviations, owner security …"
+                  },
+                  {
+                    "oid": "74734681f72a9e2908350e0afdc31c7c5b0f5bab",
+                    "committedDate": "2026-12-04T09:43:21Z",
+                    "messageHeadline": "chore: remove unused scripts, default assets and dead helper (Phase 5)"
+                  },
+                  {
+                    "oid": "6e0948349583a2ba691337e457210ce029be1f8d",
+                    "committedDate": "2026-12-04T09:37:26Z",
+                    "messageHeadline": "fix(web): no sideways scroll on phones; 48px menu, close and calendar…"
+                  },
+                  {
+                    "oid": "3d7ee33c974eb8dcbcabfd1f7eb0b09453c99a80",
+                    "committedDate": "2026-12-04T09:23:06Z",
+                    "messageHeadline": "feat(web): workflow guide as short role-based how-to steps"
+                  },
+                  {
+                    "oid": "65260c8caad39ceabe2dd7a7bd159bc3745a98d2",
+                    "committedDate": "2026-12-04T09:22:16Z",
+                    "messageHeadline": "feat(web): wipe demo data in a development-only panel; chat no longer…"
+                  },
+                  {
+                    "oid": "0760c4e3ec339c43c80ee6f4772fff08a96dadcb",
+                    "committedDate": "2026-12-04T09:21:20Z",
+                    "messageHeadline": "feat(web): staff see their duty list, not an empty station grid"
+                  },
+                  {
+                    "oid": "4686215f14ca35ea1950a21cda477fdc77dd427e",
+                    "committedDate": "2026-12-04T09:20:19Z",
+                    "messageHeadline": "feat(web): dashboard shows key figures first; filters on request"
+                  },
+                  {
+                    "oid": "6469b937e820429c95ee9f1ebd9b9f3f24af4034",
+                    "committedDate": "2026-12-04T09:19:00Z",
+                    "messageHeadline": "feat(web): redesigned sign-in page"
+                  },
+                  {
+                    "oid": "394675428010534fc4cb102fed18fb9a1ac31843",
+                    "committedDate": "2026-12-04T09:16:49Z",
+                    "messageHeadline": "feat(web): design foundation: type scale, text size, 48px controls, a…"
+                  },
+                  {
+                    "oid": "5e6bc3c8ade745efc8473c221733e4cb40e53d07",
+                    "committedDate": "2026-12-04T09:11:50Z",
+                    "messageHeadline": "docs(decisions): D6 left open (Android access test); record Phase 2 d…"
+                  },
+                  {
+                    "oid": "65d87a1e3e7372ad70f59795a0a537990b73958e",
+                    "committedDate": "2026-12-04T09:11:27Z",
+                    "messageHeadline": "fix(movements): authorizing records departure, so the movement is open"
+                  },
+                  {
+                    "oid": "cc0ac7c8fa6b6492d5879feeabcb2ec4497f962b",
+                    "committedDate": "2026-12-04T09:10:36Z",
+                    "messageHeadline": "fix(status): 'Not Rostered' on the server so Absent agrees across cli…"
+                  },
+                  {
+                    "oid": "7b0a0f6ae61bb179009f483c3130d354e90b3849",
+                    "committedDate": "2026-12-04T09:03:52Z",
+                    "messageHeadline": "fix(explain): report real rule-check results instead of fixed claims …"
+                  },
+                  {
+                    "oid": "e4e70ee1aed459aea5911872ea9f5c72ee3323af",
+                    "committedDate": "2026-12-04T09:02:28Z",
+                    "messageHeadline": "fix(duty-changes): validate approvals and record them as new roster v…"
+                  },
+                  {
+                    "oid": "cec1a25dfa8eae965fed3c507bc1801ca6773dbc",
+                    "committedDate": "2026-12-04T08:54:54Z",
+                    "messageHeadline": "fix(staff): remove duplicate unreachable PATCH /staff/{id} route (L4)"
+                  },
+                  {
+                    "oid": "a3d29da9cde6d1632c84ef6705ac27d7583a34a0",
+                    "committedDate": "2026-12-04T08:54:00Z",
+                    "messageHeadline": "docs: changelog for Phase 1 security fixes"
+                  },
+                  {
+                    "oid": "fb7b588ad2dada608b75d3cbd1f87ca9ed2af0f0",
+                    "committedDate": "2026-12-04T08:54:00Z",
+                    "messageHeadline": "fix(web): one-time passwords, role limits and safe demo default"
+                  },
+                  {
+                    "oid": "84e0923bfb69b623f73c16956897855728346756",
+                    "committedDate": "2026-12-04T08:54:00Z",
+                    "messageHeadline": "fix(security): close audit findings S1-S12 on the server"
+                  },
+                  {
+                    "oid": "2f56795d54a209f36ca05fb3c8bf78f0beecd0a7",
+                    "committedDate": "2026-12-04T08:34:49Z",
+                    "messageHeadline": "docs: add decision log and changelog"
+                  },
+                  {
+                    "oid": "d3cc82dec06a481ea535d805abd9ac32e4c57bcd",
+                    "committedDate": "2026-11-29T14:54:57Z",
+                    "messageHeadline": "fix(backend): seed superadmin demo user; make 0005 migration idempotent"
+                  },
+                  {
+                    "oid": "afbad69e420a1faa7324c4b2f4584c45a0ffeb92",
+                    "committedDate": "2026-11-29T14:54:57Z",
+                    "messageHeadline": "feat(web): plainer station UI and workflow fixes"
+                  },
+                  {
+                    "oid": "38eb9e7878afb387aa0e19e0fd4a025f108a8420",
+                    "committedDate": "2026-11-29T14:54:57Z",
+                    "messageHeadline": "chore(web): upgrade Next.js to 16.4.6 for security advisories"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "issues": {
+        "nodes": []
+      },
+      "authored": {
+        "nodes": []
+      },
+      "reviewed": {
+        "nodes": []
+      }
+    },
+    {
+      "nameWithOwner": "ramakrishnamadha/Ganesh-Bandobust",
+      "url": "https://github.com/ramakrishnamadha/Ganesh-Bandobust",
+      "isPrivate": false,
+      "description": "Ganesh Festival Bandobust Management System - Web and Mobile Applications",
+      "primaryLanguage": {
+        "name": "Dart"
+      },
+      "defaultBranchRef": {
+        "name": "main",
+        "target": null
+      },
+      "refs": {
+        "nodes": [
+          {
+            "name": "fixes",
+            "target": {
+              "history": {
+                "nodes": [
+                  {
+                    "oid": "3fa5bf6adde3219661ded69a44aa257a91cc7a9d",
+                    "committedDate": "2026-09-21T13:20:53Z",
+                    "messageHeadline": "feat: search utility in 5 Stage Inspection"
+                  },
+                  {
+                    "oid": "b078a272e28a26cf0c616e342d297fe10030cb24",
+                    "committedDate": "2026-09-18T13:39:49Z",
+                    "messageHeadline": "Docs: setup.md"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "issues": {
+        "nodes": []
+      },
+      "authored": {
+        "nodes": []
+      },
+      "reviewed": {
+        "nodes": []
+      }
+    },
+    {
+      "nameWithOwner": "pj03081987-commits/Unified_Inventory_Manager",
+      "url": "https://github.com/pj03081987-commits/Unified_Inventory_Manager",
+      "isPrivate": true,
+      "description": null,
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "defaultBranchRef": {
+        "name": "main",
+        "target": null
+      },
+      "refs": {
+        "nodes": []
+      },
+      "issues": {
+        "nodes": []
+      },
+      "authored": {
+        "nodes": []
+      },
+      "reviewed": {
+        "nodes": []
+      }
+    },
+    {
+      "nameWithOwner": "cloudcommunityclub/MoM",
+      "url": "https://github.com/cloudcommunityclub/MoM",
+      "isPrivate": false,
+      "description": "Minutes of Meetings (MoM) - C3",
+      "primaryLanguage": null,
+      "defaultBranchRef": {
+        "name": "main",
+        "target": {
+          "history": {
+            "nodes": [
+              {
+                "oid": "def83d055a86572b490433130e20e34d28426000",
+                "committedDate": "2026-03-31T18:44:50Z",
+                "messageHeadline": "Add 2026-03-31 (PostEventAnalysis).md"
+              },
+              {
+                "oid": "dcd615ab1a75448aa489a5878d4d3f2479f9ceee",
+                "committedDate": "2026-03-28T17:43:24Z",
+                "messageHeadline": "Add 2026-03-28"
+              }
+            ]
+          }
+        }
+      },
+      "refs": {
+        "nodes": []
+      },
+      "issues": {
+        "nodes": []
+      },
+      "authored": {
+        "nodes": [
+          {
+            "title": "Add 2026-03-28.md",
+            "url": "https://github.com/cloudcommunityclub/MoM/pull/2",
+            "state": "OPEN",
+            "createdAt": "2026-03-28T17:29:12Z"
+          },
+          {
+            "title": "Add 2026-03-28.md",
+            "url": "https://github.com/cloudcommunityclub/MoM/pull/1",
+            "state": "OPEN",
+            "createdAt": "2026-03-28T16:44:21Z"
+          }
+        ]
+      },
+      "reviewed": {
+        "nodes": []
+      }
+    },
+    {
+      "nameWithOwner": "cloudcommunityclub/Recruitment-2026",
+      "url": "https://github.com/cloudcommunityclub/Recruitment-2026",
+      "isPrivate": false,
+      "description": "This repository is maintained for the board recruitment of cloudcommunityclub for the AY - 2026",
+      "primaryLanguage": null,
+      "defaultBranchRef": {
+        "name": "main",
+        "target": null
+      },
+      "refs": {
+        "nodes": []
+      },
+      "issues": {
+        "nodes": []
+      },
+      "authored": {
+        "nodes": [
+          {
+            "title": "AutoLabel-Overdue-Issues",
+            "url": "https://github.com/cloudcommunityclub/Recruitment-2026/pull/28",
+            "state": "OPEN",
+            "createdAt": "2026-03-14T18:03:25Z"
+          }
+        ]
+      },
+      "reviewed": {
+        "nodes": []
+      }
+    },
+    {
+      "nameWithOwner": "RAVBLACK/Studentkare",
+      "url": "https://github.com/RAVBLACK/Studentkare",
+      "isPrivate": false,
+      "description": "Student Health Center AI",
+      "primaryLanguage": {
+        "name": "HTML"
+      },
+      "defaultBranchRef": {
+        "name": "main",
+        "target": {
+          "history": {
+            "nodes": [
+              {
+                "oid": "f78254568d9a06505d242108807519fd6e14977e",
+                "committedDate": "2026-10-01T18:02:11Z",
+                "messageHeadline": "test: fix pre-existing landing view test failures"
+              },
+              {
+                "oid": "64a14e9ee057f76c0b41e9851020a762c799705c",
+                "committedDate": "2026-10-01T17:33:23Z",
+                "messageHeadline": "test: merge healthExperience test coverage from both branches"
+              },
+              {
+                "oid": "3751ce59f2108a21ae6762b32ef490afe841dabb",
+                "committedDate": "2026-10-01T17:30:58Z",
+                "messageHeadline": "test: achieve 100% coverage on healthExperience.ts"
+              },
+              {
+                "oid": "8635ac0706fcb6a3187922224fd4d8de3d438ed2",
+                "committedDate": "2026-09-26T17:52:15Z",
+                "messageHeadline": "fix: gitleaks"
+              },
+              {
+                "oid": "a03b9ab365fde80726ca0f0b42d9cfad3fe75873",
+                "committedDate": "2026-09-26T16:42:46Z",
+                "messageHeadline": "fix(ci): resolve knip and gitleaks false positives for TypeScript types"
+              },
+              {
+                "oid": "c1008b97fac77cbf55ab758d47b3549d0ba3f7e6",
+                "committedDate": "2026-09-26T16:17:44Z",
+                "messageHeadline": "fix: workflow errors"
+              },
+              {
+                "oid": "4df83bcea2fa1f244b545ac8294c64afd3665607",
+                "committedDate": "2026-09-26T15:34:32Z",
+                "messageHeadline": "fix(ci): fix knip and gitleaks false positives for TypeScript types"
+              },
+              {
+                "oid": "bca9b5a4cf7eeb47128e0a048c3e2fc137637593",
+                "committedDate": "2026-09-26T14:42:29Z",
+                "messageHeadline": "fix(security): disable problematic gitleaks default rules for TypeScr…"
+              },
+              {
+                "oid": "2258dc792b63a6f64bb644377a597dfaa36b841e",
+                "committedDate": "2026-09-26T14:30:56Z",
+                "messageHeadline": "fix(security): fix gitleaks TOML structure with single allowlist table"
+              },
+              {
+                "oid": "f284c7bfa015fde51d4c15d82707ee88f40d4fca",
+                "committedDate": "2026-09-26T14:14:46Z",
+                "messageHeadline": "fix(security): fix gitleaks config with proper array of tables"
+              },
+              {
+                "oid": "b0f9d69497449bf2cbec545bd404eb7d5fb0c044",
+                "committedDate": "2026-09-26T14:07:55Z",
+                "messageHeadline": "fix(security): add TypeScript type names as regex patterns in gitleak…"
+              },
+              {
+                "oid": "dde2adfa5169a8dba3fa36f98a99d9d1e4482e03",
+                "committedDate": "2026-09-26T13:58:08Z",
+                "messageHeadline": "fix(security): add stopwords for TypeScript type definitions in gitle…"
+              },
+              {
+                "oid": "d3d2452c02c3f9df2eb94e4eb3570dfa13894071",
+                "committedDate": "2026-09-26T13:50:07Z",
+                "messageHeadline": "fix(security): fix gitleaks TOML syntax error"
+              },
+              {
+                "oid": "720e700548298802a2a1819e5c6c1183f66dd28c",
+                "committedDate": "2026-09-26T13:43:17Z",
+                "messageHeadline": "fix(security): restructure gitleaks allowlist for TypeScript type def…"
+              },
+              {
+                "oid": "6de00350f23ee2381b128036b02593809fe46df8",
+                "committedDate": "2026-09-26T13:29:49Z",
+                "messageHeadline": "fix(security): simplify gitleaks regexes to simple type name matches"
+              },
+              {
+                "oid": "0ee612dab2c4c141bcbb4dd2a59521bd48087a75",
+                "committedDate": "2026-09-26T13:12:28Z",
+                "messageHeadline": "fix(security): update gitleaks regexes to match exact TypeScript type…"
+              },
+              {
+                "oid": "b86e96252761612df8654d6037e5c2fe2b4bf2fd",
+                "committedDate": "2026-09-26T12:54:49Z",
+                "messageHeadline": "fix(security): add specific type declaration patterns to gitleaks reg…"
+              },
+              {
+                "oid": "24d9c6b2237ed5ab67030fb946feeb0c82f0b4e9",
+                "committedDate": "2026-09-26T12:48:00Z",
+                "messageHeadline": "fix(security): add type definitions to gitleaks regex allowlist"
+              },
+              {
+                "oid": "1ef691e9696bd33fdf38699e7d16923e920b9a8c",
+                "committedDate": "2026-09-26T12:42:16Z",
+                "messageHeadline": "fix(security): allowlist src/types/index.ts in gitleaks config"
+              },
+              {
+                "oid": "93694857026454a3b40907f3689d6e830af8b9e4",
+                "committedDate": "2026-09-26T12:19:22Z",
+                "messageHeadline": "test: add 100% coverage for healthExperience module"
+              },
+              {
+                "oid": "12ad14ca3734aa2ff37e3c9a95aaaa3182e52771",
+                "committedDate": "2026-09-26T05:56:07Z",
+                "messageHeadline": "fix(lint): auto-remove 193 unused imports across 60+ files"
+              },
+              {
+                "oid": "2643229c59ed1884cc51d168ab239a6b0d5af3c7",
+                "committedDate": "2026-09-26T05:48:46Z",
+                "messageHeadline": "fix(lint): remove unused variables and imports across 17 files"
+              },
+              {
+                "oid": "c5f6bfa3611b405587c9dd62986b39711cf3206c",
+                "committedDate": "2026-09-25T19:33:53Z",
+                "messageHeadline": "docs: add observability runbooks and deployment guide"
+              },
+              {
+                "oid": "c3938a43bb896b76c9939a5568a1b50d9411703c",
+                "committedDate": "2026-09-25T19:33:34Z",
+                "messageHeadline": "feat(infra): update Docker Compose production config and Dockerfile"
+              },
+              {
+                "oid": "e113588fc792983159cce0d942a2224ac05c4057",
+                "committedDate": "2026-09-25T19:33:18Z",
+                "messageHeadline": "feat(infra): add Kubernetes/Helm deployment manifests"
+              },
+              {
+                "oid": "b0f2b32de0a670d3fdbb086a5e151686b548bfba",
+                "committedDate": "2026-09-25T19:32:15Z",
+                "messageHeadline": "feat(infra): add Tempo distributed tracing and Blackbox Exporter for …"
+              },
+              {
+                "oid": "5d7a554d946626d0d7ae52c7157097010a2c7507",
+                "committedDate": "2026-09-25T19:31:55Z",
+                "messageHeadline": "feat(monitoring): add Sentry SaaS integration (backend + frontend) wi…"
+              },
+              {
+                "oid": "81716c40212b3d2b8d5c81cad4f09d8fa04cd22d",
+                "committedDate": "2026-09-25T19:30:52Z",
+                "messageHeadline": "feat(monitoring): add Grafana dashboards and provisioning"
+              },
+              {
+                "oid": "e2b336c069cd727cfde89603e4dc0cda9122d757",
+                "committedDate": "2026-09-25T19:27:49Z",
+                "messageHeadline": "feat(monitoring): add OpenTelemetry + Prometheus metrics endpoint"
+              }
+            ]
+          }
+        }
+      },
+      "refs": {
+        "nodes": []
+      },
+      "issues": {
+        "nodes": []
+      },
+      "authored": {
+        "nodes": []
+      },
+      "reviewed": {
+        "nodes": []
+      }
+    },
+    {
+      "nameWithOwner": "VForge-Tech/Scout.io",
+      "url": "https://github.com/VForge-Tech/Scout.io",
+      "isPrivate": false,
+      "description": "An AI Knowledge Infrastructure Platform for Organizations",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "defaultBranchRef": {
+        "name": "main",
+        "target": {
+          "history": {
+            "nodes": [
+              {
+                "oid": "a073fc91d1931da1bdb6bb3b1dffb262cf49ac72",
+                "committedDate": "2026-09-05T17:09:09Z",
+                "messageHeadline": "fix: responses"
+              },
+              {
+                "oid": "621bfa6d8d4f7a8e9cf883a40648c235470a92e7",
+                "committedDate": "2026-08-28T09:16:18Z",
+                "messageHeadline": "chore: trigger Render deploy"
+              },
+              {
+                "oid": "aa235f5d091dda0d085e31bee135aeb0c480e39c",
+                "committedDate": "2026-08-28T08:50:51Z",
+                "messageHeadline": "feat: add public seed endpoint for initial setup"
+              },
+              {
+                "oid": "ceb1d1d7e22ade1a8c358d1078287f5443482e8c",
+                "committedDate": "2026-08-28T08:19:34Z",
+                "messageHeadline": "feat: attractive UI design + SPA routing fix"
+              },
+              {
+                "oid": "401914a5105f5213797424002d8d1aaf1de902d0",
+                "committedDate": "2026-08-28T07:44:26Z",
+                "messageHeadline": "fix: SPA routing for GitHub Pages with basePath"
+              },
+              {
+                "oid": "b1abc5ce9da376fbf9b079847e1bb32ebd3b83b0",
+                "committedDate": "2026-08-22T15:30:56Z",
+                "messageHeadline": "fix: correct scripts import path (scripts not app.scripts)"
+              },
+              {
+                "oid": "16ad24b1ba6590888b4ef471bb709efba14bcb7c",
+                "committedDate": "2026-08-22T13:59:58Z",
+                "messageHeadline": "fix: add scripts/__init__.py for module import"
+              },
+              {
+                "oid": "613c35d5b3b062bb5a458f55edc1350a3711155d",
+                "committedDate": "2026-08-22T13:51:30Z",
+                "messageHeadline": "fix: tsconfig exclude .next + successful static export"
+              },
+              {
+                "oid": "c978637400bcdc93616d524fbac4af50f8df855b",
+                "committedDate": "2026-08-22T13:43:04Z",
+                "messageHeadline": "fix: GitHub Pages SPA routing + seed endpoint + 404 redirect"
+              },
+              {
+                "oid": "7f92dcf97df50e49962e2d0dd0c684753ba9ee41",
+                "committedDate": "2026-08-22T13:02:40Z",
+                "messageHeadline": "fix: all Dockerfiles + build.yml for repo-root context"
+              },
+              {
+                "oid": "7ad672578c3768ec8a002cab87bc55c9dab7eb5c",
+                "committedDate": "2026-08-22T12:57:38Z",
+                "messageHeadline": "fix: backend Dockerfile copy paths for repo root build context"
+              },
+              {
+                "oid": "db37e393e59c8da007d04119d1123bbe4209e9f3",
+                "committedDate": "2026-08-22T12:49:10Z",
+                "messageHeadline": "fix: frontend Dockerfile for static export (nginx)"
+              },
+              {
+                "oid": "e94043533482234d045b043e6effc2e7981ca2f1",
+                "committedDate": "2026-08-22T12:43:56Z",
+                "messageHeadline": "fix: Render docker startCommand + GH Actions per-dir npm cache"
+              },
+              {
+                "oid": "13b60e177edca1cf29b70e1c003999da6d522553",
+                "committedDate": "2026-08-22T09:17:37Z",
+                "messageHeadline": "feat: GitHub Pages static export + Render backend + widget deploy"
+              },
+              {
+                "oid": "e3268af45587c77797ba6328cce7d5e8c6f4d53a",
+                "committedDate": "2026-08-22T07:39:11Z",
+                "messageHeadline": "chore: add local-tunnel deployment configs"
+              },
+              {
+                "oid": "b9276fcfc27071f2cb743951147ed2c43e20f6b0",
+                "committedDate": "2026-08-18T19:15:19Z",
+                "messageHeadline": "fix: api calls and feat: setup script"
+              },
+              {
+                "oid": "0fcd6ca6a39bbd2033fbdc4ea3ff4527d6029987",
+                "committedDate": "2026-08-18T18:41:17Z",
+                "messageHeadline": "add: widget and dashboard stream"
+              },
+              {
+                "oid": "5b2e5c52c46b4e4c526bef96bfd8d9ebb81dda70",
+                "committedDate": "2026-08-18T17:44:24Z",
+                "messageHeadline": "fix: api calls and feat: setup script"
+              },
+              {
+                "oid": "c5d8e14a7adbe3a78528e2bc35163e7452a72b6e",
+                "committedDate": "2026-08-16T18:15:30Z",
+                "messageHeadline": "docs: updated and organised all documentations"
+              },
+              {
+                "oid": "1b602edc2fbfab23a16ddc215c365736960e3dde",
+                "committedDate": "2026-08-16T16:52:15Z",
+                "messageHeadline": "feat: beta onboarding"
+              },
+              {
+                "oid": "ab27f57bc4c9c4b7f790e3bad322c3ef134fe4a3",
+                "committedDate": "2026-08-16T15:31:20Z",
+                "messageHeadline": "config: TOTP MFA"
+              },
+              {
+                "oid": "c7dab5868942fab55be50c74bfd17df595417033",
+                "committedDate": "2026-08-16T14:50:14Z",
+                "messageHeadline": "docs: Policies and ToS"
+              },
+              {
+                "oid": "24a410b4871c5e67b6c1e502e7aabc7b37f19965",
+                "committedDate": "2026-08-16T14:16:52Z",
+                "messageHeadline": "perf: Org offboarding data purge"
+              },
+              {
+                "oid": "efed10642474a5c6146a678b85bb0569313342ff",
+                "committedDate": "2026-08-16T12:49:08Z",
+                "messageHeadline": "backup and restrore automation"
+              },
+              {
+                "oid": "5bb18c234adadb2d2c6a4c71e2a55e6979e6f6cd",
+                "committedDate": "2026-08-16T10:14:23Z",
+                "messageHeadline": "config: rerank microservices"
+              },
+              {
+                "oid": "e74668c0c0b5305354a77da07650cfb8f52e7818",
+                "committedDate": "2026-08-15T19:01:30Z",
+                "messageHeadline": "test: load suite"
+              },
+              {
+                "oid": "2b3ae1dc97895f2cba33c55b7869dbf0eef9d6a6",
+                "committedDate": "2026-08-15T15:01:12Z",
+                "messageHeadline": "feat: Observability - Prometheus + Grafana + Loki + Alertmanager stack"
+              },
+              {
+                "oid": "780c2ccf8e49f82f09bbcdf256dea977e76fe23b",
+                "committedDate": "2026-08-15T13:08:06Z",
+                "messageHeadline": "confg: staging env"
+              },
+              {
+                "oid": "d8efc57ad67649a522f5078c5d14caffdffc0932",
+                "committedDate": "2026-08-15T12:21:56Z",
+                "messageHeadline": "confg: Git actions pipeline"
+              },
+              {
+                "oid": "924cba489621657a3f1f801e5fc21f18316fd1a9",
+                "committedDate": "2026-08-15T11:52:58Z",
+                "messageHeadline": "feat: Billing UI"
+              },
+              {
+                "oid": "5e1338a5de05ae5783f1b1f18fc99f91eb70f7d8",
+                "committedDate": "2026-08-15T11:28:51Z",
+                "messageHeadline": "feat: LLM-usage metrics"
+              },
+              {
+                "oid": "1ba701f02b278317ba29297b5bdfc3ea818a9e4e",
+                "committedDate": "2026-08-15T06:21:24Z",
+                "messageHeadline": "feat: subscription backend"
+              },
+              {
+                "oid": "f27a9caada619bf9f9b56b2e7ab681f3cdf0526b",
+                "committedDate": "2026-08-15T05:52:42Z",
+                "messageHeadline": "feat(ui): Org-scoped analytics view"
+              },
+              {
+                "oid": "bad640643e9feeb07b101f73f1941fdfdd2d58e8",
+                "committedDate": "2026-08-14T20:00:35Z",
+                "messageHeadline": "feat(ui): Knowledge source upload & management UI"
+              },
+              {
+                "oid": "132a5fe7b576ae706dfa73cae9a83ff48d434c21",
+                "committedDate": "2026-08-14T19:44:30Z",
+                "messageHeadline": "feat(ui): Chatbot builder UI"
+              },
+              {
+                "oid": "6b9073b79e3149a5e0b1f369508d8eb5cd26b753",
+                "committedDate": "2026-08-14T19:18:34Z",
+                "messageHeadline": "feat(ui): add organization dashboard shell"
+              },
+              {
+                "oid": "406adcceb88a306450f924f645c7736ad065e51a",
+                "committedDate": "2026-08-14T19:01:34Z",
+                "messageHeadline": "feat: Prompt-injection & cross-tenant leakage test suite"
+              },
+              {
+                "oid": "8ed316bcc47dbdaec45a5b61eee439ab99b7a064",
+                "committedDate": "2026-08-14T17:57:00Z",
+                "messageHeadline": "config: Vault secrets integrations"
+              },
+              {
+                "oid": "33ff6444f9371c227b012150e546e40ebe212f8d",
+                "committedDate": "2026-08-14T16:34:11Z",
+                "messageHeadline": "rm md doc"
+              },
+              {
+                "oid": "8a0fc85e35d55ea38e278a8f8849f71a2e4e57af",
+                "committedDate": "2026-08-14T16:31:37Z",
+                "messageHeadline": "Database-Level Row-Level Security (RLS)"
+              },
+              {
+                "oid": "b7e63323a2bea58d1e91f998b62f3a5293af050c",
+                "committedDate": "2026-08-08T14:48:59Z",
+                "messageHeadline": "fix: .map issues"
+              },
+              {
+                "oid": "92c1118aeb96a7d06e6d91ca81035b0f897c5096",
+                "committedDate": "2026-08-08T12:48:47Z",
+                "messageHeadline": "add: widgets, fix: RAG pipelines"
+              },
+              {
+                "oid": "07d28629758ff91cac84f5e8481284cecab35751",
+                "committedDate": "2026-07-26T10:58:06Z",
+                "messageHeadline": "add doc"
+              },
+              {
+                "oid": "97ba3d6a7607490d6c13d5310407f632c72dcbe5",
+                "committedDate": "2026-07-26T10:49:31Z",
+                "messageHeadline": "add: addl extensions"
+              },
+              {
+                "oid": "bda57ff1622263f9b6e820d4b2bc06bb65539d36",
+                "committedDate": "2026-07-26T10:49:02Z",
+                "messageHeadline": "add: addl extensions"
+              },
+              {
+                "oid": "60504e85add8a9b919760590f4125ad9f2fcf701",
+                "committedDate": "2026-07-26T10:36:25Z",
+                "messageHeadline": "prod enhancements"
+              },
+              {
+                "oid": "5c295aa1720c872c282c890a49668e88d697f04c",
+                "committedDate": "2026-07-26T10:19:35Z",
+                "messageHeadline": "staged all untracked files"
+              },
+              {
+                "oid": "026f9c0aec48b157d05eee5a6b0ec01c71dd5fe9",
+                "committedDate": "2026-07-26T10:17:04Z",
+                "messageHeadline": "add: core platformand intelligence layer"
+              },
+              {
+                "oid": "03d553b71cb0a64630cf305fccd4f79197e8ca7f",
+                "committedDate": "2026-07-26T09:00:56Z",
+                "messageHeadline": "Initial repo setup"
+              },
+              {
+                "oid": "71ffa202f11d77a25bebf42355f60bb0f0039228",
+                "committedDate": "2026-07-26T08:20:07Z",
+                "messageHeadline": "feat: setup clean architecture structure"
+              },
+              {
+                "oid": "23ff2fffd1e1a506ee713cdbdd01f2149b83493a",
+                "committedDate": "2026-07-26T08:16:13Z",
+                "messageHeadline": "refactor: wipe old layout"
+              },
+              {
+                "oid": "6c5990e8581a6bacea51781c70068edd855682e0",
+                "committedDate": "2026-07-21T06:48:18Z",
+                "messageHeadline": "fix(auth): chain exceptions in auth endpoints to satisfy B904"
+              },
+              {
+                "oid": "dd8aa6822089404b8fd69d9d3ceaf342c174ce5c",
+                "committedDate": "2026-07-21T06:43:52Z",
+                "messageHeadline": "fix: resolve ESLint warning"
+              },
+              {
+                "oid": "89091de8880498c5d0d8374659516b3f7c7c7640",
+                "committedDate": "2026-07-21T06:11:03Z",
+                "messageHeadline": "Auth"
+              },
+              {
+                "oid": "5acb0a43a4d481567e1112350ebe3be66849fc3e",
+                "committedDate": "2026-07-21T06:07:37Z",
+                "messageHeadline": "fix: resolve ESLint warning"
+              },
+              {
+                "oid": "bb16f41b614af4996d73b4b8bf00ba198f8ac393",
+                "committedDate": "2026-07-21T05:56:10Z",
+                "messageHeadline": "Fixes"
+              },
+              {
+                "oid": "16cafb77ba1a149092e3ad10c40b49ca3c29c6b1",
+                "committedDate": "2026-07-21T05:48:44Z",
+                "messageHeadline": "fix lint errors"
+              },
+              {
+                "oid": "2c35efa0a4fe73a10874de6ceb267fffdcca9f71",
+                "committedDate": "2026-07-21T04:38:56Z",
+                "messageHeadline": "fix lints"
+              },
+              {
+                "oid": "649848c36c91caa92d47cf11149ee4ec044540a0",
+                "committedDate": "2026-07-21T04:17:01Z",
+                "messageHeadline": "Fix : Linting errors"
+              },
+              {
+                "oid": "812be7b3ccbafc808184d8801830075ce5c72182",
+                "committedDate": "2026-07-20T18:15:43Z",
+                "messageHeadline": "Init Sec"
+              },
+              {
+                "oid": "2ad151c7fdc13af68af659c77b007e7d611b3903",
+                "committedDate": "2026-07-20T17:54:19Z",
+                "messageHeadline": "Init repo"
+              }
+            ]
+          }
+        }
+      },
+      "refs": {
+        "nodes": []
+      },
+      "issues": {
+        "nodes": []
+      },
+      "authored": {
+        "nodes": []
+      },
+      "reviewed": {
+        "nodes": []
+      }
+    }
+  ],
+  "last_synced": "2026-12-05T14:39:11.263Z"
+}

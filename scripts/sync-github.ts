@@ -5,34 +5,38 @@
  *   repositories.json           owned, non-fork repositories
  *   project-details.json        sanitized README HTML per repository
  *   contributions.json          contribution calendar (GraphQL, needs a token)
- *   commit-rhythm.json          commits per month, last 12 months (GraphQL, needs a token)
- *   external-contributions.json PRs and issues in repositories the user does not own
+ *   external-contributions.json per-repository commits, PRs, reviews and issues in repositories
+ *                               the user does not own (GraphQL, needs a token)
  *   languages.json              language share across owned repositories
  *
  * Each section fails on its own and leaves the previous file in place.
  * `--soft` (used by `npm run build`) skips the sync unless GITHUB_TOKEN is set or it runs in CI,
  * so local builds stay offline.
  */
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { projects } from '../src/data/projects';
+import { site } from '../src/data/profile';
 import { matchRepo } from '../src/lib/repoMatch';
 import { GitHubClient } from './github/client';
 import { renderReadme } from './github/readme';
 import {
   toCalendar,
-  toExternalContributions,
   toLanguageShare,
-  toMonthlyCommits,
+  toRepoContributions,
+  toCachedSource,
   toRepositories,
   type RawCalendar,
   type RawRepo,
-  type RawSearchItem,
+  type RawRepoActivity,
 } from './github/transform';
 
 const LOGIN = 'VinayKumarVangala';
 const GENERATED = join(process.cwd(), 'src', 'generated');
 const AVATAR_PATH = join(process.cwd(), 'public', 'media', 'github-avatar.png');
+const CONTRIBUTIONS_FILE = 'external-contributions.json';
+/** Raw per-repository activity, read only by this script so a repository the token cannot reach keeps its data. */
+const SOURCES_FILE = 'contribution-sources.json';
 
 const soft = process.argv.includes('--soft');
 const token = process.env.GITHUB_TOKEN;
@@ -42,6 +46,15 @@ const log = (message: string) => process.stdout.write(`${message}\n`);
 const write = (file: string, data: unknown) => {
   writeFileSync(join(GENERATED, file), `${JSON.stringify(data, null, 2)}\n`);
   log(`  wrote src/generated/${file}`);
+};
+
+const readPrevious = <T>(file: string): T | null => {
+  const path = join(GENERATED, file);
+  try {
+    return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf-8')) as T) : null;
+  } catch {
+    return null;
+  }
 };
 
 interface RawUser {
@@ -56,23 +69,87 @@ interface RawUser {
 
 const CALENDAR_QUERY = `query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
+    id
     contributionsCollection(from: $from, to: $to) {
       contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } }
-      commitContributionsByRepository(maxRepositories: 100) {
-        contributions(first: 100) { nodes { occurredAt commitCount } }
-      }
     }
   }
 }`;
 
 interface CalendarResponse {
-  user: {
-    contributionsCollection: {
-      contributionCalendar: RawCalendar;
-      commitContributionsByRepository: Array<{ contributions: { nodes: Array<{ occurredAt: string; commitCount: number }> } }>;
-    };
-  } | null;
+  user: { id: string; contributionsCollection: { contributionCalendar: RawCalendar } } | null;
 }
+
+/** Everything the user did in one repository: commits on every branch, PRs opened or reviewed, issues. */
+const REPO_ACTIVITY_QUERY = `query($owner: String!, $name: String!, $userId: ID!, $login: String!, $authoredQuery: String!, $reviewedQuery: String!) {
+  repository(owner: $owner, name: $name) {
+    nameWithOwner url isPrivate description
+    primaryLanguage { name }
+    defaultBranchRef { ...branchCommits }
+    refs(refPrefix: "refs/heads/", first: 50, orderBy: { field: TAG_COMMIT_DATE, direction: DESC }) { nodes { ...branchCommits } }
+    issues(first: 50, filterBy: { createdBy: $login }) { nodes { title url state createdAt } }
+  }
+  authored: search(query: $authoredQuery, type: ISSUE, first: 50) {
+    nodes { ... on PullRequest { title url state createdAt } }
+  }
+  reviewed: search(query: $reviewedQuery, type: ISSUE, first: 50) {
+    nodes { ... on PullRequest { title url state createdAt reviews(first: 10, author: $login) { nodes { submittedAt } } } }
+  }
+}
+fragment branchCommits on Ref {
+  name
+  target { ... on Commit { history(first: 100, author: { id: $userId }) { nodes { oid committedDate messageHeadline } } } }
+}`;
+
+type RepoActivityResponse = {
+  repository: Omit<RawRepoActivity, 'authored' | 'reviewed'> | null;
+  authored: RawRepoActivity['authored'];
+  reviewed: RawRepoActivity['reviewed'];
+};
+
+const REPO_PATTERN = /^[\w.-]+\/[\w.-]+$/;
+const isOthers = (repo: string) => repo.split('/')[0].toLowerCase() !== LOGIN.toLowerCase();
+
+/** Repositories found by search, plus the ones listed in /admin: commits on feature branches are not searchable. */
+const discoverContributionRepos = async (client: GitHubClient): Promise<string[]> => {
+  const query = (q: string) => encodeURIComponent(`${q} -user:${LOGIN}`);
+  const issues = await client.get<{ items: Array<{ repository_url: string }> }>(`/search/issues?q=${query(`involves:${LOGIN}`)}&per_page=100`);
+  const commits = await client.get<{ items: Array<{ repository: { full_name: string } }> }>(`/search/commits?q=${query(`author:${LOGIN}`)}&per_page=100`);
+  const found = [
+    ...(site.contributionRepos ?? []),
+    ...(issues?.items ?? []).map((i) => i.repository_url.replace(/^https:\/\/api\.github\.com\/repos\//, '')),
+    ...(commits?.items ?? []).map((c) => c.repository.full_name),
+  ];
+  const unique = new Map<string, string>();
+  for (const repo of found) if (REPO_PATTERN.test(repo) && isOthers(repo)) unique.set(repo.toLowerCase(), repo);
+  return Array.from(unique.values());
+};
+
+/**
+ * A repository the token cannot read (a private one, from CI) is rebuilt from its cached activity
+ * in contribution-sources.json, so private work stays listed between local syncs.
+ */
+const syncContributions = async (client: GitHubClient, userId: string, syncedAt: string) => {
+  const cached = readPrevious<{ sources?: RawRepoActivity[] }>(SOURCES_FILE)?.sources ?? [];
+  const sources: RawRepoActivity[] = [];
+  for (const repo of await discoverContributionRepos(client)) {
+    const [owner, name] = repo.split('/');
+    const data = await client.graphql<RepoActivityResponse>(REPO_ACTIVITY_QUERY, {
+      owner,
+      name,
+      userId,
+      login: LOGIN,
+      authoredQuery: `repo:${repo} is:pr author:${LOGIN}`,
+      reviewedQuery: `repo:${repo} is:pr reviewed-by:${LOGIN} -author:${LOGIN}`,
+    });
+    const source = data?.repository
+      ? toCachedSource({ ...data.repository, authored: data.authored, reviewed: data.reviewed })
+      : cached.find((c) => c.nameWithOwner.toLowerCase() === repo.toLowerCase());
+    if (source) sources.push(source);
+  }
+  write(SOURCES_FILE, { sources, last_synced: syncedAt });
+  write(CONTRIBUTIONS_FILE, { repos: toRepoContributions(sources, LOGIN), last_synced: syncedAt, status: 'synced' });
+};
 
 const main = async () => {
   if (soft && !token && !process.env.CI) {
@@ -83,7 +160,7 @@ const main = async () => {
   const client = new GitHubClient(token);
   const now = new Date();
   const syncedAt = now.toISOString();
-  log(`sync-github: ${LOGIN}${token ? '' : ' (no token: calendar and commit rhythm skipped)'}`);
+  log(`sync-github: ${LOGIN}${token ? '' : ' (no token: calendar and contributions skipped)'}`);
 
   const user = await client.get<RawUser>(`/users/${LOGIN}`);
   if (user) {
@@ -129,26 +206,13 @@ const main = async () => {
     if (languagesComplete) write('languages.json', { languages: toLanguageShare(languages), last_synced: syncedAt, status: 'synced' });
   }
 
-  const search = async (type: 'pr' | 'issue') =>
-    client.get<{ items: RawSearchItem[] }>(`/search/issues?q=${encodeURIComponent(`author:${LOGIN} -user:${LOGIN} type:${type}`)}&per_page=100&sort=created`);
-  const [prs, issues] = [await search('pr'), await search('issue')];
-  if (prs && issues) {
-    write('external-contributions.json', {
-      items: toExternalContributions([...prs.items, ...issues.items], LOGIN),
-      last_synced: syncedAt,
-      status: 'synced',
-    });
-  }
-
   if (client.canUseGraphQL) {
     const from = new Date(now);
     from.setUTCFullYear(from.getUTCFullYear() - 1);
     const data = await client.graphql<CalendarResponse>(CALENDAR_QUERY, { login: LOGIN, from: from.toISOString(), to: syncedAt });
-    const collection = data?.user?.contributionsCollection;
-    if (collection) {
-      write('contributions.json', { ...toCalendar(collection.contributionCalendar), last_synced: syncedAt, status: 'synced' });
-      const nodes = collection.commitContributionsByRepository.flatMap((r) => r.contributions.nodes);
-      write('commit-rhythm.json', { months: toMonthlyCommits(nodes, now), last_synced: syncedAt, status: 'synced' });
+    if (data?.user) {
+      write('contributions.json', { ...toCalendar(data.user.contributionsCollection.contributionCalendar), last_synced: syncedAt, status: 'synced' });
+      await syncContributions(client, data.user.id, syncedAt);
     }
   }
 

@@ -94,6 +94,8 @@ export interface SiteCopy {
   location: string;
   socialLinks: SocialLink[];
   focusAreas: string[];
+  /** owner/name of repositories you contributed to that GitHub search misses (branch commits, private repos). */
+  contributionRepos?: string[];
   objective: string;
   bio: string;
   landing: { intro: string };
@@ -280,6 +282,7 @@ export const validateSite = (site: SiteCopy): string[] => {
   const errors: string[] = [];
   for (const key of ['name', 'email', 'location', 'objective'] as const) if (!site[key]?.trim()) errors.push(`${key} is required`);
   if (!site.landing?.intro?.trim()) errors.push('Landing intro is required');
+  for (const repo of site.contributionRepos ?? []) if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) errors.push(`Contribution repository "${repo}" must look like owner/name`);
   for (const link of site.socialLinks ?? []) if (!URL_PATTERN.test(link.url)) errors.push(`${link.label} link must start with https:// or mailto:`);
   if (/\+?\d[\d\s-]{8,}\d/.test(JSON.stringify(site))) errors.push('Looks like a phone number; the site never shows one');
   return errors;
