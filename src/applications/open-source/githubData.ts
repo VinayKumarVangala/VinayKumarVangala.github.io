@@ -2,7 +2,6 @@ import profileJson from '@/generated/github-profile.json';
 import contributionsJson from '@/generated/contributions.json';
 import externalJson from '@/generated/external-contributions.json';
 import languagesJson from '@/generated/languages.json';
-import rhythmJson from '@/generated/commit-rhythm.json';
 
 export interface GithubProfile {
   login: string;
@@ -21,13 +20,28 @@ export interface ContributionDay {
   level: 0 | 1 | 2 | 3 | 4;
 }
 
-export interface ExternalContribution {
-  repo: string;
+export interface ActivityItem {
+  kind: 'commit' | 'pr' | 'review' | 'issue';
   title: string;
-  url: string;
-  kind: 'pr' | 'issue';
-  state: 'merged' | 'open' | 'closed';
+  url: string | null;
+  state: 'merged' | 'open' | 'closed' | null;
   date: string;
+}
+
+export interface RepoContribution {
+  repo: string;
+  url: string | null;
+  isPrivate: boolean;
+  description: string | null;
+  language: string | null;
+  commits: number;
+  branches: string[];
+  pullRequests: { merged: number; open: number; closed: number };
+  reviews: number;
+  issues: number;
+  firstActive: string;
+  lastActive: string;
+  recent: ActivityItem[];
 }
 
 export interface LanguageShare {
@@ -36,23 +50,14 @@ export interface LanguageShare {
   percent: number;
 }
 
-export interface MonthlyCommits {
-  month: string;
-  commits: number;
-}
-
 export const githubProfile = profileJson as GithubProfile;
 
 export const contributionWeeks = ((contributionsJson as { weeks?: Array<{ days: ContributionDay[] }> }).weeks ?? []).map((w) => w.days);
 export const contributionTotal = (contributionsJson as { total?: number }).total ?? 0;
 
-export const externalContributions = ((externalJson as { items?: ExternalContribution[] }).items ?? []) as ExternalContribution[];
+export const repoContributions = ((externalJson as { repos?: RepoContribution[] }).repos ?? []) as RepoContribution[];
 
 export const languageShares = ((languagesJson as { languages?: LanguageShare[] }).languages ?? []) as LanguageShare[];
-
-const months = ((rhythmJson as { months?: MonthlyCommits[] }).months ?? []) as MonthlyCommits[];
-/** Empty when the sync has not run or found no commits, so the chart stays hidden. */
-export const commitRhythm = months.some((m) => m.commits > 0) ? months : [];
 
 export const syncedOn = githubProfile.last_synced
   ? new Date(githubProfile.last_synced).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })

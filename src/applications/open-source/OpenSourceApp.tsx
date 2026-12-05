@@ -6,7 +6,7 @@ import { useElementWidth } from '@/lib/useElementWidth';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { cn } from '@/lib/utils';
 import { ContributionHeatmap } from './ContributionHeatmap';
-import { CommitRhythm, CommunityCard, ExternalContributions, LanguageBar } from './Sections';
+import { CommunityCard, ExternalContributions, LanguageBar } from './Sections';
 import { githubProfile, syncedOn } from './githubData';
 
 const Stat = ({ value, label }: { value: number; label: string }) => {
@@ -76,7 +76,6 @@ export const OpenSourceApp = () => {
       <div className={cn('grid items-start gap-4', wide ? 'grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]' : 'grid-cols-1')}>
         <div className="flex flex-col gap-4 empty:hidden">
           <ExternalContributions />
-          <CommitRhythm />
         </div>
         <div className="flex flex-col gap-4">
           <CommunityCard />

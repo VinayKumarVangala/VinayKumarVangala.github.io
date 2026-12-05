@@ -29,7 +29,7 @@ Design intent in one line: **a desktop that introduces a person, where each app 
 ### 1.2 Hard separation rules
 
 - **Landing vs About.** Landing greets and launches: name, role line, short intro, calls to action, live "now" widgets. About tells the story: photo, objective, education, focus areas. No sentence or list appears on both. Interest chips live in About only.
-- **Projects vs Open Source.** Projects shows repositories I **own** and built: covers, stack by layer, live demos, case-study detail. Open Source shows contributions to repositories I **do not own** (merged or open PRs and issues, found by the build-time sync), community work (Swecha Telangana), the contribution heatmap, and language mix. A repo can never appear in both. If there are no external contributions, hide that section; do not pad it with my own repos.
+- **Projects vs Open Source.** Projects shows repositories I **own** and built: covers, stack by layer, live demos, case-study detail. Open Source shows contributions to repositories I **do not own** (merged or open PRs and issues, found by the build-time sync), community work (Swecha Telangana), the contribution heatmap, and language mix. A repo I own can never appear in Open Source; an organisation's copy of a project I contributed to (for example VForge-Tech/Scout.io) is listed there as a contribution, never as a project card. If there are no external contributions, hide that section; do not pad it with my own repos.
 - **Experience vs About.** About holds education summary only. Work, training, internships and community roles live only in Experience.
 - **Stack vs Projects.** Stack lists technologies and credentials; it links into projects but does not re-describe them.
 
@@ -210,10 +210,9 @@ Master-detail in the window, not a modal.
 A dashboard, deliberately unlike Projects.
 - **Header band:** GitHub avatar, name, handle, bio, followers and repo count from the sync, "as of <date>".
 - **Contribution heatmap:** 53 x 7, five accent steps, tooltip per day. Fetched at build time in the sync workflow with `GITHUB_TOKEN`. Hidden with no note if unavailable.
-- **Contributions to other repositories:** PRs and issues authored by me in repos I do not own (GitHub search at build time, `author:VinayKumarVangala -user:VinayKumarVangala`). Row: repo, title, state badge (merged, open, closed), date. Section hidden when empty.
+- **Contributions to other repositories:** one card per repository I do not own where I committed (on any branch), opened or reviewed a PR, or opened an issue. Repositories come from GitHub search plus the `contributionRepos` list in /admin (branch commits and private repos are not searchable). Card: owner/name (linked unless private), active months, description, counts (commits, PRs merged/open, reviews, issues), language, the branches that hold my commits, and the three latest items. A private copy that shares commits with a public mirror is merged into the mirror. The list scrolls inside the panel. Section hidden when empty.
 - **Community card:** Swecha Telangana with logo, role, dates and the three resume bullets.
 - **Languages:** one stacked bar across owned repos, with legend and percentages computed from sync data.
-- **Rhythm:** commits per month bar chart for the last 12 months.
 - Does not render project cards.
 
 ### 5.5 DSA Lab: IDE-style playground (skin: IDE)

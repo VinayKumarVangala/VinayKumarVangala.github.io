@@ -1,69 +1,160 @@
-import { CircleDot, GitMerge, GitPullRequest, GitPullRequestClosed } from 'lucide-react';
+import { CircleDot, ExternalLink, GitBranch, GitCommitHorizontal, GitMerge, GitPullRequest, GitPullRequestClosed, Lock, MessageSquareCode } from 'lucide-react';
 import { work } from '@/data/work';
 import { OrgLogo } from '@/components/shared/OrgLogo';
 import { formatDuration, formatRange } from '@/lib/dates';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { cn } from '@/lib/utils';
-import { commitRhythm, externalContributions, languageShares, type ExternalContribution } from './githubData';
+import { languageShares, repoContributions, type RepoContribution } from './githubData';
 
 const Panel = ({ title, meta, children, className }: { title: string; meta?: string; children: React.ReactNode; className?: string }) => (
   <section aria-label={title} className={cn('rounded-lg border border-border bg-surface p-4', className)}>
-    <div className="mb-3 flex items-baseline justify-between gap-3">
+    <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
       <h3 className="meta-label">{title}</h3>
-      {meta && <span className="font-mono text-xs tabular-nums text-secondary-text">{meta}</span>}
+      {meta && <span className="whitespace-nowrap font-mono text-xs tabular-nums text-secondary-text">{meta}</span>}
     </div>
     {children}
   </section>
 );
 
-const STATE_STYLE: Record<ExternalContribution['state'], string> = {
-  merged: 'border-accent/60 text-accent',
-  open: 'border-success/60 text-success',
-  closed: 'border-border text-muted-text',
-};
+type Activity = RepoContribution['recent'][number];
 
-const ICON_TONE: Record<ExternalContribution['state'], string> = { merged: 'text-accent', open: 'text-success', closed: 'text-muted-text' };
+const ICON_TONE: Record<NonNullable<Activity['state']>, string> = { merged: 'text-accent', open: 'text-success', closed: 'text-muted-text' };
 
-const kindIcon = (item: ExternalContribution) => {
+const activityIcon = (item: Activity) => {
+  if (item.kind === 'commit') return GitCommitHorizontal;
+  if (item.kind === 'review') return MessageSquareCode;
   if (item.kind === 'issue') return CircleDot;
   if (item.state === 'merged') return GitMerge;
   return item.state === 'closed' ? GitPullRequestClosed : GitPullRequest;
 };
 
-/** PRs and issues in other people's repositories. Hidden when there are none. */
-export const ExternalContributions = () => {
-  const reducedMotion = useReducedMotion();
-  if (!externalContributions.length) return null;
-  const merged = externalContributions.filter((c) => c.state === 'merged').length;
+const KIND_LABEL: Record<Activity['kind'], string> = { commit: 'Commit', pr: 'Pull request', review: 'Reviewed', issue: 'Issue' };
+
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const monthYear = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+
+const plural = (count: number, word: string, many = `${word}s`) => `${count} ${count === 1 ? word : many}`;
+
+/** "29 commits · 2 PRs merged · 1 open · 1 review", with zero counts left out. */
+const repoStats = (repo: RepoContribution) =>
+  [
+    repo.commits > 0 && plural(repo.commits, 'commit'),
+    repo.pullRequests.merged > 0 && `${plural(repo.pullRequests.merged, 'PR')} merged`,
+    repo.pullRequests.open > 0 && `${plural(repo.pullRequests.open, 'PR')} open`,
+    repo.pullRequests.closed > 0 && `${plural(repo.pullRequests.closed, 'PR')} closed`,
+    repo.reviews > 0 && plural(repo.reviews, 'review'),
+    repo.issues > 0 && plural(repo.issues, 'issue'),
+  ].filter(Boolean) as string[];
+
+const RECENT_SHOWN = 3;
+
+const ActivityRow = ({ item }: { item: Activity }) => {
+  const Icon = activityIcon(item);
+  const tone = item.state ? ICON_TONE[item.state] : 'text-secondary-text';
   return (
-    <Panel title="Contributions to other repositories" meta={merged ? `${merged} merged` : undefined}>
-      <ul className="flex flex-col divide-y divide-border/70">
-        {externalContributions.map((item, i) => {
-          const Icon = kindIcon(item);
-          return (
-            <li
-              key={item.url}
-              className={cn('grid grid-cols-[20px_1fr_auto] items-start gap-3 py-2.5', !reducedMotion && i < 8 && 'rise-in')}
-              style={!reducedMotion && i < 8 ? { animationDelay: `${i * 40}ms` } : undefined}
-            >
-              <Icon className={cn('mt-0.5 h-4 w-4', ICON_TONE[item.state])} aria-hidden="true" />
-              <span className="min-w-0">
-                <span className="block truncate font-mono text-xs text-muted-text">{item.repo}</span>
-                <a href={item.url} target="_blank" rel="noopener noreferrer" className="block text-sm text-primary-text hover:text-accent">
-                  {item.title}
-                </a>
-              </span>
-              <span className="flex flex-col items-end gap-1">
-                <span className={cn('rounded-sm border px-1.5 font-mono text-[10px] uppercase tracking-[0.06em]', STATE_STYLE[item.state])}>
-                  {item.kind === 'pr' ? 'PR' : 'Issue'} {item.state}
-                </span>
-                <time dateTime={item.date} className="font-mono text-[11px] tabular-nums text-muted-text">
-                  {new Date(item.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
-                </time>
-              </span>
-            </li>
-          );
-        })}
+    <li className="grid grid-cols-[16px_1fr_auto] items-start gap-2.5 py-1.5">
+      <Icon className={cn('mt-0.5 h-4 w-4', tone)} aria-label={KIND_LABEL[item.kind]} />
+      {item.url ? (
+        <a href={item.url} target="_blank" rel="noopener noreferrer" className="min-w-0 truncate text-sm text-primary-text hover:text-accent">
+          {item.title}
+        </a>
+      ) : (
+        <span className="min-w-0 truncate text-sm text-primary-text">{item.title}</span>
+      )}
+      <time dateTime={item.date} className="font-mono text-[11px] tabular-nums text-muted-text">
+        {shortDate(item.date)}
+      </time>
+    </li>
+  );
+};
+
+const RepoCard = ({ repo, index }: { repo: RepoContribution; index: number }) => {
+  const reducedMotion = useReducedMotion();
+  const animate = !reducedMotion && index < 8;
+  const [owner, name] = repo.repo.split('/');
+  const stats = repoStats(repo);
+  const span = monthYear(repo.firstActive) === monthYear(repo.lastActive) ? monthYear(repo.lastActive) : `${monthYear(repo.firstActive)} – ${monthYear(repo.lastActive)}`;
+  const title = (
+    <span>
+      <span className="text-secondary-text">{owner}/</span>
+      <span className="font-semibold">{name}</span>
+    </span>
+  );
+  return (
+    <li
+      aria-label={repo.repo}
+      className={cn('flex flex-col gap-2 rounded-md border border-border bg-surface-raised/40 p-3', animate && 'rise-in')}
+      style={animate ? { animationDelay: `${index * 40}ms` } : undefined}
+    >
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h4 className="min-w-0 break-all font-mono text-[13px] text-primary-text">
+          {repo.url ? (
+            <a href={repo.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-baseline gap-1 hover:text-accent">
+              {title}
+              <ExternalLink className="h-3 w-3 shrink-0 self-center" aria-hidden="true" />
+            </a>
+          ) : (
+            title
+          )}
+        </h4>
+        {repo.isPrivate && (
+          <span className="inline-flex items-center gap-1 rounded-sm border border-border px-1.5 font-mono text-[10px] uppercase tracking-[0.06em] text-muted-text">
+            <Lock className="h-3 w-3" aria-hidden="true" /> Private
+          </span>
+        )}
+        <span className="ml-auto font-mono text-[11px] tabular-nums text-muted-text">{span}</span>
+      </div>
+      {repo.description && <p className="line-clamp-2 text-sm text-secondary-text">{repo.description}</p>}
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs tabular-nums text-secondary-text">
+        {stats.map((stat, i) => (
+          <span key={stat} className="inline-flex items-center gap-2">
+            {i > 0 && <span aria-hidden="true" className="text-muted-text">·</span>}
+            {stat}
+          </span>
+        ))}
+        {repo.language && (
+          <span className="inline-flex items-center gap-2 text-muted-text">
+            <span aria-hidden="true">·</span>
+            {repo.language}
+          </span>
+        )}
+      </p>
+      {repo.branches.length > 0 && (
+        <p className="flex min-w-0 items-center gap-1.5 font-mono text-[11px] text-muted-text">
+          <GitBranch className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <span className="sr-only">Branches:</span>
+          <span className="truncate">{repo.branches.join(', ')}</span>
+        </p>
+      )}
+      {repo.recent.length > 0 && (
+        <ul className="border-t border-border/70 pt-1" aria-label={`Recent work in ${repo.repo}`}>
+          {repo.recent.slice(0, RECENT_SHOWN).map((item) => (
+            <ActivityRow key={`${item.kind}-${item.url ?? item.title}-${item.date}`} item={item} />
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+};
+
+/** Commits, pull requests, reviews and issues in other people's repositories, one card per repository. Hidden when there are none. */
+export const ExternalContributions = () => {
+  if (!repoContributions.length) return null;
+  const commits = repoContributions.reduce((sum, r) => sum + r.commits, 0);
+  const prs = repoContributions.reduce((sum, r) => sum + r.pullRequests.merged + r.pullRequests.open + r.pullRequests.closed, 0);
+  const meta = [plural(repoContributions.length, 'repository', 'repositories'), commits > 0 && plural(commits, 'commit'), prs > 0 && plural(prs, 'PR')]
+    .filter(Boolean)
+    .join(' · ');
+  return (
+    <Panel title="Contributions to other repositories" meta={meta}>
+      <ul
+        tabIndex={0}
+        aria-label="Repositories"
+        className="-mr-2 flex max-h-[560px] flex-col gap-3 overflow-y-auto pr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        {repoContributions.map((repo, i) => (
+          <RepoCard key={repo.repo} repo={repo} index={i} />
+        ))}
       </ul>
     </Panel>
   );
@@ -116,34 +207,6 @@ export const LanguageBar = () => {
           </li>
         ))}
       </ul>
-    </Panel>
-  );
-};
-
-const MONTH = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
-
-export const CommitRhythm = () => {
-  if (!commitRhythm.length) return null;
-  const max = Math.max(...commitRhythm.map((m) => m.commits));
-  const total = commitRhythm.reduce((s, m) => s + m.commits, 0);
-  return (
-    <Panel title="Commits per month" meta={`${total} in 12 months`}>
-      <ol className="flex h-28 items-end gap-1.5" aria-label="Commits per month">
-        {commitRhythm.map(({ month, commits }) => {
-          const monthIndex = Number(month.slice(5)) - 1;
-          return (
-            <li key={month} className="flex h-full flex-1 flex-col items-center justify-end gap-1" title={`${commits} commits in ${month}`}>
-              <span className="sr-only">
-                {month}: {commits} commits
-              </span>
-              <span aria-hidden="true" className="w-full rounded-t-sm bg-accent/80" style={{ height: `${max ? (commits / max) * 100 : 0}%`, minHeight: commits ? 2 : 0 }} />
-              <span aria-hidden="true" className="font-mono text-[10px] text-muted-text">
-                {MONTH[monthIndex]}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
     </Panel>
   );
 };
