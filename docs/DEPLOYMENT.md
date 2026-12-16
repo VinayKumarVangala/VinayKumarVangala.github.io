@@ -49,9 +49,9 @@ Steps:
 
 Uses least-privilege permissions (`contents: read`, `pages: write`, `id-token: write`). Pinned action versions. Deployment does not proceed if build or validation fails.
 
-## 5. GitHub Actions — Project Data Sync (optional, `.github/workflows/sync-github.yml`)
+## 5. Scheduled data refresh (`.github/workflows/refresh-site.yml` on `main`)
 
-Daily, plus manual runs. Runs `npm run sync:github` and `npm run sync:dsa`, and commits `src/generated/` JSON if it changed. No tokens embedded in application source; both workflows use only the built-in `GITHUB_TOKEN`; the repository defines no other secrets.
+GitHub runs scheduled workflows only from the default branch (`main`), so the schedule lives there and holds no build logic. Every 6 hours it starts `deploy.yml` on `v2` with `workflow_dispatch` (the one event a `GITHUB_TOKEN` may trigger). The deploy build runs `sync-github` and `sync-dsa` in CI, so each run publishes fresh repositories, contributions and LeetCode, Codeforces and CodeChef scores. A platform that fails keeps the committed value. The committed `src/generated/*.json` is only a fallback and goes stale between pushes; refresh it locally with `SYNC=1` when needed. GitHub disables schedules in a public repository after 60 days without commits; re-enable it from the Actions tab if that happens. Codeforces also refreshes in the browser when the DSA app opens; LeetCode and CodeChef block cross-site requests, so they update with each scheduled build.
 
 ## 6. Assets
 

@@ -10,7 +10,8 @@ const platforms = (stats as { platforms: { leetcode?: LeetCodeStats; codeforces?
 const syncedOn = (stats as { last_synced: string | null }).last_synced;
 
 const formatNumber = (n: number) => n.toLocaleString('en-IN');
-const formatDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const formatSyncTime = (iso: string) =>
+  new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
 const PlatformLogo = ({ icon }: { icon: SimpleIcon }) => (
   <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface-raised">
@@ -162,7 +163,7 @@ export const DSAApp = () => {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="section-title text-primary-text">Problem solving</h2>
-          {syncedOn && <p className="font-mono text-xs text-muted-text">as of {formatDate(syncedOn)}</p>}
+          {syncedOn && <p className="font-mono text-xs text-muted-text">updated {formatSyncTime(syncedOn)}</p>}
         </div>
         <p className="flex items-baseline gap-2">
           <CountUp to={totalSolved} instant={reducedMotion} className="font-mono text-3xl tabular-nums text-accent" />

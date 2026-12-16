@@ -66,8 +66,8 @@ public/
 docs/
 .github/
   workflows/
-    deploy.yml
-    sync-github.yml
+    deploy.yml          (v2: build, sync, publish)
+    refresh-site.yml    (main: starts deploy.yml on v2 every 6 hours)
 ```
 
 ## 3. Routing Strategy
