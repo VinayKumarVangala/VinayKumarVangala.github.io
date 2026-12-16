@@ -1,0 +1,23 @@
+name: Refresh live site data
+
+# Scheduled workflows run only from the default branch, while the site builds from v2.
+# This starts the v2 deploy, whose build refreshes GitHub data and LeetCode, Codeforces
+# and CodeChef scores before publishing. workflow_dispatch is the one event a
+# GITHUB_TOKEN is allowed to trigger.
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the v2 deploy
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref v2
+        env:
+          GH_TOKEN: ${{ github.token }}
