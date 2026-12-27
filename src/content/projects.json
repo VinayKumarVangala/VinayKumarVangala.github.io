@@ -51,8 +51,8 @@
       "Backend",
       "Security"
     ],
-    "demoUrl": "https://vforge-tech.github.io/Scout.io/",
-    "repo": "VForge-Tech/Scout.io"
+    "repo": "VForge-Tech/Scout.io",
+    "demoUrl": "https://vforge-tech.github.io/Scout.io/"
   },
   {
     "id": "searchsmart",
@@ -123,8 +123,8 @@
       "AI/ML",
       "Web"
     ],
-    "demoUrl": "https://nirmansetu-telangana.vercel.app",
-    "repo": "MalyalaKarthik66/NirmanSetu"
+    "repo": "MalyalaKarthik66/NirmanSetu",
+    "demoUrl": "https://nirmansetu-telangana.vercel.app"
   },
   {
     "id": "svams",
@@ -146,8 +146,8 @@
       "Backend",
       "Web"
     ],
-    "inProgress": true,
-    "repo": "HCP-Seized-Vehicle-Auction"
+    "repo": "HCP-Seized-Vehicle-Auction",
+    "inProgress": true
   },
   {
     "id": "nest",
@@ -190,7 +190,6 @@
       "Security",
       "Networking"
     ],
-    "inProgress": true,
     "repo": "Dexile"
   },
   {
