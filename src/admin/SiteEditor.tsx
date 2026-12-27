@@ -4,6 +4,7 @@ import { validateSite, type DsaProfiles, type SiteCopy, type SocialLink } from '
 import { Button } from '@/components/shared/Button';
 import { Select } from '@/components/controls';
 import type { GitHubClient } from './github';
+import { ProfileCrawler } from './ProfileCrawler';
 import { describeError, useRepoJson } from './useRepoFile';
 import { ErrorList, LinesField, Loading, Panel, SaveNotice, TextArea, TextField, type SaveStatus } from './ui';
 
@@ -13,6 +14,7 @@ const tidySite = (site: SiteCopy): SiteCopy => ({
   ...site,
   focusAreas: site.focusAreas.map((s) => s.trim()).filter(Boolean),
   contributionRepos: (site.contributionRepos ?? []).map((s) => s.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '')).filter(Boolean),
+  hiddenRepos: (site.hiddenRepos ?? []).map((s) => s.trim()).filter(Boolean),
   socialLinks: site.socialLinks.map((l) => ({ ...l, label: l.label.trim(), url: l.url.trim() })),
 });
 
@@ -84,6 +86,12 @@ export const SiteEditor = ({ client }: { client: GitHubClient }) => {
           onChange={(v) => set('contributionRepos', v)}
           help="owner/name, one per line. For repositories where your commits sit on branches or the repo is private; the next sync picks them up"
         />
+        <LinesField
+          label="Hidden repositories"
+          value={site.hiddenRepos ?? []}
+          onChange={(v) => set('hiddenRepos', v)}
+          help="Repository names, one per line, left out of the Projects repository list. This does not make them private on GitHub"
+        />
         <TextField label="Contact support line" value={site.contact.supportLine} onChange={(v) => set('contact', { supportLine: v })} />
 
         <fieldset className="flex flex-col gap-3">
@@ -126,20 +134,23 @@ export const DsaEditor = ({ client }: { client: GitHubClient }) => {
     .map(([k]) => `${k}: letters, digits, dot, dash and underscore only`);
 
   return (
-    <Panel
-      title="DSA profiles"
-      actions={<SaveActions dirty={dirty} disabled={errors.length > 0 || status.kind === 'saving'} onDiscard={() => setDraft(loaded)} onSave={() => save('content(dsa): update platform handles from admin')} />}
-    >
-      <div className="flex flex-col gap-5">
-        <SaveNotice status={status} actionsUrl={client.actionsUrl} />
-        <p className="text-sm text-secondary-text">Scores refresh from these profiles on every deploy and once a day. Leave a field empty to hide that platform.</p>
-        <div className="grid gap-4 md:grid-cols-3">
-          {platforms.map((p) => (
-            <TextField key={p.key} label={p.label} value={draft[p.key] ?? ''} onChange={(v) => setDraft({ ...draft, [p.key]: v })} mono />
-          ))}
+    <div className="flex flex-col gap-6">
+      <Panel
+        title="DSA profiles"
+        actions={<SaveActions dirty={dirty} disabled={errors.length > 0 || status.kind === 'saving'} onDiscard={() => setDraft(loaded)} onSave={() => save('content(dsa): update platform handles from admin')} />}
+      >
+        <div className="flex flex-col gap-5">
+          <SaveNotice status={status} actionsUrl={client.actionsUrl} />
+          <p className="text-sm text-secondary-text">Scores refresh from these profiles on every deploy and every six hours. Leave a field empty to hide that platform.</p>
+          <div className="grid gap-4 md:grid-cols-3">
+            {platforms.map((p) => (
+              <TextField key={p.key} label={p.label} value={draft[p.key] ?? ''} onChange={(v) => setDraft({ ...draft, [p.key]: v })} mono />
+            ))}
+          </div>
+          <ErrorList errors={errors} />
         </div>
-        <ErrorList errors={errors} />
-      </div>
-    </Panel>
+      </Panel>
+      <ProfileCrawler client={client} hasUnsavedHandles={dirty} />
+    </div>
   );
 };

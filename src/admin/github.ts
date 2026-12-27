@@ -124,6 +124,15 @@ export class GitHubClient {
     return { commitUrl: res.commit.html_url };
   }
 
+  /**
+   * Starts .github/workflows/refresh-site.yml on the default branch, which crawls the coding profiles
+   * and republishes. A repository_dispatch needs only the Contents permission the admin token already has.
+   */
+  async requestProfileCrawl() {
+    const { owner, repo } = this.target;
+    await this.request(`/repos/${owner}/${repo}/dispatches`, { method: 'POST', body: JSON.stringify({ event_type: 'refresh-profiles' }) });
+  }
+
   get actionsUrl() {
     return `https://github.com/${this.target.owner}/${this.target.repo}/actions`;
   }

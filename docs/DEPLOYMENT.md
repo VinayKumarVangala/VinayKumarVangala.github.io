@@ -53,6 +53,8 @@ Uses least-privilege permissions (`contents: read`, `pages: write`, `id-token: w
 
 GitHub runs scheduled workflows only from the default branch (`main`), so the schedule lives there and holds no build logic. Every 6 hours it starts `deploy.yml` on `v2` with `workflow_dispatch` (the one event a `GITHUB_TOKEN` may trigger). The deploy build runs `sync-github` and `sync-dsa` in CI, so each run publishes fresh repositories, contributions and LeetCode, Codeforces and CodeChef scores. A platform that fails keeps the committed value. The committed `src/generated/*.json` is only a fallback and goes stale between pushes; refresh it locally with `SYNC=1` when needed. GitHub disables schedules in a public repository after 60 days without commits; re-enable it from the Actions tab if that happens. Codeforces also refreshes in the browser when the DSA app opens; LeetCode and CodeChef block cross-site requests, so they update with each scheduled build.
 
+The Reload scores button in /admin > DSA profiles sends a `refresh-profiles` repository dispatch, which starts this same workflow. `refresh-site.yml` must list `repository_dispatch: types: [refresh-profiles]` on `main`, or the button waits and reports that nothing was published. The build writes the crawl result to `/dsa-stats.json`, which the button reads.
+
 ## 6. Assets
 
 - Wallpaper: optimised copies under `public/media/`; the full-size original stays out of the repository.

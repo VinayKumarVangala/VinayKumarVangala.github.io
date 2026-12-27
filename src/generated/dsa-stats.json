@@ -4,43 +4,55 @@
       "handle": "vinay_kumar_vangala",
       "url": "https://leetcode.com/u/vinay_kumar_vangala/",
       "solved": {
-        "total": 162,
-        "easy": 94,
-        "medium": 62,
+        "total": 172,
+        "easy": 98,
+        "medium": 68,
         "hard": 6
       },
       "available": {
-        "total": 4143,
-        "easy": 980,
-        "medium": 2162,
-        "hard": 1001
+        "total": 4156,
+        "easy": 983,
+        "medium": 2168,
+        "hard": 1005
       },
-      "ranking": 1119348,
+      "ranking": 1089768,
       "contest": {
-        "rating": 1634,
-        "attended": 39,
-        "globalRanking": 180255,
-        "topPercentage": 20.42
+        "rating": 1605,
+        "attended": 42,
+        "globalRanking": 213032,
+        "topPercentage": 24.05
       }
     },
     "codeforces": {
       "handle": "vinaykumarvangala",
       "url": "https://codeforces.com/profile/vinaykumarvangala",
-      "rating": 1003,
-      "maxRating": 1065,
+      "rating": 1121,
+      "maxRating": 1121,
       "rank": "newbie",
       "maxRank": "newbie",
-      "solved": 28,
-      "contests": 15
+      "solved": 32,
+      "contests": 16
     },
     "codechef": {
       "handle": "vvinaykumar",
       "url": "https://www.codechef.com/users/vvinaykumar",
-      "rating": 1233,
-      "highestRating": 1270,
+      "rating": 1307,
+      "highestRating": 1307,
       "stars": 1,
-      "solved": 114
+      "solved": 122
     }
   },
-  "last_synced": "2026-12-16T14:12:41.646Z"
+  "last_synced": "2026-12-27T04:12:33.326Z",
+  "attempted_at": "2026-12-27T04:12:33.326Z",
+  "results": {
+    "leetcode": {
+      "ok": true
+    },
+    "codeforces": {
+      "ok": true
+    },
+    "codechef": {
+      "ok": true
+    }
+  }
 }
