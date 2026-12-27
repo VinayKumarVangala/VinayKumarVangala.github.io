@@ -74,6 +74,7 @@ const CommunitySection = () => (
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-primary-text">{role.role}</span>
             <span className="block text-[13px] leading-snug text-secondary-text">{role.organization}</span>
+            {role.start && <span className="block font-mono text-[11px] tabular-nums text-muted-text">{formatRange(role.start, role.end)}</span>}
           </span>
         </li>
       ))}

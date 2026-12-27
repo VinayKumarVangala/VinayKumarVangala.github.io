@@ -55,6 +55,9 @@ export interface ProjectEntry {
   category: string[];
   inProgress?: boolean;
   demoUrl?: string;
+  /** The demo's host refuses to be framed, so it is offered as a link only. */
+  demoNewTab?: boolean;
+  /** Repository name, or owner/name when it belongs to someone else. */
   repo?: string;
 }
 
@@ -96,6 +99,8 @@ export interface SiteCopy {
   focusAreas: string[];
   /** owner/name of repositories you contributed to that GitHub search misses (branch commits, private repos). */
   contributionRepos?: string[];
+  /** Names of owned repositories left out of the Projects repository list. */
+  hiddenRepos?: string[];
   objective: string;
   bio: string;
   landing: { intro: string };
@@ -194,8 +199,9 @@ export const COLLECTIONS: Record<string, CollectionSpec> = {
       { key: 'bullets', label: 'Bullets', kind: 'list', required: true, help: 'One per line. The first sentence becomes the card summary.' },
       { key: 'stack', label: 'Stack', kind: 'list', required: true, help: 'One technology per line' },
       { key: 'category', label: 'Categories', kind: 'list', required: true, help: 'One per line, e.g. AI/ML' },
-      { key: 'repo', label: 'GitHub repository name', kind: 'text', help: 'Only if it differs from the project name' },
+      { key: 'repo', label: 'GitHub repository name', kind: 'text', help: 'Only if it differs from the project name. Use owner/name for a repository you do not own.' },
       { key: 'demoUrl', label: 'Live demo URL', kind: 'url' },
+      { key: 'demoNewTab', label: 'Demo opens only in a new tab', kind: 'checkbox' },
       { key: 'inProgress', label: 'In progress', kind: 'checkbox' },
     ],
   },
@@ -283,6 +289,7 @@ export const validateSite = (site: SiteCopy): string[] => {
   for (const key of ['name', 'email', 'location', 'objective'] as const) if (!site[key]?.trim()) errors.push(`${key} is required`);
   if (!site.landing?.intro?.trim()) errors.push('Landing intro is required');
   for (const repo of site.contributionRepos ?? []) if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) errors.push(`Contribution repository "${repo}" must look like owner/name`);
+  for (const repo of site.hiddenRepos ?? []) if (!/^[\w.-]+$/.test(repo)) errors.push(`Hidden repository "${repo}" must be a repository name without the owner`);
   for (const link of site.socialLinks ?? []) if (!URL_PATTERN.test(link.url)) errors.push(`${link.label} link must start with https:// or mailto:`);
   if (/\+?\d[\d\s-]{8,}\d/.test(JSON.stringify(site))) errors.push('Looks like a phone number; the site never shows one');
   return errors;

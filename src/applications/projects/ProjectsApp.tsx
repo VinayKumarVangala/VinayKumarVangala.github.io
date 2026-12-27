@@ -11,8 +11,16 @@ import { matchesQuery, projectCategories, projectViews } from './projectModel';
 
 type View = 'grid' | 'list';
 
-/** Spans for the six-column bento at wide widths: one lead card, then a rhythm of halves and thirds. */
-const BENTO_SPANS = ['col-span-4 row-span-2', 'col-span-2', 'col-span-2', 'col-span-2', 'col-span-2', 'col-span-2', 'col-span-6'];
+/**
+ * Span in the six-column bento at wide widths: a lead card with two beside it, then rows of three.
+ * A short last row stretches to fill the width.
+ */
+const bentoSpan = (index: number, count: number) => {
+  if (index === 0) return 'col-span-4 row-span-2';
+  const inLastRow = (count - 3) % 3;
+  if (index < 3 || index < count - inLastRow) return 'col-span-2';
+  return inLastRow === 1 ? 'col-span-6' : 'col-span-3';
+};
 
 const SPLIT_MIN_WIDTH = 860;
 const BENTO_MIN_WIDTH = 760;
@@ -116,7 +124,7 @@ export const ProjectsApp = () => {
           className={cn('grid gap-4', bento ? 'grid-cols-6' : width >= 560 ? 'grid-cols-2' : 'grid-cols-1')}
         >
           {visible.map((p, i) => (
-            <li key={p.id} className={cn('flex', bento && BENTO_SPANS[i])}>
+            <li key={p.id} className={cn('flex', bento && bentoSpan(i, visible.length))}>
               <ProjectCard
                 project={p}
                 selected={false}

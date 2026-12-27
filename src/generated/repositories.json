@@ -1,12 +1,75 @@
 {
   "repositories": [
     {
+      "id": "GitScore",
+      "repoUrl": "https://github.com/VinayKumarVangala/GitScore",
+      "description": "GitScore is a mystical analytical engine designed to scry the depths of a developer's GitHub profile and visualize their engineering aura.",
+      "stars": 0,
+      "language": "TypeScript",
+      "updatedAt": "2026-12-26T17:22:59Z",
+      "archived": false
+    },
+    {
+      "id": "SearchSmart",
+      "repoUrl": "https://github.com/VinayKumarVangala/SearchSmart",
+      "description": null,
+      "stars": 0,
+      "language": "Java",
+      "updatedAt": "2026-12-26T17:22:57Z",
+      "archived": false
+    },
+    {
+      "id": "GateKeeper",
+      "repoUrl": "https://github.com/VinayKumarVangala/GateKeeper",
+      "description": null,
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2026-12-26T17:22:49Z",
+      "archived": false
+    },
+    {
+      "id": "EZCart",
+      "repoUrl": "https://github.com/VinayKumarVangala/EZCart",
+      "description": null,
+      "stars": 0,
+      "language": "TypeScript",
+      "updatedAt": "2026-12-26T17:22:46Z",
+      "archived": false
+    },
+    {
+      "id": "Dexile",
+      "repoUrl": "https://github.com/VinayKumarVangala/Dexile",
+      "description": "Dexile is a powerful web-based remote desktop control application that allows you to control your desktop from any mobile device or web browser with mouse/touchpad control, keyboard input, gesture support, and seamless file transfer capabilities.",
+      "stars": 0,
+      "language": "Rust",
+      "updatedAt": "2026-12-25T16:30:41Z",
+      "archived": false
+    },
+    {
+      "id": "VinayKumarVangala.github.io",
+      "repoUrl": "https://github.com/VinayKumarVangala/VinayKumarVangala.github.io",
+      "description": "My Portfolio ",
+      "stars": 0,
+      "language": "HTML",
+      "updatedAt": "2026-12-16T14:13:02Z",
+      "archived": false
+    },
+    {
       "id": "HCP-Seized-Vehicle-Auction",
       "repoUrl": "https://github.com/VinayKumarVangala/HCP-Seized-Vehicle-Auction",
       "description": null,
       "stars": 0,
       "language": "TypeScript",
-      "updatedAt": "2026-12-05T09:56:52Z",
+      "updatedAt": "2026-12-09T04:29:47Z",
+      "archived": false
+    },
+    {
+      "id": "VinayKumarVangala",
+      "repoUrl": "https://github.com/VinayKumarVangala/VinayKumarVangala",
+      "description": null,
+      "stars": 0,
+      "language": null,
+      "updatedAt": "2026-12-07T18:47:14Z",
       "archived": false
     },
     {
@@ -16,15 +79,6 @@
       "stars": 0,
       "language": null,
       "updatedAt": "2026-11-29T15:50:15Z",
-      "archived": false
-    },
-    {
-      "id": "VinayKumarVangala.github.io",
-      "repoUrl": "https://github.com/VinayKumarVangala/VinayKumarVangala.github.io",
-      "description": "My Portfolio ",
-      "stars": 0,
-      "language": "HTML",
-      "updatedAt": "2026-11-27T18:27:17Z",
       "archived": false
     },
     {
@@ -100,30 +154,12 @@
       "archived": false
     },
     {
-      "id": "GateKeeper",
-      "repoUrl": "https://github.com/VinayKumarVangala/GateKeeper",
-      "description": null,
-      "stars": 0,
-      "language": "Python",
-      "updatedAt": "2026-04-12T16:30:22Z",
-      "archived": false
-    },
-    {
       "id": "JeevanSetu",
       "repoUrl": "https://github.com/VinayKumarVangala/JeevanSetu",
       "description": null,
       "stars": 0,
       "language": "Python",
       "updatedAt": "2026-04-04T17:00:35Z",
-      "archived": false
-    },
-    {
-      "id": "GitScore",
-      "repoUrl": "https://github.com/VinayKumarVangala/GitScore",
-      "description": "GitScore is a mystical analytical engine designed to scry the depths of a developer's GitHub profile and visualize their engineering aura.",
-      "stars": 0,
-      "language": "TypeScript",
-      "updatedAt": "2026-03-01T09:49:00Z",
       "archived": false
     },
     {
@@ -244,15 +280,6 @@
       "archived": false
     },
     {
-      "id": "Dexile",
-      "repoUrl": "https://github.com/VinayKumarVangala/Dexile",
-      "description": "Dexile is a powerful web-based remote desktop control application that allows you to control your desktop from any mobile device or web browser with mouse/touchpad control, keyboard input, gesture support, and seamless file transfer capabilities.",
-      "stars": 0,
-      "language": "JavaScript",
-      "updatedAt": "2025-06-04T13:08:14Z",
-      "archived": false
-    },
-    {
       "id": "FacialAttendance_AWS",
       "repoUrl": "https://github.com/VinayKumarVangala/FacialAttendance_AWS",
       "description": "This project is a Facial Recognition Attendance System designed for efficient and secure attendance management. It uses OpenCV for face detection, scikit-learn for recognition, and integrates with AWS S3 for cloud storage. Attendance can be recorded in real time and viewed via a Streamlit dashboard or an interactive HTML interface.",
@@ -262,6 +289,26 @@
       "archived": false
     }
   ],
-  "last_synced": "2026-12-05T14:39:11.263Z",
+  "projectRepositories": [
+    {
+      "id": "VForge-Tech/Scout.io",
+      "repoUrl": "https://github.com/VForge-Tech/Scout.io",
+      "description": "An AI Knowledge Infrastructure Platform for Organizations",
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2026-12-26T17:22:53Z",
+      "archived": false
+    },
+    {
+      "id": "MalyalaKarthik66/NirmanSetu",
+      "repoUrl": "https://github.com/MalyalaKarthik66/NirmanSetu",
+      "description": null,
+      "stars": 0,
+      "language": "Python",
+      "updatedAt": "2026-12-20T06:28:38Z",
+      "archived": false
+    }
+  ],
+  "last_synced": "2026-12-27T04:34:42.288Z",
   "status": "synced"
 }

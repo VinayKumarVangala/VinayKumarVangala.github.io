@@ -19,12 +19,12 @@ test('skills grid shows the nine resume categories without ratings', async ({ pa
 
 test('a skill opens the map with its projects highlighted', async ({ page }) => {
   const win = page.getByRole('dialog', { name: 'Stack' });
-  await win.getByRole('button', { name: /^Flask, used in 2 projects/ }).click();
+  await win.getByRole('button', { name: /^Redis, used in 3 projects/ }).click();
   const map = win.getByRole('group', { name: 'Technologies linked to the projects that use them' });
   await expect(map).toBeVisible();
-  await expect(win.getByText('Flask: used in Facial Attendance System, setLedger')).toBeVisible();
+  await expect(win.getByText('Redis: used in EZCart, Scout.io, Jeevan Setu')).toBeVisible();
   await map.getByRole('button', { name: /^Jeevan Setu, \d+ technologies/ }).click();
-  await expect(win.getByText(/^Jeevan Setu: Node\.js, FastAPI, PostgreSQL/)).toBeVisible();
+  await expect(win.getByText(/^Jeevan Setu: Python, FastAPI, PostgreSQL/)).toBeVisible();
 });
 
 test('credentials: eighteen verification links, SQL under Cloud & DevOps, issuer logo filter', async ({ page }) => {

@@ -26,9 +26,11 @@ import {
   toRepoContributions,
   toCachedSource,
   toRepositories,
+  toRepository,
   type RawCalendar,
   type RawRepo,
   type RawRepoActivity,
+  type Repository,
 } from './github/transform';
 
 const LOGIN = 'VinayKumarVangala';
@@ -151,6 +153,19 @@ const syncContributions = async (client: GitHubClient, userId: string, syncedAt:
   write(CONTRIBUTIONS_FILE, { repos: toRepoContributions(sources, LOGIN), last_synced: syncedAt, status: 'synced' });
 };
 
+/** Repositories named owner/name in the project list. One that cannot be read keeps its previous entry. */
+const syncProjectRepositories = async (client: GitHubClient): Promise<Repository[]> => {
+  const previous = readPrevious<{ projectRepositories?: Repository[] }>('repositories.json')?.projectRepositories ?? [];
+  const names = projects.flatMap((p) => (p.repo?.includes('/') ? [p.repo] : []));
+  const results = await Promise.all(
+    names.map(async (name) => {
+      const raw = await client.get<RawRepo>(`/repos/${name}`);
+      return raw ? { ...toRepository(raw), id: name } : previous.find((r) => r.id === name);
+    }),
+  );
+  return results.filter((r) => r !== undefined);
+};
+
 const main = async () => {
   if (soft && !token && !process.env.CI) {
     log('sync-github: skipped (set GITHUB_TOKEN or run in CI to refresh src/generated/).');
@@ -182,7 +197,7 @@ const main = async () => {
   const rawRepos = await client.get<RawRepo[]>(`/users/${LOGIN}/repos?per_page=100&type=owner&sort=pushed`);
   if (rawRepos) {
     const repos = toRepositories(rawRepos, LOGIN);
-    write('repositories.json', { repositories: repos, last_synced: syncedAt, status: 'synced' });
+    write('repositories.json', { repositories: repos, projectRepositories: await syncProjectRepositories(client), last_synced: syncedAt, status: 'synced' });
 
     // READMEs only for the resume projects: nothing else displays them, and they ship in the Projects chunk.
     const projectRepos = new Set(projects.flatMap((p) => matchRepo(p, repos)?.id ?? []));

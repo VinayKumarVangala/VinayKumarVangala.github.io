@@ -2,40 +2,40 @@
   "languages": [
     {
       "name": "Python",
-      "bytes": 5531137,
-      "percent": 53.4
+      "bytes": 5542319,
+      "percent": 48.1
     },
     {
       "name": "TypeScript",
-      "bytes": 2263134,
-      "percent": 21.9
+      "bytes": 2648453,
+      "percent": 23
     },
     {
       "name": "JavaScript",
-      "bytes": 1350839,
-      "percent": 13.1
+      "bytes": 1404112,
+      "percent": 12.2
     },
     {
       "name": "Jupyter Notebook",
       "bytes": 413656,
-      "percent": 4
+      "percent": 3.6
+    },
+    {
+      "name": "Java",
+      "bytes": 309798,
+      "percent": 2.7
     },
     {
       "name": "HTML",
-      "bytes": 285381,
-      "percent": 2.8
-    },
-    {
-      "name": "Dart",
-      "bytes": 197776,
-      "percent": 1.9
+      "bytes": 270703,
+      "percent": 2.3
     },
     {
       "name": "Other",
-      "bytes": 307747,
-      "percent": 3
+      "bytes": 932425,
+      "percent": 8.1
     }
   ],
-  "last_synced": "2026-12-05T14:39:11.263Z",
+  "last_synced": "2026-12-27T04:34:42.288Z",
   "status": "synced"
 }

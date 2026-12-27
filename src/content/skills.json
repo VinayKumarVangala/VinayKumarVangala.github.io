@@ -8,7 +8,9 @@
       "R",
       "C",
       "C++",
-      "C#"
+      "C#",
+      "TypeScript",
+      "Rust"
     ]
   },
   {
@@ -19,7 +21,9 @@
       "CSS",
       "JavaScript",
       "PHP",
-      "XML"
+      "XML",
+      "React",
+      "Next.js"
     ]
   },
   {
@@ -31,16 +35,20 @@
       "Flask",
       "FastAPI",
       "REST APIs",
-      "WebSocket"
+      "WebSocket",
+      "NestJS",
+      "RabbitMQ"
     ]
   },
   {
     "id": "query",
-    "label": "Query Languages",
+    "label": "Databases & Query Languages",
     "items": [
       "SQL",
       "NoSQL (MongoDB)",
-      "PL/SQL"
+      "PL/SQL",
+      "PostgreSQL",
+      "Redis"
     ]
   },
   {
@@ -101,7 +109,9 @@
       "Wire Shark",
       "Autopsy",
       "Android Studio",
-      "n8n"
+      "n8n",
+      "Playwright",
+      "pytest"
     ]
   }
 ]

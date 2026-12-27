@@ -37,8 +37,8 @@ Every profile field carries one of: **Verified** (from docx), **Derived** (compu
 Type values: Employment, Internship, Volunteering, Leadership, Community. No dates/responsibilities/metrics fabricated.
 
 ### 4.1 Hyderabad City Police — IT Cell
-- Role: Software Infrastructure Engineer
-- Type: Employment
+- Role: Software Engineer Intern, IT Systems and Automation
+- Type: Internship
 - Period: September 2026 – Present
 - Description: Developed software solutions to automate field operations and digitize manual workflows. Built, maintained, and secured IT infrastructure supporting applications across Telangana State Police (TSP), Hyderabad City Police (HCP), and Hyderabad City Security Council (HCSC). Supported application infrastructure operations, troubleshooting, and maintenance to ensure service reliability and operational continuity.
 - Source: docx | Status: Verified
@@ -97,19 +97,25 @@ These roles are referenced in AGENTS.md but NOT present in the docx. They are ma
 
 No misleading proficiency scores are assigned.
 
-## 6. Projects (from docx)
+## 6. Projects (owner-approved 27 December 2026, from the repositories)
 
-Each project: name, description, tech stack. Projects come from `src/data/projects.ts`; the build-time sync (`scripts/sync-github.ts`) adds repository links, stars and README HTML when a repository name matches a project.
+Each project: name, description, tech stack. Projects come from `src/data/projects.ts`; the build-time sync (`scripts/sync-github.ts`) adds repository links, stars and README HTML when a repository name matches a project. A `repo` written as `owner/name` links a repository someone else owns. Names in `hiddenRepos` (`src/content/site.json`) stay out of the repository list.
 
 | # | Project | Description | Tech Stack | Suggested Category |
 |---|---|---|---|---|
-| 1 | Facial Attendance System | Face recognition attendance system integrated with AWS for secure cloud-based verification. Optimized OpenCV preprocessing and AWS S3 storage access. | Python, OpenCV, AWS (IAM, EC2, S3), Flask | AI/ML, Cloud |
-| 2 | Remote Desktop Controller and File Transfer | Real-time web app for remote desktop control and peer-to-peer file transfer. Optimized socket event management. | Node.js, Express.js, WebRTC, WebSocket, ReactJS, Python | Developer Tools, Networking |
-| 3 | Corpus Collection Engine | Open-source Streamlit app for multilingual, community-driven corpus collection. MVP in 1 week; multilingual support and real-time contribution metrics. | Streamlit, Python, SQLite, JSON, Hugging Face NLP Models, Hugging Face Spaces | AI/ML, Open Source, Web Applications |
-| 4 | Jeevan Setu | AI emergency response system for real-time coordination between ambulance, hospital, and traffic authorities. Intelligent routing and dynamic rerouting using map APIs. | Node.js, FastAPI, PostgreSQL, Supabase, Leaflet, Zustand, Socket.io | Backend, Web Applications |
-| 5 | setLedger | AI-powered business management suite for billing, inventory, analytics. Modules: authentication, billing, AI stock prediction, dashboard. | ReactJS, Node.js, Express, MongoDB, Flask, TensorFlow, Firebase, Chart.js, NLP Models | AI/ML, Web Applications |
-| 6 | Scout.io | Pluggable AI chatbot embeddable in web apps with multi-tenant data isolation. AES-256 encryption for tenant data. | Node.js, Express.js, MongoDB, Redis, TypeScript, AES-256 Encryption | AI/ML, Cybersecurity, Developer Tools |
-| 7 | Gatekeeper | Simulated environment where an AI agent learns to defend web services against DDoS attacks. Deployed/evaluated on Hugging Face Spaces with containers. | Python, OpenEnv, Hugging Face Spaces, Pydantic, NumPy, Pandas, Docker, OpenAI API | AI/ML, Cybersecurity, DevOps |
+| 1 | EZCart | Built a commerce platform where customers order from nearby stores, merchants run their catalogues and partners deliver. | TypeScript, Next.js, NestJS, PostgreSQL, Redis, RabbitMQ, Caddy, Docker | Backend, Web |
+| 2 | Scout.io | Built a platform where organizations load their documents and add a chatbot to their site that answers from them. | Python, FastAPI, PostgreSQL, Qdrant, Redis, Celery, Next.js, Docker | AI/ML, Backend, Security |
+| 3 | SearchSmart | Co-built an autocomplete engine in a three-person team, using a compressed radix trie that keeps the best candidates on each node. | Java, Spring Boot, ReactJS, TypeScript, Docker | Backend, Web |
+| 4 | Gatekeeper | Built an OpenEnv environment where an AI agent defends a simulated web service from brute-force, DDoS and multi-vector attacks. | Python, OpenEnv, FastAPI, Gradio, Pydantic, NumPy, Docker, Hugging Face Spaces | AI/ML, Security |
+| 5 | NirmanSetu | Designed the architecture and the retrieval (RAG) approach for a tool that checks building plans against Telangana rules, in a three-person team. | Python, FastAPI, ReactJS, TypeScript, SQLite, Gemini API, Docker | AI/ML, Web |
+| 6 | Seized Vehicle Auction Management System | Built a proof of concept that follows a seized vehicle from station entry through statutory notices and legal clearance to auction. | ReactJS, TypeScript, Express.js, PostgreSQL, Expo | Backend, Web |
+| 7 | NEST | Built a desktop tool that starts and stops local web apps, checks their ports and shares them on the local network. | Electron, TypeScript, ReactJS, Vite, Vitest | Desktop, Networking |
+| 8 | DEXILE | Building a Rust host and an Android app that control a PC and move files over the local network, without a cloud service. | Rust, Tauri, Kotlin, TypeScript, WebSocket | Security, Networking |
+| 9 | Jeevan Setu | Built a prototype that coordinates bystanders, ambulances and traffic signals during an emergency. | Python, FastAPI, PostgreSQL, Redis, ReactJS, TypeScript, Docker | Backend, Web |
+| 10 | setLedger | Redesigning a billing and inventory system around an append-only double-entry ledger, exact paise arithmetic and offline-safe invoicing. | ReactJS, Node.js, Express.js, Prisma, Flask, Scikit-learn, Prophet | Backend, Web |
+| 11 | GitScore | Built a web app that scores a public GitHub profile, compares two profiles side by side and generates README badges. | Next.js, TypeScript, Supabase, Chart.js | Web |
+| 12 | Corpus Collection Engine | Built an open-source Streamlit app for multilingual, community-driven corpus collection. | Streamlit, Python, SQLite, JSON, Hugging Face NLP Models, Hugging Face Spaces | AI/ML, Open Source |
+| 13 | Facial Attendance System | Built an attendance system that recognises registered faces from a camera and records who is present. | Python, OpenCV, Scikit-learn, AWS (S3), Streamlit | AI/ML, Cloud |
 
 Projects are never automatically presented as production-ready. Owner curates featured list and visibility.
 

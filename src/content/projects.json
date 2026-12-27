@@ -1,42 +1,263 @@
 [
   {
-    "id": "facial-attendance",
-    "name": "Facial Attendance System",
+    "id": "ezcart",
+    "name": "EZCart",
+    "subtitle": "Hyperlocal commerce platform",
     "bullets": [
-      "Built a face recognition attendance system integrated with AWS for secure cloud-based verification.",
-      "Enhanced recognition accuracy and retrieval time by optimizing OpenCV preprocessing and AWS S3 storage access."
+      "Built a commerce platform where customers order from nearby stores, merchants run their catalogues and partners deliver.",
+      "Saved each order, its stock change and its outgoing event in one database transaction, so a committed order always reaches delivery.",
+      "Wrote a nearest-store grid index that took 14 microseconds against 620 for a full scan over 10,000 evenly spread places, with identical answers.",
+      "Replaced fixed-window rate limiting with GCRA in Redis, which removed the double burst at window boundaries."
+    ],
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "NestJS",
+      "PostgreSQL",
+      "Redis",
+      "RabbitMQ",
+      "Caddy",
+      "Docker"
+    ],
+    "category": [
+      "Backend",
+      "Web"
+    ],
+    "demoUrl": "https://ezcart-7z0n.onrender.com",
+    "demoNewTab": true
+  },
+  {
+    "id": "scout-io",
+    "name": "Scout.io",
+    "subtitle": "Multi-tenant AI knowledge platform",
+    "bullets": [
+      "Built a platform where organizations load their documents and add a chatbot to their site that answers from them.",
+      "Kept each organization's data separate inside PostgreSQL with forced row-level security, checked by cross-tenant read and write tests.",
+      "Blocked outbound requests to private and redirected addresses, and shared rate limits through Redis.",
+      "Cut the backend test run from 243 to 61 seconds by running tests in parallel on locked dependencies."
     ],
     "stack": [
       "Python",
-      "OpenCV",
-      "AWS (IAM, EC2, S3)",
-      "Flask"
+      "FastAPI",
+      "PostgreSQL",
+      "Qdrant",
+      "Redis",
+      "Celery",
+      "Next.js",
+      "Docker"
     ],
     "category": [
       "AI/ML",
-      "Cloud"
+      "Backend",
+      "Security"
     ],
-    "repo": "FacialAttendance_AWS"
+    "demoUrl": "https://vforge-tech.github.io/Scout.io/",
+    "repo": "VForge-Tech/Scout.io"
   },
   {
-    "id": "remote-desktop-controller",
-    "name": "Remote Desktop Controller and File Transfer",
+    "id": "searchsmart",
+    "name": "SearchSmart",
+    "subtitle": "Autocomplete and recommendation engine",
     "bullets": [
-      "Developed a real-time web app for remote desktop control and peer-to-peer file transfer.",
-      "Improved connection stability and concurrent user handling through optimized socket event management."
+      "Co-built an autocomplete engine in a three-person team, using a compressed radix trie that keeps the best candidates on each node.",
+      "Measured a median prefix lookup of 3.2 microseconds over 100,000 synthetic terms, against 1,268 for a linear scan with identical candidates.",
+      "Added the hosted benchmark runs with progress reporting, and packaged the app for deployment."
     ],
     "stack": [
-      "Node.js",
-      "Express.js",
-      "WebRTC",
-      "WebSocket",
+      "Java",
+      "Spring Boot",
       "ReactJS",
-      "Python"
+      "TypeScript",
+      "Docker"
     ],
     "category": [
-      "Web",
+      "Backend",
+      "Web"
+    ],
+    "demoUrl": "https://searchsmart.onrender.com"
+  },
+  {
+    "id": "gatekeeper",
+    "name": "Gatekeeper",
+    "subtitle": "Training environment for web attack defence",
+    "bullets": [
+      "Built an OpenEnv environment where an AI agent defends a simulated web service from brute-force, DDoS and multi-vector attacks.",
+      "Designed graders that score what the agent's rules blocked, so neither inaction nor blocking all traffic can score well.",
+      "Deployed it as a container on Hugging Face Spaces."
+    ],
+    "stack": [
+      "Python",
+      "OpenEnv",
+      "FastAPI",
+      "Gradio",
+      "Pydantic",
+      "NumPy",
+      "Docker",
+      "Hugging Face Spaces"
+    ],
+    "category": [
+      "AI/ML",
+      "Security"
+    ],
+    "demoUrl": "https://vkspace-gatekeeper-env.hf.space"
+  },
+  {
+    "id": "nirmansetu",
+    "name": "NirmanSetu",
+    "subtitle": "Building-permit compliance checker, hackathon team project",
+    "bullets": [
+      "Designed the architecture and the retrieval (RAG) approach for a tool that checks building plans against Telangana rules, in a three-person team.",
+      "Gathered the government orders and other reference sources that its answers draw on.",
+      "A hackathon project by Team TryHackUs, not a government service."
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "ReactJS",
+      "TypeScript",
+      "SQLite",
+      "Gemini API",
+      "Docker"
+    ],
+    "category": [
+      "AI/ML",
+      "Web"
+    ],
+    "demoUrl": "https://nirmansetu-telangana.vercel.app",
+    "repo": "MalyalaKarthik66/NirmanSetu"
+  },
+  {
+    "id": "svams",
+    "name": "Seized Vehicle Auction Management System",
+    "subtitle": "Proof of concept, awaiting approval",
+    "bullets": [
+      "Built a proof of concept that follows a seized vehicle from station entry through statutory notices and legal clearance to auction.",
+      "Added role-based access, an activity log and a citizen portal in Telugu and English for tracking and reclaiming vehicles.",
+      "Built an Android field app for inspections."
+    ],
+    "stack": [
+      "ReactJS",
+      "TypeScript",
+      "Express.js",
+      "PostgreSQL",
+      "Expo"
+    ],
+    "category": [
+      "Backend",
+      "Web"
+    ],
+    "inProgress": true,
+    "repo": "HCP-Seized-Vehicle-Auction"
+  },
+  {
+    "id": "nest",
+    "name": "NEST",
+    "subtitle": "Windows manager for local web apps",
+    "bullets": [
+      "Built a desktop tool that starts and stops local web apps, checks their ports and shares them on the local network.",
+      "Used Windows Job Objects so that stopping an app ends its whole process tree.",
+      "Covered the process state machine and the messages between processes with unit, property and fuzz tests."
+    ],
+    "stack": [
+      "Electron",
+      "TypeScript",
+      "ReactJS",
+      "Vite",
+      "Vitest"
+    ],
+    "category": [
+      "Desktop",
       "Networking"
     ]
+  },
+  {
+    "id": "dexile",
+    "name": "DEXILE",
+    "subtitle": "Phone-to-PC remote control and file transfer",
+    "bullets": [
+      "Building a Rust host and an Android app that control a PC and move files over the local network, without a cloud service.",
+      "Designed device pairing with TLS 1.3, a pinned host key and a separate key pair for each device.",
+      "Replaced an earlier Node.js prototype because it did not enforce authentication, encryption or path checks."
+    ],
+    "stack": [
+      "Rust",
+      "Tauri",
+      "Kotlin",
+      "TypeScript",
+      "WebSocket"
+    ],
+    "category": [
+      "Security",
+      "Networking"
+    ],
+    "inProgress": true,
+    "repo": "Dexile"
+  },
+  {
+    "id": "jeevan-setu",
+    "name": "Jeevan Setu",
+    "subtitle": "Emergency response prototype",
+    "bullets": [
+      "Built a prototype that coordinates bystanders, ambulances and traffic signals during an emergency.",
+      "Connected its modules through a Redis event gateway, with fallbacks for when a connection fails.",
+      "Runs on simulated emergencies and traffic signals."
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "ReactJS",
+      "TypeScript",
+      "Docker"
+    ],
+    "category": [
+      "Backend",
+      "Web"
+    ],
+    "repo": "JeevanSetu"
+  },
+  {
+    "id": "setledger",
+    "name": "setLedger",
+    "subtitle": "Billing, GST and inventory for small businesses",
+    "bullets": [
+      "Redesigning a billing and inventory system around an append-only double-entry ledger, exact paise arithmetic and offline-safe invoicing.",
+      "The first prototype covered stock reservations, QR billing and sales forecasting; the stack listed here is from that prototype."
+    ],
+    "stack": [
+      "ReactJS",
+      "Node.js",
+      "Express.js",
+      "Prisma",
+      "Flask",
+      "Scikit-learn",
+      "Prophet"
+    ],
+    "category": [
+      "Backend",
+      "Web"
+    ],
+    "inProgress": true
+  },
+  {
+    "id": "gitscore",
+    "name": "GitScore",
+    "subtitle": "GitHub profile analyser",
+    "bullets": [
+      "Built a web app that scores a public GitHub profile, compares two profiles side by side and generates README badges."
+    ],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Chart.js"
+    ],
+    "category": [
+      "Web"
+    ],
+    "demoUrl": "https://gitscore-rho.vercel.app",
+    "demoNewTab": true
   },
   {
     "id": "corpus-collection-engine",
@@ -60,90 +281,25 @@
     ]
   },
   {
-    "id": "jeevan-setu",
-    "name": "Jeevan Setu",
+    "id": "facial-attendance",
+    "name": "Facial Attendance System",
+    "subtitle": "Diploma project",
     "bullets": [
-      "Built an AI emergency response system for real-time coordination between ambulance, hospital, and traffic authorities.",
-      "Developed intelligent routing and dynamic rerouting using map APIs and traffic-aware optimization."
-    ],
-    "stack": [
-      "Node.js",
-      "FastAPI",
-      "PostgreSQL",
-      "Supabase",
-      "Leaflet",
-      "Zustand",
-      "Socket.io"
-    ],
-    "category": [
-      "Backend",
-      "Web"
-    ]
-  },
-  {
-    "id": "setledger",
-    "name": "setLedger",
-    "bullets": [
-      "Developing an AI-powered business management suite for billing, inventory, and analytics.",
-      "Architecting multiple interconnected modules for authentication, billing, AI-based stock prediction, and dashboard."
-    ],
-    "stack": [
-      "ReactJS",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "Flask",
-      "TensorFlow",
-      "Firebase",
-      "Chart.js",
-      "NLP Models"
-    ],
-    "category": [
-      "AI/ML",
-      "Web"
-    ],
-    "inProgress": true
-  },
-  {
-    "id": "scout-io",
-    "name": "Scout.io",
-    "bullets": [
-      "Built a pluggable AI chatbot system that can be embedded into web applications with multi-tenant data isolation.",
-      "Implemented AES-256 encryption for protecting tenant data and ensuring secure communication."
-    ],
-    "stack": [
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Redis",
-      "TypeScript",
-      "AES-256 Encryption"
-    ],
-    "category": [
-      "AI/ML",
-      "Security"
-    ]
-  },
-  {
-    "id": "gatekeeper",
-    "name": "Gatekeeper",
-    "bullets": [
-      "Developed a simulated environment where an AI agent learns to defend web services against DDoS attacks.",
-      "Deployed and evaluated models using Hugging Face Spaces with containerized environments."
+      "Built an attendance system that recognises registered faces from a camera and records who is present.",
+      "Used OpenCV for face detection and a nearest-neighbour classifier for recognition.",
+      "Uploaded attendance logs to AWS S3 and showed them in a Streamlit dashboard."
     ],
     "stack": [
       "Python",
-      "OpenEnv",
-      "Hugging Face Spaces",
-      "Pydantic",
-      "NumPy",
-      "Pandas",
-      "Docker",
-      "OpenAI API"
+      "OpenCV",
+      "Scikit-learn",
+      "AWS (S3)",
+      "Streamlit"
     ],
     "category": [
       "AI/ML",
-      "Security"
-    ]
+      "Cloud"
+    ],
+    "repo": "FacialAttendance_AWS"
   }
 ]

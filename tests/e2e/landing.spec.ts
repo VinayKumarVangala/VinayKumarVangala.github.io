@@ -24,12 +24,12 @@ test('widgets show the current role and real counts, and no clock', async ({ pag
   await skipIntro(page);
   await page.goto('/');
   const now = page.getByRole('region', { name: 'Now' });
-  await expect(now.getByText('Software Infrastructure Engineer')).toBeVisible();
+  await expect(now.getByText('Software Engineer Intern, IT Systems and Automation')).toBeVisible();
   await expect(now.getByText('since Sep 2026')).toBeVisible();
   await expect(page.getByRole('region', { name: 'Local time' })).toHaveCount(0);
   const glance = page.getByRole('region', { name: 'At a glance' });
   // Screen-reader text carries the final value while the visible number counts up.
-  for (const value of ['7', '18', '5']) await expect(glance.locator('.sr-only').filter({ hasText: new RegExp(`^${value}$`) })).toHaveCount(1);
+  for (const value of ['13', '18', '5']) await expect(glance.locator('.sr-only').filter({ hasText: new RegExp(`^${value}$`) })).toHaveCount(1);
 });
 
 test('the hero addresses the visitor: greeting, then the intro with only the name in bold', async ({ page }) => {

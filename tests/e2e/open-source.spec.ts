@@ -11,7 +11,7 @@ interface RepoEntry {
 const external = generated('external-contributions.json').repos as RepoEntry[];
 const weeks = generated('contributions.json').weeks as unknown[];
 
-const PROJECT_NAMES = ['Facial Attendance System', 'Jeevan Setu', 'setLedger', 'Scout.io', 'Gatekeeper', 'Corpus Collection Engine'];
+const PROJECT_NAMES = ['Facial Attendance System', 'EZCart', 'SearchSmart', 'NirmanSetu', 'DEXILE', 'Jeevan Setu', 'setLedger', 'Scout.io', 'Gatekeeper', 'Corpus Collection Engine'];
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {

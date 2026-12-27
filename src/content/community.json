@@ -5,15 +5,17 @@
     "organization": "Cloud Community Club (C³)",
     "shortName": "C³",
     "orgSlug": "c3",
-    "type": "Leadership"
+    "type": "Leadership",
+    "start": "2026-03"
   },
   {
     "id": "sdc",
-    "role": "Technical Team Member",
+    "role": "Technical Head",
     "organization": "Student Developers Community (SDC)",
     "shortName": "SDC",
     "orgSlug": "sdc",
-    "type": "Community"
+    "type": "Leadership",
+    "start": "2026-03"
   },
   {
     "id": "sarc",
@@ -21,6 +23,7 @@
     "organization": "Student Alumni Relations Cell (SARC)",
     "shortName": "SARC",
     "orgSlug": "sarc",
-    "type": "Leadership"
+    "type": "Leadership",
+    "start": "2026-02"
   }
 ]

@@ -27,19 +27,21 @@ export interface Repository {
   archived: boolean;
 }
 
+export const toRepository = (repo: RawRepo): Repository => ({
+  id: repo.name,
+  repoUrl: repo.html_url,
+  description: repo.description,
+  stars: repo.stargazers_count,
+  language: repo.language,
+  updatedAt: repo.pushed_at ?? repo.updated_at,
+  archived: repo.archived,
+});
+
 /** Repositories the user owns and wrote: forks and other owners' repos are excluded. */
 export const toRepositories = (repos: RawRepo[], login: string): Repository[] =>
   repos
     .filter((repo) => !repo.fork && repo.owner.login.toLowerCase() === login.toLowerCase())
-    .map((repo) => ({
-      id: repo.name,
-      repoUrl: repo.html_url,
-      description: repo.description,
-      stars: repo.stargazers_count,
-      language: repo.language,
-      updatedAt: repo.pushed_at ?? repo.updated_at,
-      archived: repo.archived,
-    }))
+    .map(toRepository)
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 
 export type ContributionLevel = 0 | 1 | 2 | 3 | 4;

@@ -120,21 +120,21 @@ Motion shows structure or gives feedback. One feature effect per window. Stagger
 3. B.Tech, Artificial Intelligence and Machine Learning, Sreenidhi Institute of Science and Technology (SNIST), Hyderabad. Expected May 2028.
 
 **Work and training (bullets verbatim from the PDF)**
-1. Software Infrastructure Engineer, Hyderabad City Police, IT Cell. Sep 2026 to present.
+1. Software Engineer Intern, IT Systems and Automation, Hyderabad City Police, IT Cell. Sep 2026 to present.
 2. Infrastructure & Systems Engineering Intern, Medapati Technologies Pvt. Ltd. Jun 2026 to Sep 2026.
 3. Community and Open-Source Contributor, Swecha Telangana. Aug 2025 to present.
 4. AI and DevOps Tech Lead, VISWAM.ai. May 2025 to Jul 2025.
 5. Trainee, SV Global Services Pvt. Ltd. May 2024 to Nov 2024.
 
-**Community and leadership (owner-confirmed, no dates yet):** Vice President, Cloud Community Club (C³). Technical Team Member, Student Developers Community (SDC). Public Relations Head, Student Alumni Relations Cell (SARC).
+**Community and leadership (owner-confirmed):** Vice President, Cloud Community Club (C³), since Mar 2026. Technical Head, Student Developers Community (SDC), since Mar 2026. Public Relations Head, Student Alumni Relations Cell (SARC), since Feb 2026.
 
-**Projects (7):** Facial Attendance System; Remote Desktop Controller and File Transfer; Corpus Collection Engine; Jeevan Setu; setLedger; Scout.io; Gatekeeper. Bullets and tech stacks come from the PDF, unchanged.
+**Projects (13):** EZCart; Scout.io; SearchSmart; Gatekeeper; NirmanSetu; Seized Vehicle Auction Management System; NEST; DEXILE; Jeevan Setu; setLedger; GitScore; Corpus Collection Engine; Facial Attendance System. Text is in `src/content/projects.json`.
 
 **Skill groups (9):** Programming Languages; Web Development; Backend & APIs; Query Languages; AI/ML; DevOps & Cloud; Security; Core Concepts; Other Tools.
 
 **Certifications (15):** Cloud & DevOps (4), AI & ML (4), Databases & Cybersecurity (4), Programming & Development (3).
 
-All of this becomes typed data in `src/data/`. A unit test fails when counts drift: 7 projects, 15 certifications, 5 work entries, 3 education entries, 3 community roles.
+All of this becomes typed data in `src/data/`. A unit test fails when counts drift: 13 projects, 15 certifications, 5 work entries, 3 education entries, 3 community roles.
 
 ---
 
@@ -158,7 +158,7 @@ The landing is the desktop itself. It must make a stranger understand in five se
   - **Now:** current role, org logo, "since Sep 2026", and below it "B.Tech AIML, SNIST, expected 2028".
   - **Local time:** large mono clock, date, "Hyderabad, IST". Click opens a small calendar popover.
   - **Activity:** last 12 weeks of GitHub contributions as a mini heatmap (from the sync). Hidden when no data.
-  - Optional fourth: a count row, "7 projects · 15 credentials · 5 roles", `CountUp`, each opening its app.
+  - Optional fourth: a count row, "13 projects · 15 credentials · 5 roles", `CountUp`, each opening its app.
   - Widgets are draggable and remember position (localStorage). A reset lives in Settings.
 - **Desktop icons (left edge, below the panel):** Terminal, Resume, GitHub, Blog. 72px tiles, labels beneath, single click opens (touch friendly).
 - **Windows over the landing:** the landing dims through the scrim. It never unmounts.
@@ -198,7 +198,7 @@ Filter segmented control: All / Work and training / Community and leadership. Ke
 ### 5.3 Projects: gallery and case study (skin: Gallery)
 Master-detail in the window, not a modal.
 - **Header:** title "Projects", search, category segmented control, grid/list toggle. No dev text.
-- **Grid:** the 7 projects as a bento. Each card: generated cover (deterministic pattern from the project id and tokens; a real screenshot at `public/media/projects/<id>.webp` replaces it when present), name, one-line summary (first resume bullet, trimmed at a sentence boundary), a strip of technology icons. `SpotlightCard` hover. Stars and language show only when real and above zero. "View repository" appears only when the sync matched a real repo.
+- **Grid:** the 13 projects as a bento. Each card: generated cover (deterministic pattern from the project id and tokens; a real screenshot at `public/media/projects/<id>.webp` replaces it when present), name, one-line summary (first resume bullet, trimmed at a sentence boundary), a strip of technology icons. `SpotlightCard` hover. Stars and language show only when real and above zero. "View repository" appears only when the sync matched a real repo.
 - **Detail pane:** tabs Overview / Stack by layer / Live / README.
   - Overview: the resume bullets and category.
   - Stack by layer: a tidy diagram placing the technologies from the stack line into layers (Client, API and backend, Data, AI/ML, Infra and DevOps, Realtime). The classification is a lookup table in data. It is a derived view of the listed stack, not an invented architecture.

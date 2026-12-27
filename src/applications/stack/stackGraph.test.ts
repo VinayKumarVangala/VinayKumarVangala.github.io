@@ -20,15 +20,15 @@ describe('stack graph', () => {
 
   it('merges naming variants into one node', () => {
     const express = nodes.find((n) => n.id === 'tech:Express.js');
-    expect(express?.kind === 'tech' && express.projectIds.length).toBe(3);
+    expect(express?.kind === 'tech' && express.projectIds.length).toBe(projects.filter((p) => p.stack.some((t) => canonicalTech(t) === 'Express.js')).length);
     expect(nodes.some((n) => n.id === 'tech:Express')).toBe(false);
   });
 
   it('links resume skills to the projects that use them', () => {
     expect(projectsUsing('Python').map((p) => p.id)).toEqual(
-      expect.arrayContaining(['facial-attendance', 'corpus-collection-engine', 'gatekeeper']),
+      expect.arrayContaining(['scout-io', 'corpus-collection-engine', 'gatekeeper']),
     );
-    expect(projectsUsing('NoSQL (MongoDB)').map((p) => p.id)).toEqual(['setledger', 'scout-io']);
+    expect(projectsUsing('PostgreSQL').map((p) => p.id)).toEqual(['ezcart', 'scout-io', 'svams', 'jeevan-setu']);
     expect(projectsUsing('YARA Rules')).toEqual([]);
   });
 });

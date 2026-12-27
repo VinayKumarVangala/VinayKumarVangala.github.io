@@ -1,6 +1,85 @@
 {
   "repos": [
     {
+      "repo": "VForge-Tech/Scout.io",
+      "url": "https://github.com/VForge-Tech/Scout.io",
+      "isPrivate": false,
+      "description": "An AI Knowledge Infrastructure Platform for Organizations",
+      "language": "Python",
+      "commits": 126,
+      "branches": [
+        "main",
+        "dependabot/npm_and_yarn/widget/widget-48c25c90af"
+      ],
+      "pullRequests": {
+        "merged": 15,
+        "open": 0,
+        "closed": 0
+      },
+      "reviews": 0,
+      "issues": 0,
+      "firstActive": "2026-07-20T17:54:19Z",
+      "lastActive": "2026-12-26T17:21:55Z",
+      "recent": [
+        {
+          "kind": "commit",
+          "title": "docs(readme): link the live demo",
+          "url": "https://github.com/VForge-Tech/Scout.io/commit/7f7a9ec5afb000fa33fc4942916107ad947ef4ea",
+          "state": null,
+          "date": "2026-12-26T17:21:55Z"
+        },
+        {
+          "kind": "commit",
+          "title": "Merge pull request #31 from VForge-Tech/claude/demo-decision",
+          "url": "https://github.com/VForge-Tech/Scout.io/commit/9b19cd04ac6c8398455b9ca287894370b3433ac1",
+          "state": null,
+          "date": "2026-12-26T15:25:25Z"
+        },
+        {
+          "kind": "pr",
+          "title": "Record the demo hosting decision",
+          "url": "https://github.com/VForge-Tech/Scout.io/pull/31",
+          "state": "merged",
+          "date": "2026-12-26T15:22:31Z"
+        },
+        {
+          "kind": "commit",
+          "title": "docs: the demo stays on the free plan; measured wake-up time",
+          "url": "https://github.com/VForge-Tech/Scout.io/commit/5f22042161ee581ee1f46bd175227c567ad1ee6a",
+          "state": null,
+          "date": "2026-12-26T15:17:26Z"
+        },
+        {
+          "kind": "commit",
+          "title": "Merge pull request #30 from VForge-Tech/claude/demo-overview",
+          "url": "https://github.com/VForge-Tech/Scout.io/commit/2c77448f3bc8a5754433862ed71b6104342a481b",
+          "state": null,
+          "date": "2026-12-26T14:53:29Z"
+        }
+      ]
+    },
+    {
+      "repo": "pj03081987-commits/Unified_Inventory_Manager",
+      "url": null,
+      "isPrivate": true,
+      "description": null,
+      "language": "TypeScript",
+      "commits": 7,
+      "branches": [
+        "feature/phase3-workflow-inward"
+      ],
+      "pullRequests": {
+        "merged": 0,
+        "open": 0,
+        "closed": 0
+      },
+      "reviews": 0,
+      "issues": 0,
+      "firstActive": "2026-12-10T10:39:30Z",
+      "lastActive": "2026-12-10T16:55:55Z",
+      "recent": []
+    },
+    {
       "repo": "karthikeyankoduri/Panjagutta-Police-Station-AI-Duty-Management-Application",
       "url": "https://github.com/karthikeyankoduri/Panjagutta-Police-Station-AI-Duty-Management-Application",
       "isPrivate": false,
@@ -151,63 +230,6 @@
       ]
     },
     {
-      "repo": "VForge-Tech/Scout.io",
-      "url": "https://github.com/VForge-Tech/Scout.io",
-      "isPrivate": false,
-      "description": "An AI Knowledge Infrastructure Platform for Organizations",
-      "language": "Python",
-      "commits": 61,
-      "branches": [
-        "main"
-      ],
-      "pullRequests": {
-        "merged": 0,
-        "open": 0,
-        "closed": 0
-      },
-      "reviews": 0,
-      "issues": 0,
-      "firstActive": "2026-07-20T17:54:19Z",
-      "lastActive": "2026-09-05T17:09:09Z",
-      "recent": [
-        {
-          "kind": "commit",
-          "title": "fix: responses",
-          "url": "https://github.com/VForge-Tech/Scout.io/commit/a073fc91d1931da1bdb6bb3b1dffb262cf49ac72",
-          "state": null,
-          "date": "2026-09-05T17:09:09Z"
-        },
-        {
-          "kind": "commit",
-          "title": "chore: trigger Render deploy",
-          "url": "https://github.com/VForge-Tech/Scout.io/commit/621bfa6d8d4f7a8e9cf883a40648c235470a92e7",
-          "state": null,
-          "date": "2026-08-28T09:16:18Z"
-        },
-        {
-          "kind": "commit",
-          "title": "feat: add public seed endpoint for initial setup",
-          "url": "https://github.com/VForge-Tech/Scout.io/commit/aa235f5d091dda0d085e31bee135aeb0c480e39c",
-          "state": null,
-          "date": "2026-08-28T08:50:51Z"
-        },
-        {
-          "kind": "commit",
-          "title": "feat: attractive UI design + SPA routing fix",
-          "url": "https://github.com/VForge-Tech/Scout.io/commit/ceb1d1d7e22ade1a8c358d1078287f5443482e8c",
-          "state": null,
-          "date": "2026-08-28T08:19:34Z"
-        },
-        {
-          "kind": "commit",
-          "title": "fix: SPA routing for GitHub Pages with basePath",
-          "url": "https://github.com/VForge-Tech/Scout.io/commit/401914a5105f5213797424002d8d1aaf1de902d0",
-          "state": null,
-          "date": "2026-08-28T07:44:26Z"
-        }
-      ]
-    },
-    {
       "repo": "cloudcommunityclub/MoM",
       "url": "https://github.com/cloudcommunityclub/MoM",
       "isPrivate": false,
@@ -285,6 +307,6 @@
       ]
     }
   ],
-  "last_synced": "2026-12-05T14:39:11.263Z",
+  "last_synced": "2026-12-27T04:34:42.288Z",
   "status": "synced"
 }

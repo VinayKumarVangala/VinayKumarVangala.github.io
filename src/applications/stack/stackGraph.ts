@@ -9,6 +9,7 @@ import { skillGroups } from '@/data/skills';
 const CANONICAL: Record<string, string> = {
   Express: 'Express.js',
   'AWS (IAM, EC2, S3)': 'AWS',
+  'AWS (S3)': 'AWS',
   'Hugging Face Spaces': 'Hugging Face',
   'Hugging Face NLP Models': 'Hugging Face',
   'NoSQL (MongoDB)': 'MongoDB',

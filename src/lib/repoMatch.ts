@@ -5,7 +5,7 @@ const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '
 export interface MatchableProject {
   id: string;
   name: string;
-  /** Exact repository name when it differs from the project name. */
+  /** Exact repository name when it differs from the project name, or owner/name for a repository someone else owns. */
   repo?: string;
 }
 

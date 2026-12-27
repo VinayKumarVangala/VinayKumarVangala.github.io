@@ -19,7 +19,7 @@ export const ProjectDetail = ({ project, narrow, onClose }: ProjectDetailProps) 
   const tabs: Array<{ id: TabId; label: string }> = [
     { id: 'overview', label: 'Overview' },
     { id: 'stack', label: 'Stack by layer' },
-    ...(project.demoUrl ? [{ id: 'live' as const, label: 'Live' }] : []),
+    ...(project.demoUrl && !project.demoNewTab ? [{ id: 'live' as const, label: 'Live' }] : []),
     ...(project.readmeHtml ? [{ id: 'readme' as const, label: 'README' }] : []),
   ];
   const [tab, setTab] = useState<TabId>('overview');

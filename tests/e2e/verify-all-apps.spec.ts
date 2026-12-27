@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 const APPS: Array<{ id: string; title: string; unique: string }> = [
   { id: 'about', title: 'About', unique: 'Objective' },
   { id: 'experience', title: 'Experience', unique: 'Hyderabad City Police' },
-  { id: 'projects', title: 'Projects', unique: 'Facial Attendance' },
+  { id: 'projects', title: 'Projects', unique: 'EZCart' },
   { id: 'open-source', title: 'Open Source', unique: 'Swecha Telangana' },
   { id: 'terminal', title: 'Terminal', unique: 'vinay@workspace: ~' },
   { id: 'resume', title: 'Resume', unique: 'At a glance' },

@@ -34,7 +34,7 @@ test('shows the profile photo with the name and current role', async ({ page }) 
   const photo = win.getByRole('img', { name: 'Vinay Kumar Vangala' });
   await expect(photo).toBeVisible();
   await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
-  await expect(win.getByText('Software Infrastructure Engineer', { exact: true })).toBeVisible();
+  await expect(win.getByText('Software Engineer Intern, IT Systems and Automation', { exact: true })).toBeVisible();
 });
 
 test('on desktop the card stays fixed while the right column scrolls', async ({ page }, testInfo) => {
